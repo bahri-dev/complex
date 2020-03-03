@@ -1,0 +1,98 @@
+<?php
+
+    namespace Library;
+
+    if ( ! defined('CORRECT_PATH')) exit();
+
+/**********************************************************************************************
+ *
+ *      Controller Class
+ *
+ *      Request, Response, View, Session instances
+ *
+**********************************************************************************************/
+
+
+use Library\Log as Log;
+use Library\Request as Request;
+use Library\Response as Response;
+use Library\View as View;
+use Library\Session as Session;
+
+
+/*
+ *      Controller Class
+ */
+class Controller {
+
+    protected   $request = null,                // Request instance
+                $response = null,               // Response instance
+                $view = null,                   // View instance
+                $session = null,                // Session instance
+                $flagJSON = false;              // flag JSON or HTML
+
+
+    public function __construct()
+    {
+    }
+
+    /**
+     *      get request
+     *      @return Request
+     */
+    protected function _getRequest()
+    {
+        if (is_null($this->request)) {
+            $this->request = Request::getInstance();
+        }
+        return $this->request;
+    }
+
+    /**
+     *      get response
+     *      @return Response
+     */
+    protected function _getResponse()
+    {
+        if (is_null($this->response)) {
+            $this->response = Response::getInstance();
+        }
+        return $this->response;
+    }
+
+    /**
+     *      get view
+     *      @return View
+     */
+    protected function _getView()
+    {
+        if (is_null($this->view)) {
+            $this->view = View::getInstance();
+        }
+        return $this->view;
+    }
+
+    /**
+     *      get session
+     *      @return Session
+     */
+    protected function _getSession()
+    {
+        if (is_null($this->session)) {
+            $this->session = Session::getInstance();
+        }
+        return $this->session;
+    }
+
+    /**
+     *      set JSON
+     *      @param  bool    $value
+     *      @return void
+     */
+    protected function _setJSON($value=true)
+    {
+        $this->flagJSON = $value;
+        $this->_getResponse()->setAPI($this->flagJSON);
+    }
+    
+}

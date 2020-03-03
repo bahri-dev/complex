@@ -1,0 +1,25 @@
+<?php
+
+namespace Models;
+use Library\Model as Model;
+
+
+if ( ! defined('CORRECT_PATH')) exit();
+
+
+/**
+ *      Post Model Class
+ */
+class PostModel extends Model {
+
+    protected static $table = "post";
+
+    protected   $schema = array(
+        array('name' => 'id', 'type' => 'int', 'default' => null),
+        array('name' => 'title', 'type' => 'varchar', 'default' => null),
+        array('name' => 'content', 'type' => 'text', 'default' => null),
+        array('name' => 'user_id', 'type' => 'int', 'default' => null, 'model' => 'Models\\UserModel', 'foreign' => 'id', 'virtual' => 'user'),
+        array('name' => 'post_category_id', 'type' => 'int', 'default' => null, 'model' => 'Models\\PostCategoryModel', 'foreign' => 'id', 'virtual' => 'post_category'),
+    );
+
+}
