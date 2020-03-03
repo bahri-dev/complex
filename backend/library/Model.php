@@ -29,6 +29,7 @@ class Model {
                 $tableName = null,                      // full table name
                 $schema = array(),                      // schema array
                 $data = array(),                        // attribute data array
+                $arrayData = array(),                   // array to show attribute data
                 $flagChangeData = array(),              // data changed flags array
                 $foreignData = array(),                 // foreign data array
                 $virtualTables = array(),               // virtual table hash array according to foreign
@@ -54,16 +55,7 @@ class Model {
      */
     public function __toString()
     {
-        $str_array = array();
-        foreach ($this->data as $key => $val) {
-            if ($val instanceof Model) {
-                $str_array[$key] = json_decode((string) $val);
-            }
-            else {
-                $str_array[$key] = (string) $val;
-            }
-        }
-        return json_encode($str_array);
+        return json_encode($this->getArrayData());
     }
 
     /**
@@ -253,7 +245,7 @@ class Model {
         }
         else if ($this->query['method'] == "delete") {
             // delete
-            $result = $this->db->delete($this->tableName, $this->this->getWhereQuery());
+            $result = $this->db->delete($this->tableName, $this->getWhereQuery());
 
             if ($result > 0) {
                 $this->flagExist = false;
@@ -286,6 +278,23 @@ class Model {
     {
         if (is_null($key)) return $this->data;
         else return (isset($this->data[$key])) ? $this->data[$key] : null;
+    }
+
+    /**
+     *      get array data from attribute
+     *      @return array
+     */
+    public function getArrayData()
+    {
+        $this->arrayData = $this->data;
+
+        array_walk_recursive($this->arrayData, function(&$item,$key){
+            if ($item instanceof Model) {
+                $item = $item->getArrayData();
+            }
+        });
+
+        return $this->arrayData;
     }
 
     /**

@@ -69,7 +69,8 @@ From 10/23/2020 To ~
 + Session class
 + Response class
 + View class
-+ Controller & RestController class   === current ===
++ Controller & RestController class
++ login & register & middleware   === current ===
 + Front-end html & javascript templates
 + common help
 + Command class

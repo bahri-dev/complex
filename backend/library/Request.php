@@ -168,6 +168,27 @@ class Request {
     }
 
     /**
+     *      get parameters
+     *      @param  string  $type       GET | POST | PUT | DELETE | null
+     *      @return array
+     */
+    public function getParameters($type=null)
+    {
+        if ($type == 'GET')
+            return $this->getParamters;
+        else if ($type == 'POST') 
+            return $this->postParamters;
+        else if ($type == 'PUT') 
+            return $this->putParamters;
+        else if ($type == 'DELETE')
+            return $this->putParamters;
+        else if (is_null($type)) {
+            return array_merge($this->requestParamters, $this->getParamters, $this->postParamters, $this->putParamters);
+        }
+        return array();
+    }
+
+    /**
      *      get cookie
      *      @param  string  $key
      *      @return mixed

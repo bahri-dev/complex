@@ -171,6 +171,12 @@ class Response {
     public function setContent($value)
     {
         if (is_array($value)) {
+            array_walk_recursive($value, function(&$item,$key){
+                if ($item instanceof Model) {
+                    $item = $item->getArrayData();
+                }
+            });
+            
             $this->content = json_encode($value);
         }
         else {

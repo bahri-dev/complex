@@ -89,7 +89,6 @@ class RestController extends Controller {
     public function index()
     {
         $data = $this->model::where('1')->getAll();
-        $this->_setJSON(true);
 
         $this->_setResponse($data, "index", empty($data));
     }
@@ -103,7 +102,6 @@ class RestController extends Controller {
     public function show($id)
     {
         $data = $this->model::find($id);
-        $this->_setJSON(true);
 
         $this->_setResponse($data, "show", !$data->isExist());
     }
@@ -140,9 +138,11 @@ class RestController extends Controller {
      */
     public function insert()
     {
-        // TODO
         $this->_setJSON(true);
-        // var_dump($this->_getRequest()->getParameter('keyone'));
+
+        $result = $this->model::create($this->_getRequest()->getParameters())->save();
+
+        $this->_setResponse($result);
     }
 
     /**
@@ -153,7 +153,20 @@ class RestController extends Controller {
      */
     public function update($id)
     {
-        // TODO
+        $this->_setJSON(true);
+
+        $data = $this->model::find($id);
+
+        if ($data->isExist()) {
+            $result = $data->update($this->_getRequest()->getParameters())->save();
+            $flag = false;
+        }
+        else {
+            $result = null;
+            $flag = true;
+        }
+
+        $this->_setResponse($result, null, $flag);
     }
 
     /**
@@ -164,7 +177,20 @@ class RestController extends Controller {
      */
     public function remove($id)
     {
-        // TODO
+        $this->_setJSON(true);
+
+        $data = $this->model::find($id);
+
+        if ($data->isExist()) {
+            $result = $data->delete();
+            $flag = false;
+        }
+        else {
+            $result = null;
+            $flag = true;
+        }
+
+        $this->_setResponse($result, null, $flag);
     }
     
 }
