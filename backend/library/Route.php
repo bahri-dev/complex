@@ -187,7 +187,7 @@ class Route {
         }
 
         if ($resURI == "") $resURI = URI_SPLIT;
-        if (self::FLAG_TO_LOWER) $resURI = strtolower($resURI) . URI_SPLIT;
+        else if (self::FLAG_TO_LOWER) $resURI = strtolower($resURI) . URI_SPLIT;
 
         return array($resURI, $resParam);
     }

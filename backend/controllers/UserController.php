@@ -12,14 +12,34 @@ if ( ! defined('CORRECT_PATH')) exit();
  */
 class UserController extends Controller {
 
-    public function index()
+    public function login()
     {
-        //
+        $this->_getView()
+            ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
+            ->addCss('style.css', 'css')
+            ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
+            ->addJs('popper/popper.min.js', 'assets')
+            ->addJs('app.js', 'js')
+            ->setLayout('basic')
+            ->setPage('user/login');
     }
 
-    public function test($id, $type)
+    public function signup()
     {
-        //
+        $this->_getView()
+            ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
+            ->addCss('style.css', 'css')
+            ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
+            ->addJs('popper/popper.min.js', 'assets')
+            ->addJs('app.js', 'js')
+            ->setLayout('basic')
+            ->setPage('user/signup');
+    }
+
+    public function logout()
+    {
+        $this->_getResponse()
+            ->redirect('/');
     }
 
 }

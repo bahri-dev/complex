@@ -19,7 +19,13 @@ class HomeController extends Controller {
 
     public function index()
     {
-        //
+        $this->_getView()
+            ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
+            ->addCss('style.css', 'css')
+            ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
+            ->addJs('popper/popper.min.js', 'assets')
+            ->addJs('app.js', 'js')
+            ->setPage('home/index');
     }
 
     public function test($id, $type)
