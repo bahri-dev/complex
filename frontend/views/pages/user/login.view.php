@@ -4,7 +4,51 @@
 
 ?>
 <div class="container">
-    <div class="col-md-6 mx-auto my-5">
-        <p>HI</p>
+    <div class="col-lg-8 col-md-10 col-sm-12 mx-auto my-5">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Login</h3>
+            </div>
+            
+            <div class="card-body">
+
+                <form action="/login" method="POST" class="form">
+                    <div class="form-group col-12">
+                        <div class="row">
+                            <label class="col-4 col-form-label" for="email">Email:</label>
+                            <div class="input-group col-8">
+                                <input type="text" class="form-control" placeholder="Enter email" name="email" id="email" required>
+                                <div class="invalid-feedback">Please fill out this field.</div>
+                                <div class="input-group-append">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group col-12">
+                        <div class="row">
+                            <label class="col-4 col-form-label" for="password">Password:</label>
+                            <div class="input-group col-8">
+                                <input type="password" class="form-control" id="password" placeholder="Enter password" name="password" required>
+                                <div class="invalid-feedback">Please fill out this field.</div>
+                                <div class="input-group-append">
+                                    <span class="input-group-text"><i class="fas fa-key"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group col-12">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="check-remember" name="check-remember">
+                            <label class="custom-control-label" for="check-remember">Remember me</label>
+                        </div>
+                    </div>
+                    <div class="form-group col-12 text-right">
+                        <button type="submit" class="btn btn-primary">Sign</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
     </div>
 </div>

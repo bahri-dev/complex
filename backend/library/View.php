@@ -106,6 +106,24 @@ class View {
     }
 
     /**
+     *      get path via key
+     *      @param  string  $key
+     *      @return string  $path
+     */
+    public function getPath($key=null)
+    {
+        if (is_null($key)) $path = $GLOBALS['CONFIG']->getConfig('PUBLIC_PATH');
+        else if ($key == "assets") $path = $GLOBALS['CONFIG']->getConfig('ASSETS_PATH');
+        else if ($key == "css") $path = $GLOBALS['CONFIG']->getConfig('CSS_PATH');
+        else if ($key == "js") $path = $GLOBALS['CONFIG']->getConfig('JS_PATH');
+        else if ($key == "fonts") $path = $GLOBALS['CONFIG']->getConfig('FONTS_PATH');
+        else if ($key == "images") $path = $GLOBALS['CONFIG']->getConfig('IMAGES_PATH');
+        else $path = "";
+
+        return $path;
+    } 
+
+    /**
      *      add css
      *      @param  string  $value
      *      @param  string  $key
@@ -113,12 +131,7 @@ class View {
      */
     public function addCss($value, $key=null)
     {
-        if (is_null($key)) $path = $GLOBALS['CONFIG']->getConfig('PUBLIC_PATH');
-        else if ($key == "assets") $path = $GLOBALS['CONFIG']->getConfig('ASSETS_PATH');
-        else if ($key == "css") $path = $GLOBALS['CONFIG']->getConfig('CSS_PATH');
-        else $path = "";
-
-        $this->css[] = $path . $value;
+        $this->css[] = $this->getPath($key) . $value;
 
         return $this;
     }
@@ -140,12 +153,7 @@ class View {
      */
     public function addJs($value, $key=null)
     {
-        if (is_null($key)) $path = $GLOBALS['CONFIG']->getConfig('PUBLIC_PATH');
-        else if ($key == "assets") $path = $GLOBALS['CONFIG']->getConfig('ASSETS_PATH');
-        else if ($key == "js") $path = $GLOBALS['CONFIG']->getConfig('JS_PATH');
-        else $path = "";
-
-        $this->js[] = $path . $value;
+        $this->js[] = $this->getPath($key) . $value;
         
         return $this;
     }

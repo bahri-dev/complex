@@ -22,6 +22,8 @@ $router->get('', 'Home@index');
 $router->get('/login', 'User@login');
 $router->get('/signup', 'User@signup');
 $router->get('/logout', 'User@logout');
+$router->post('/login', 'User@signin');
+$router->post('/signup', 'User@register');
 // $router->post('/post_homE', 'Home@test', 'User@isLogin');
 // $router->get('/test/par/{id}/{type}', 'Home@test', 'User@isLogin');
 $router->rest('post', 'Post', 'User@isLogin');

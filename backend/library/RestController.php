@@ -9,6 +9,17 @@
  *      Rest Controller Class
  *
  *      RESTful API - index(GET), show(GET), new(GET), edit(GET), insert(POST), update(POST,PUT), remove(POST,DELETE)
+ * 
+ * Action	Expected API request
+ * Get list	GET http://my.api.url/posts?sort=["title","ASC"]&range=[0, 24]&filter={"title":"bar"}
+ * Get one record	GET http://my.api.url/posts/123
+ * Get several records	GET http://my.api.url/posts?filter={"id":[123,456,789]}
+ * Get related records	GET http://my.api.url/posts?filter={"author_id":345}
+ * Create a record	POST http://my.api.url/posts/123
+ * Update a record	PUT http://my.api.url/posts/123
+ * Update records	PUT http://my.api.url/posts?filter={"id":[123,124,125]}
+ * Delete a record	DELETE http://my.api.url/posts/123
+ * Delete records	DELETE http://my.api.url/posts?filter={"id":[123,124,125]}
  *
 **********************************************************************************************/
 
@@ -71,6 +82,7 @@ class RestController extends Controller {
                 $this->_getView()
                     ->setData('data', $data)
                     ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
+                    ->addCss('fontawesome-free-5.12.0/css/all.min.css', 'fonts')
                     ->addCss('style.css', 'css')
                     ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
                     ->addJs('popper/popper.min.js', 'assets')
