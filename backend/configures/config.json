@@ -1,10 +1,10 @@
 {
 	"ENV": "development",
 	"SITE_TITLE": "Complex",
-	"WEB_HOST": "complex.localhost",
+	"WEB_HOST": "localhost/complex",
 	"SQL_HOST": "localhost",
 	"SQL_USER": "root",
-	"SQL_PASSWORD": "",
+	"SQL_PASSWORD": "123456",
 	"SQL_DB": "complex",
 	"DEFAULT_PAGENUM": 10,
 	"TIME_ZONE": ""
