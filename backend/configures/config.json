@@ -7,5 +7,6 @@
 	"SQL_PASSWORD": "123456",
 	"SQL_DB": "complex",
 	"DEFAULT_PAGENUM": 10,
-	"TIME_ZONE": ""
+	"TIME_ZONE": "",
+	"ADMIN_PATH": "admin"
 }
