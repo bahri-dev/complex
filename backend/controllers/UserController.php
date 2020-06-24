@@ -2,6 +2,7 @@
 
 namespace Controllers;
 use Library\Controller as Controller;
+use Library\Log as Log;
 
 
 if ( ! defined('CORRECT_PATH')) exit();
@@ -18,6 +19,7 @@ class UserController extends Controller {
     public function isLogin()
     {
         // TODO
+        Log::addLog("session is " . $this->_getSession()->user);
         return true;
     }
 
@@ -33,6 +35,7 @@ class UserController extends Controller {
             ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
             ->addJs('popper/popper.min.js', 'assets')
             ->addJs('app.js', 'js')
+            ->setData('body_class_name', 'login-body')
             ->setLayout('basic')
             ->setPage('user/login');
     }
@@ -49,6 +52,7 @@ class UserController extends Controller {
             ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
             ->addJs('popper/popper.min.js', 'assets')
             ->addJs('app.js', 'js')
+            ->setData('body_class_name', 'login-body')
             ->setLayout('basic')
             ->setPage('user/signup');
     }
@@ -58,9 +62,12 @@ class UserController extends Controller {
      */
     public function signin()
     {
+        // TODO
         $email = $this->_getRequest()->getParameter('email', 'POST');
         $password = $this->_getRequest()->getParameter('password', 'POST');
-        // TODO
+        $remember = $this->_getRequest()->getParameter('check-remember', 'POST');
+        Log::addLog("email is " . $email . ", password is " . $password . ", remember is " . $remember);
+        // $this->_getResponse()->redirect('/');
     }
 
     /**
@@ -69,6 +76,24 @@ class UserController extends Controller {
     public function register()
     {
         // TODO
+        $email = $this->_getRequest()->getParameter('email', 'POST');
+        $password = $this->_getRequest()->getParameter('password', 'POST');
+        $rePassword = $this->_getRequest()->getParameter('re-password', 'POST');
+
+        // validate
+        if (!validateEmail($email)) {
+            $errMsg = "Email should be correct.";
+        }
+        else if ($password != $rePassword) {
+            $errMsg = "Password and Re-password should be same.";
+        }
+        else if (!validatePassword($password)) {
+            $errMsg = "Password should be at least 8 characters in length and should include at least one upper case letter, one number, and one special character.";
+        }
+        else {
+            $errMsg = "";
+        }
+        Log::addLog("validation error is " . $errMsg);
     }
 
     /**

@@ -215,7 +215,7 @@ class Complex {
 		if (!$flagCheckMiddleware) {
 			// middleware checked false
 			$this->response->setStatusCode(500);
-			Log::addLog("500 Middleware False");
+			Log::addLog("500 Middleware Failed");
 		}
 		else if ($flagNotFound) {
 			// not found controller or method

@@ -102,6 +102,7 @@ class View {
      */
     public function getPage()
     {
+        Log::addLog("page is " . $this->page);
         return PATH_VIEW_PAGES . $this->page . ".view.php";
     }
 
@@ -200,10 +201,6 @@ class View {
         global $view;
         $view = self::$instance;
 
-        // log
-        $log = Log::getLog();
-        if ($log) $this->setData('log', $log);
-
         // check template files exist
         $layout_file = PATH_VIEW_LAYOUTS . $this->layout . ".layout.php";
         if (!$flagErrorExist && !(file_exists($layout_file) && file_exists($this->getPage()))){
@@ -220,6 +217,10 @@ class View {
             
             $layout_file = PATH_VIEW_LAYOUTS . $this->layout . ".layout.php";
         }
+
+        // log
+        $log = Log::getLog();
+        if ($log) $this->setData('log', $log);
 
         // include layout file
         include_once($layout_file);

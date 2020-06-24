@@ -1,0 +1,12 @@
+// Sass configuration
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Sass Compile",
+            "type": "shell",
+            "command": "node-sass ./frontend/public/scss/style.scss ./frontend/public/css/style.css",
+            "group": "build"
+        }
+    ]
+}

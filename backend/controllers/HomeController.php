@@ -19,6 +19,8 @@ class HomeController extends Controller {
 
     public function index()
     {
+        // TODO
+        Log::addLog("theme css" . $GLOBALS['CONFIG']->getConfig('THEME')['CSS'][0][0]);
         $this->_getView()
             ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
             ->addCss('style.css', 'css')
@@ -28,6 +30,8 @@ class HomeController extends Controller {
             ->setPage('home/index');
     }
 
+    // TODO
+    // remove
     public function test($id, $type)
     {
         $post = PostModel::where("`id` >= 1")->andWhere("`id` < 10")->orderBy("title", false)->get();
