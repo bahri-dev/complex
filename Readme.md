@@ -43,6 +43,7 @@ From 10/23/2020 To ~
     * images
         * avatars
     * js
+    * scss
 * views
     * components
     * layouts

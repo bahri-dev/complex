@@ -27,7 +27,10 @@
 
     <body class="<?php echo $view->getData('body_class_name'); ?>">
         
-        <?php include($view->getPage()); ?>
+        <?php 
+            include($view->getPage());
+            if ($view->getData('log')) echo $view->getData('log');
+        ?>
 
         <!-- Imported Scripts -->
         <?php

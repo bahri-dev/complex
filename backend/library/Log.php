@@ -18,7 +18,8 @@
  */
 class Log {
 
-    public static $logs = array();
+    public static   $logs = array(),
+                    $flagVisible = false;
 
     public function __construct()
     {
@@ -42,15 +43,30 @@ class Log {
     }
 
     /**
-     *      show log
+     *      set visible to show log
      *      @return void
      */
-    public static function showLog()
+    public static function setVisible()
     {
-        // TODO
-        foreach (static::$logs as $index => $log) {
-            echo " | LOG_" . $index . ": " . $log . PHP_EOL;
+        static::$flagVisible = true;
+    }
+
+    /**
+     *      get log
+     *      @return string|null
+     */
+    public static function getLog()
+    {
+        if (static::$flagVisible) {
+            $result = "";
+            foreach (static::$logs as $index => $log) {
+                $result .= " | LOG_" . $index . ": " . $log . PHP_EOL;
+            }
         }
+        else {
+            $result = null;
+        }
+        return $result;
     }
 
 }

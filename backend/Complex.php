@@ -177,19 +177,34 @@ class Complex {
 			// set URI to router from request URI
 			$this->router->setRequest($this->request->getPath(), $this->request->getMethod());
 
+			// get controller & method
 			$controllerName = $this->router->getController();
 			$methodName = $this->router->getMethod();
+			$middlewareControllerName = $this->router->getController(true);
+			$middlewareMethodName = $this->router->getMethod(true);
+
 			$flagNotFound = true;
+			$flagCheckMiddleware = true;
+
+			// middleware
+			if ($middlewareControllerName && class_exists($middlewareControllerName)) {
+				$middlewareController = new $middlewareControllerName;
+				if ($middlewareMethodName && method_exists($middlewareControllerName, $middlewareMethodName)) {
+					$flagCheckMiddleware = $middlewareController->$middlewareMethodName();
+
+					Log::addLog(" middleware controller : " . $middlewareControllerName 
+						. ", method : " . $middlewareMethodName . ", result is : " . $flagCheckMiddleware);
+				}
+			}
 
 			// controller
-			if ($controllerName && class_exists($controllerName)) {
+			if ($flagCheckMiddleware && $controllerName && class_exists($controllerName)) {
 				$this->controller = new $controllerName;
 				// method
 				if ($methodName && method_exists($controllerName, $methodName)) {
 					// call function
 					Log::addLog("controller : " . $controllerName . ", method : " . $methodName);
 
-					// $this->controller->$methodName();
 					call_user_func_array(array($this->controller, $methodName), $this->router->getParameters());
 
 					$flagNotFound = false;
@@ -197,16 +212,22 @@ class Complex {
 			}
 		}
 
-		if ($flagNotFound) {
+		if (!$flagCheckMiddleware) {
+			// middleware checked false
+			$this->response->setStatusCode(500);
+			Log::addLog("500 Middleware False");
+		}
+		else if ($flagNotFound) {
+			// not found controller or method
 			$this->response->setStatusCode(404);
 			Log::addLog("404 Not Found");
 		}
 
+		// show logs in the case of development
+		if (static::$flagDevelop) Log::setVisible();
+
 		// reponse
 		$this->response->send();
-
-		// TODO
-		// if (static::$flagDevelop) Log::showLog();
 	}
 
 }

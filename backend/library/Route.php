@@ -30,6 +30,8 @@ class Route {
     private $routes = array(),                  // routes array
             $controller = null,                 // controller name
             $method = null,                     // method name
+            $middlewareController = null,       // middleware controller name
+            $middlewareMethod = null,           // middleware method name
             $parameters = array();              // parameters array
 
     private static $instance;                   // THE only instance of the class
@@ -142,8 +144,8 @@ class Route {
                     list($middlewareController, $middlewareMethod) = explode(self::SEPERATOR, $middleware);
                 }
                 else {
-                    $middlewareController = "";
-                    $middlewareMethod = "";
+                    $middlewareController = null;
+                    $middlewareMethod = null;
                 }
 
                 // uri
@@ -222,7 +224,9 @@ class Route {
 
                     // if matching
                     if ($flagSearch) {
+                        // controller
                         $this->controller = $route['CONTROLLER'];
+                        // method
                         $this->method = $route['METHOD'];
 
                         // parameters
@@ -233,6 +237,10 @@ class Route {
                             $temp = array_slice($temp, count($tempRoute));
                             $this->parameters = array_combine($route['PARAMETERS'], $temp);
                         }
+
+                        // middleware
+                        $this->middlewareController = $route['MIDDLEWARE_CONTROLLER'];
+                        $this->middlewareMethod = $route['MIDDLEWARE_METHOD'];
                         break;
                     }
                 }
@@ -242,21 +250,38 @@ class Route {
 
     /**
      *      get controller name
+     *      @param  bool    $isMiddleware
      *      @return string
      */
-    public function getController()
+    public function getController($isMiddleware=false)
     {
-        if ($this->controller) $this->controller = "Controllers\\" . $this->controller . "Controller";
-        return $this->controller;
+        if ($isMiddleware) {
+            // middleware controller
+            if ($this->middlewareController) $this->middlewareController = "Controllers\\" . $this->middlewareController . "Controller";
+            return $this->middlewareController;
+        }
+        else {
+            // controller
+            if ($this->controller) $this->controller = "Controllers\\" . $this->controller . "Controller";
+            return $this->controller;
+        }
     }
 
     /**
      *      get method name
+     *      @param  bool    $isMiddleware
      *      @return string
      */
-    public function getMethod()
+    public function getMethod($isMiddleware=false)
     {
-        return $this->method;
+        if ($isMiddleware) {
+            // middleware method
+            return $this->middlewareMethod;
+        }
+        else {
+            // method
+            return $this->method;
+        }
     }
 
     /**

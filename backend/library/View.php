@@ -200,6 +200,10 @@ class View {
         global $view;
         $view = self::$instance;
 
+        // log
+        $log = Log::getLog();
+        if ($log) $this->setData('log', $log);
+
         // check template files exist
         $layout_file = PATH_VIEW_LAYOUTS . $this->layout . ".layout.php";
         if (!$flagErrorExist && !(file_exists($layout_file) && file_exists($this->getPage()))){

@@ -33,7 +33,7 @@ class Response {
                 $statusText,                            // status text
                 $charset,                               // charset
                 $content,                               // content body
-                $cookies = array(),                     // content body
+                $cookies = array(),                     // cookies
                 $view,                                  // View instance
                 $flagAPI = false;                       // flag check if response is API
 
@@ -170,17 +170,29 @@ class Response {
      */
     public function setContent($value)
     {
+        // log
+        $log = Log::getLog();
+
         if (is_array($value)) {
+            // response as json
+
             array_walk_recursive($value, function(&$item,$key){
                 if ($item instanceof Model) {
                     $item = $item->getArrayData();
                 }
             });
+
+            // add log
+            if ($log) $value['log'] = $log;
             
             $this->content = json_encode($value);
         }
         else {
+            // response as text
             $this->content = (string) $value;
+
+            // add log
+            if ($log) $this->content .= $log;
         }
         
         return $this;

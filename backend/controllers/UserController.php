@@ -12,6 +12,18 @@ if ( ! defined('CORRECT_PATH')) exit();
  */
 class UserController extends Controller {
 
+    /**
+     *      middleware to check login
+     */
+    public function isLogin()
+    {
+        // TODO
+        return true;
+    }
+
+    /**
+     *      GET /login
+     */
     public function login()
     {
         $this->_getView()
@@ -25,6 +37,9 @@ class UserController extends Controller {
             ->setPage('user/login');
     }
 
+    /**
+     *      GET /signup
+     */
     public function signup()
     {
         $this->_getView()
@@ -38,6 +53,9 @@ class UserController extends Controller {
             ->setPage('user/signup');
     }
 
+    /**
+     *      POST /login
+     */
     public function signin()
     {
         $email = $this->_getRequest()->getParameter('email', 'POST');
@@ -45,11 +63,17 @@ class UserController extends Controller {
         // TODO
     }
 
+    /**
+     *      POST /signup
+     */
     public function register()
     {
         // TODO
     }
 
+    /**
+     *      GET /logout
+     */
     public function logout()
     {
         $this->_getResponse()

@@ -3,6 +3,6 @@
     if ( ! defined('CORRECT_PATH')) exit();
 
 ?>
-<div class="container">
+<div>
     <h1><?php echo $view->getData('content'); ?></h1>
 </div>
