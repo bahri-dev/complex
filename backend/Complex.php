@@ -203,11 +203,11 @@ class Complex {
 				// method
 				if ($methodName && method_exists($controllerName, $methodName)) {
 					// call function
-					Log::addLog("controller : " . $controllerName . ", method : " . $methodName);
-
 					call_user_func_array(array($this->controller, $methodName), $this->router->getParameters());
 
 					$flagNotFound = false;
+					
+					Log::addLog("controller : " . $controllerName . ", method : " . $methodName);
 				}
 			}
 		}
@@ -215,12 +215,12 @@ class Complex {
 		if (!$flagCheckMiddleware) {
 			// middleware checked false
 			$this->response->setStatusCode(500);
-			Log::addLog("500 Middleware Failed");
+			Log::addLog("Middleware Failed");
 		}
 		else if ($flagNotFound) {
 			// not found controller or method
 			$this->response->setStatusCode(404);
-			Log::addLog("404 Not Found");
+			Log::addLog("Controller and Method Not Found");
 		}
 
 		// show logs in the case of development

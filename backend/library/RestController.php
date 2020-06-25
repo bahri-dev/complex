@@ -81,12 +81,6 @@ class RestController extends Controller {
                 // html
                 $this->_getView()
                     ->setData('data', $data)
-                    ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
-                    ->addCss('fontawesome-free-5.12.0/css/all.min.css', 'fonts')
-                    ->addCss('style.css', 'css')
-                    ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
-                    ->addJs('popper/popper.min.js', 'assets')
-                    ->addJs('app.js', 'js')
                     ->setPage($this->path . '/' . $page);
             }
         }

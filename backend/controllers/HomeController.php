@@ -20,13 +20,9 @@ class HomeController extends Controller {
     public function index()
     {
         // TODO
-        Log::addLog("theme css" . $GLOBALS['CONFIG']->getConfig('THEME')['CSS'][0][0]);
+        // Log::addLog("theme css" . $GLOBALS['CONFIG']->getConfig('THEME')['CSS'][0][0]);
         $this->_getView()
-            ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
-            ->addCss('style.css', 'css')
-            ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
-            ->addJs('popper/popper.min.js', 'assets')
-            ->addJs('app.js', 'js')
+            // ->disableTheme()
             ->setPage('home/index');
     }
 
@@ -45,11 +41,6 @@ class HomeController extends Controller {
         $this->_getView()
             ->setData('title', 'Complex Test')
             ->setData('content', $post)
-            ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
-            ->addCss('style.css', 'css')
-            ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
-            ->addJs('popper/popper.min.js', 'assets')
-            ->addJs('app.js', 'js')
             ->setPage('home');
         
         // $this->_setJSON(true);

@@ -19,10 +19,13 @@ From 10/23/2020 To ~
     * admin
 * helps
     + common.help.php
+* languages
+    + en.json
 * library
     + Command.php
     + Controller.php
     + Database.php
+    + Language.php
     + Log.php
     + Model.php
     + Request.php
@@ -71,6 +74,7 @@ From 10/23/2020 To ~
 + Response class
 + View class
 + Controller & RestController class
++ multiple languages   === current ===
 + login & register & middleware   === current ===
 + Front-end html & javascript templates
 + common help

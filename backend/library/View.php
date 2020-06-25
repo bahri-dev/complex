@@ -26,7 +26,8 @@ class View {
                 $page,                              // view page file
                 $css,                               // css files
                 $js,                                // js files
-                $data;                              // data array
+                $data,                              // data array
+                $flagTheme = true;                  // data array
 
     private static $instance;                       // THE only instance of the class
 
@@ -222,8 +223,45 @@ class View {
         $log = Log::getLog();
         if ($log) $this->setData('log', $log);
 
+        // show default theme
+        $this->setTheme();
+
         // include layout file
         include_once($layout_file);
+    }
+
+    /**
+     *      set default theme 
+     *      using config.json THEME / CSS, JS
+     *      @return View
+     */
+    private function setTheme()
+    {
+        if ($this->flagTheme && null !== ($GLOBALS['CONFIG']->getConfig('THEME'))) {
+            if (is_array($GLOBALS['CONFIG']->getConfig('THEME')['CSS'])) {
+                // default css files
+                foreach ($GLOBALS['CONFIG']->getConfig('THEME')['CSS'] as $css) {
+                    $this->addCss($css[0], $css[1]);
+                }
+            }
+            if (is_array($GLOBALS['CONFIG']->getConfig('THEME')['JS'])) {
+                // default js files
+                foreach ($GLOBALS['CONFIG']->getConfig('THEME')['JS'] as $js) {
+                    $this->addJs($js[0], $js[1]);
+                }
+            }
+        }
+        return $this;
+    }
+
+    /**
+     *      disable default theme
+     *      @return View
+     */
+    public function disableTheme()
+    {
+        $this->flagTheme = false;
+        return $this;
     }
     
 }

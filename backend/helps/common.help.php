@@ -14,11 +14,11 @@
 
 
 /**
- *      generate random string
- *      @param  int     $len
+ *      generate token string
+ *      @param  string  $str
  *      @return string
  */
-function generateRandomString($len)
+function generateTokenString($str)
 {
     $result = "";
 

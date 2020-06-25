@@ -3,6 +3,7 @@
 namespace Controllers;
 use Library\Controller as Controller;
 use Library\Log as Log;
+use Models\UserModel;
 
 
 if ( ! defined('CORRECT_PATH')) exit();
@@ -29,12 +30,6 @@ class UserController extends Controller {
     public function login()
     {
         $this->_getView()
-            ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
-            ->addCss('fontawesome-free-5.12.0/css/all.min.css', 'fonts')
-            ->addCss('style.css', 'css')
-            ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
-            ->addJs('popper/popper.min.js', 'assets')
-            ->addJs('app.js', 'js')
             ->setData('body_class_name', 'login-body')
             ->setLayout('basic')
             ->setPage('user/login');
@@ -46,12 +41,6 @@ class UserController extends Controller {
     public function signup()
     {
         $this->_getView()
-            ->addCss('bootstrap/css/bootstrap.min.css', 'assets')
-            ->addCss('fontawesome-free-5.12.0/css/all.min.css', 'fonts')
-            ->addCss('style.css', 'css')
-            ->addJs('jquery/jquery-3.4.1.min.js', 'assets')
-            ->addJs('popper/popper.min.js', 'assets')
-            ->addJs('app.js', 'js')
             ->setData('body_class_name', 'login-body')
             ->setLayout('basic')
             ->setPage('user/signup');
@@ -75,7 +64,6 @@ class UserController extends Controller {
      */
     public function register()
     {
-        // TODO
         $email = $this->_getRequest()->getParameter('email', 'POST');
         $password = $this->_getRequest()->getParameter('password', 'POST');
         $rePassword = $this->_getRequest()->getParameter('re-password', 'POST');
@@ -91,9 +79,26 @@ class UserController extends Controller {
             $errMsg = "Password should be at least 8 characters in length and should include at least one upper case letter, one number, and one special character.";
         }
         else {
-            $errMsg = "";
+            // create new user
+            $user = UserModel::create(array(
+                'email' => $email,
+                'name' => "",
+                'password' => $password,
+            ));
+            if (!$user->save()) {
+                $errMsg = "New user is failed to save.";
+            }
+            else {
+                // success register
+                $errMsg = "";
+                $this->_getResponse()->redirect('/');
+            }
         }
-        Log::addLog("validation error is " . $errMsg);
+
+        if ($errMsg != "") {
+            // error
+            Log::addLog("validation error is " . $errMsg);
+        }
     }
 
     /**
