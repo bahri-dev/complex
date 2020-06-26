@@ -15,7 +15,7 @@
 
         <link rel="icon" href="/favicon.ico">
 
-        <title><?php echo $view->getData('title'); ?></title>
+        <title><?php echo $view->getData('title') ? $view->getData('title') : $view->getData('SITE_TITLE'); ?></title>
 
         <!-- Imported Styles -->
         <?php

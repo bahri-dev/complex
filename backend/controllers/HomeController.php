@@ -17,12 +17,18 @@ if ( ! defined('CORRECT_PATH')) exit();
  */
 class HomeController extends Controller {
 
+    /**
+     *      GET /
+     */
     public function index()
     {
         // TODO
         // Log::addLog("theme css" . $GLOBALS['CONFIG']->getConfig('THEME')['CSS'][0][0]);
         $this->_getView()
             // ->disableTheme()
+            ->setData('body_class_name', 'home-body')
+            ->setData('flagTopImage', true)
+            ->setData('user', $this->_getSession()->user)
             ->setPage('home/index');
     }
 
@@ -31,7 +37,7 @@ class HomeController extends Controller {
     public function test($id, $type)
     {
         $post = PostModel::where("`id` >= 1")->andWhere("`id` < 10")->orderBy("title", false)->get();
-        $user = UserModel::find(5);
+        $user = UserModel::find($id);
         // $post->update('user', $user)->save();
 
         $this->_getResponse()
@@ -40,8 +46,9 @@ class HomeController extends Controller {
 
         $this->_getView()
             ->setData('title', 'Complex Test')
-            ->setData('content', $post)
-            ->setPage('home');
+            ->setData('content', $user)
+            ->setData('user', $this->_getSession()->user)
+            ->setPage('home/index');
         
         // $this->_setJSON(true);
     }

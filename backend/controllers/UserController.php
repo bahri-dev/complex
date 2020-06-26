@@ -19,9 +19,8 @@ class UserController extends Controller {
      */
     public function isLogin()
     {
-        // TODO
         Log::addLog("session is " . $this->_getSession()->user);
-        return true;
+        return ($this->_getSession()->user) ? true : false;
     }
 
     /**
@@ -32,6 +31,7 @@ class UserController extends Controller {
         $this->_getView()
             ->setData('body_class_name', 'login-body')
             ->setLayout('basic')
+            ->setData('title', 'Log In')
             ->setPage('user/login');
     }
 
@@ -43,6 +43,7 @@ class UserController extends Controller {
         $this->_getView()
             ->setData('body_class_name', 'login-body')
             ->setLayout('basic')
+            ->setData('title', 'Sign Up')
             ->setPage('user/signup');
     }
 
@@ -51,12 +52,35 @@ class UserController extends Controller {
      */
     public function signin()
     {
-        // TODO
         $email = $this->_getRequest()->getParameter('email', 'POST');
         $password = $this->_getRequest()->getParameter('password', 'POST');
         $remember = $this->_getRequest()->getParameter('check-remember', 'POST');
         Log::addLog("email is " . $email . ", password is " . $password . ", remember is " . $remember);
-        // $this->_getResponse()->redirect('/');
+
+        // validate
+        if(!validateEmail($email)) {
+            $this->_getResponse()->redirect('/login?error=ERR1001');
+        }
+        else {
+            // find user
+            $user = UserModel::where("`email` LIKE '".$email."'")->get();
+            if (!$user->isExist()) {
+                $this->_getResponse()->redirect('/login?error=ERR1005');
+            }
+            else {
+                // check password
+                $hashed_password = $user->getAttribute('password');
+                if (!password_verify($password, $hashed_password)) {
+                    $this->_getResponse()->redirect('/login?error=ERR1006');
+                }
+                else {
+                    // session
+                    $this->_getSession()->user = $user->getAttribute('email');
+                    // If the password inputs matched the hashed password in the database
+                    $this->_getResponse()->redirect('/');
+                }
+            }
+        } 
     }
 
     /**
@@ -80,15 +104,19 @@ class UserController extends Controller {
         }
         else {
             // create new user
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
             $user = UserModel::create(array(
                 'email' => $email,
                 'name' => "",
-                'password' => $password,
+                'password' => $hashed_password,
             ));
             if (!$user->save()) {
                 $this->_getResponse()->redirect('/signup?error=ERR1004');
             }
             else {
+                // session
+                $this->_getSession()->user = $user->getAttribute('email');
+                Log::addLog("session is " . $this->_getSession()->user);
                 // success register
                 $this->_getResponse()->redirect('/');
             }
@@ -100,6 +128,18 @@ class UserController extends Controller {
      */
     public function logout()
     {
+        // session
+        $this->_getSession()->destroy();
+        $this->_getResponse()
+            ->redirect('/');
+    }
+
+    /**
+     *      GET /forgot-password
+     */
+    public function forgotPassword()
+    {
+        // TODO
         $this->_getResponse()
             ->redirect('/');
     }

@@ -21,7 +21,7 @@
                         }
                     ?>
 
-                    <form action="/login" method="POST" class="form">
+                    <form action="<?php echo $view->getData('WEB_PATH') ?>login" method="POST" class="form">
                         <div class="form-group col-12">
                             <div class="row">
                                 <label class="col-4 col-form-label" for="email">Email:</label>
@@ -56,6 +56,13 @@
                             <button type="submit" class="btn btn-primary">Sign</button>
                         </div>
                     </form>
+
+                    <div class="col-12 text-center">
+                        Don't you have an account? <a href="<?php echo $view->getData('WEB_PATH') ?>signup">Sign Up</a>
+                    </div>
+                    <div class="col-12 text-center mt-lg-1">
+                        <a href="<?php echo $view->getData('WEB_PATH') ?>forgot-password">Forgot your password?</a>
+                    </div>
 
                 </div>
             </div>

@@ -1,8 +1,6 @@
-html {
-    height: 100%;
-    body {
-        &.login-body {
-            height: 100%;
-        }
-    }
-}
+/* import scss */
+@import 'variables';
+@import 'globals';
+@import 'navbar';
+@import 'home';
+@import 'login';

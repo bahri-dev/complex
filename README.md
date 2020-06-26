@@ -75,7 +75,9 @@ From 10/23/2020 To ~
 + View class
 + Controller & RestController class
 + multiple languages class
-+ login & register & middleware   === current ===
-+ Front-end html & javascript templates
++ login & register & middleware
++ Front-end html templates   === current ===
++ Front-end css & scss   === current ===
++ Front-end javascript   === current ===
 + common help
 + Command class

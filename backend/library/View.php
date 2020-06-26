@@ -250,6 +250,9 @@ class View {
                     $this->addJs($js[0], $js[1]);
                 }
             }
+            // set some theme variables
+            $this->setData('WEB_PATH', $GLOBALS['CONFIG']->getConfig('WEB_PATH'));
+            $this->setData('SITE_TITLE', $GLOBALS['CONFIG']->getConfig('SITE_TITLE'));
         }
         return $this;
     }
