@@ -70,13 +70,13 @@ class UserController extends Controller {
 
         // validate
         if (!validateEmail($email)) {
-            $errMsg = "Email should be correct.";
+            $this->_getResponse()->redirect('/signup?error=ERR1001');
         }
         else if ($password != $rePassword) {
-            $errMsg = "Password and Re-password should be same.";
+            $this->_getResponse()->redirect('/signup?error=ERR1002');
         }
         else if (!validatePassword($password)) {
-            $errMsg = "Password should be at least 8 characters in length and should include at least one upper case letter, one number, and one special character.";
+            $this->_getResponse()->redirect('/signup?error=ERR1003');
         }
         else {
             // create new user
@@ -86,18 +86,12 @@ class UserController extends Controller {
                 'password' => $password,
             ));
             if (!$user->save()) {
-                $errMsg = "New user is failed to save.";
+                $this->_getResponse()->redirect('/signup?error=ERR1004');
             }
             else {
                 // success register
-                $errMsg = "";
                 $this->_getResponse()->redirect('/');
             }
-        }
-
-        if ($errMsg != "") {
-            // error
-            Log::addLog("validation error is " . $errMsg);
         }
     }
 

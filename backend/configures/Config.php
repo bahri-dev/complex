@@ -33,6 +33,7 @@ define('PATH_DEVELOPMENT',  PATH_BACKEND . 'development'. URI_SPLIT);           
 define('PATH_HELPS',        PATH_BACKEND . 'helps'. URI_SPLIT);                 // helps path
 define('PATH_LIBRARY',      PATH_BACKEND . 'library'. URI_SPLIT);               // library path
 define('PATH_MODELS',       PATH_BACKEND . 'models'. URI_SPLIT);                // models path
+define('PATH_LANGUAGES',    PATH_BACKEND . 'languages'. URI_SPLIT);             // languages path
 define('PATH_FRONTEND',     'frontend'. URI_SPLIT);                             // frontend path
 define('PATH_PUBLIC',       PATH_FRONTEND . 'public'. URI_SPLIT);               // public path
 define('PATH_VIEWS',        PATH_FRONTEND . 'views'. URI_SPLIT);                // views path
@@ -67,6 +68,7 @@ class Config{
         $this->setConfig('PUBLIC_PATH', $this->getConfig('WEB_PATH') . "public" . URI_SPLIT);
         $this->setConfig('ASSETS_PATH', $this->getConfig('PUBLIC_PATH') . "assets" . URI_SPLIT);
         $this->setConfig('CSS_PATH', $this->getConfig('PUBLIC_PATH') . "css" . URI_SPLIT);
+        $this->setConfig('SCSS_PATH', $this->getConfig('PUBLIC_PATH') . "scss" . URI_SPLIT);
         $this->setConfig('FONTS_PATH', $this->getConfig('PUBLIC_PATH') . "fonts" . URI_SPLIT);
         $this->setConfig('IMAGES_PATH', $this->getConfig('PUBLIC_PATH') . "images" . URI_SPLIT);
         $this->setConfig('JS_PATH', $this->getConfig('PUBLIC_PATH') . "js" . URI_SPLIT);
@@ -74,6 +76,7 @@ class Config{
 
     /**
      *      read config json file
+     *      @return  void
      */
     private function readConfigJSON()
     {

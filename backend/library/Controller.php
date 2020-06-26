@@ -8,7 +8,7 @@
  *
  *      Controller Class
  *
- *      Request, Response, View, Session instances
+ *      Request, Response, View, Session, Language instances
  *
 **********************************************************************************************/
 
@@ -18,6 +18,7 @@ use Library\Request as Request;
 use Library\Response as Response;
 use Library\View as View;
 use Library\Session as Session;
+use Library\Language as Language;
 
 
 /*
@@ -29,6 +30,7 @@ class Controller {
                 $response = null,               // Response instance
                 $view = null,                   // View instance
                 $session = null,                // Session instance
+                $language = null,               // Language instance
                 $flagJSON = false;              // flag JSON or HTML
 
 
@@ -68,6 +70,8 @@ class Controller {
     {
         if (is_null($this->view)) {
             $this->view = View::getInstance();
+            // set errors
+            $this->_setErrorsToView();
         }
         return $this->view;
     }
@@ -82,6 +86,30 @@ class Controller {
             $this->session = Session::getInstance();
         }
         return $this->session;
+    }
+
+    /**
+     *      get language
+     *      @return Language
+     */
+    protected function _getLanguage()
+    {
+        if (is_null($this->language)) {
+            $this->language = Language::getInstance();
+        }
+        return $this->language;
+    }
+
+    /**
+     *      set errors to view
+     *      @return void
+     */
+    private function _setErrorsToView()
+    {
+        $errCode = $this->_getRequest()->getParameter('error', 'GET');
+        $errMsg = "";
+        if ($errCode) $errMsg = $this->_getLanguage()->getData($errCode);
+        $this->view->setData('error_msg', $errMsg);
     }
 
     /**

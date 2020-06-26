@@ -1,7 +1,3 @@
-# complex-php-framework
-This is the Complex PHP Framework repository.
-
-
 # Complex2.0 framework
 
 
@@ -78,7 +74,7 @@ From 10/23/2020 To ~
 + Response class
 + View class
 + Controller & RestController class
-+ multiple languages   === current ===
++ multiple languages class
 + login & register & middleware   === current ===
 + Front-end html & javascript templates
 + common help

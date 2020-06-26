@@ -13,6 +13,14 @@
 
                 <div class="card-body">
 
+                    <?php 
+                        if ($view->getData('error_msg') != "") { 
+                            echo '<div class="alert alert-danger alert-dismissible fade show error-msg">
+                                <button type="button" class="close" data-dismiss="alert">&times;</button>'
+                                . $view->getData('error_msg') . '</div>';
+                        }
+                    ?>
+
                     <form action="/signup" method="POST" class="form">
                         <div class="form-group col-12">
                             <div class="row">

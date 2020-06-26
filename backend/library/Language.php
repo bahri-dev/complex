@@ -21,25 +21,21 @@ use Library\Log as Log;
  */
 class Language {
 
-    protected   $layout,                            // layout file
-                $page,                              // view page file
-                $css,                               // css files
-                $js,                                // js files
-                $data,                              // data array
-                $flagTheme = true;                  // data array
+    protected   $local,                             // local area
+                $datas;                             // language datas
 
     private static $instance;                       // THE only instance of the class
 
 
     public function __construct()
     {
-        $this->init();
+        $this->setLocal((($GLOBALS['CONFIG']->getConfig('DEFAULT_LANG'))?$GLOBALS['CONFIG']->getConfig('DEFAULT_LANG'):'en'));
     }
 
     /**
      *      get instance
-     *      @return     View
-     *      @example    View::getInstance()
+     *      @return     Language
+     *      @example    Language::getInstance()
      */
     public static function getInstance()
     {
@@ -52,26 +48,41 @@ class Language {
     }
 
     /**
-     *      init | clear
-     *      @param  string  $key
+     *      read language json file
+     *      @return  void
+     */
+    private function readLanguageJSON()
+    {
+        $string = file_get_contents(PATH_LANGUAGES . $this->local . ".json");
+        $json = json_decode($string, true);
+        $this->datas = array_merge($this->datas, $json);
+    }
+
+    /**
+     *      set local
+     *      @param  string  $local
      *      @return View
      */
-    public function init($key=null)
+    public function setLocal($local)
     {
-        if (is_null($key)) {
-            $this->layout = 'main';
-            $this->page = null;
-            $this->css = array();
-            $this->js = array();
-            $this->data = array();
-        }
-        else if ($key == 'layout') $this->layout = 'main';
-        else if ($key == 'page') $this->page = null;
-        else if ($key == 'css') $this->css = array();
-        else if ($key == 'js') $this->js = array();
-        else if ($key == 'data') $this->data = array();
+        $this->local = $local;
+        $this->datas = array();
+        $this->readLanguageJSON();
 
         return $this;
+    }
+
+    /**
+     *      get data value 
+     *      @param  string  $key
+     *      @return string
+     */
+    public function getData($key)
+    {
+        if (isset($this->datas[$key])) {
+            return $this->datas[$key];
+        }
+        return "";
     }
     
 }
