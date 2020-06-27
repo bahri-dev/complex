@@ -1,4 +1,3 @@
-// Sass configuration
 {
     "version": "2.0.0",
     "tasks": [
@@ -6,6 +5,18 @@
             "label": "Sass Compile",
             "type": "shell",
             "command": "node-sass ./frontend/public/scss/style.scss ./frontend/public/css/style.css",
+            "group": "build"
+        },
+        {
+            "label": "Javascript Compress",
+            "type": "shell",
+            "command": "uglifyjs ./frontend/public/js/app.js -o ./frontend/public/js/app.min.js -c -m",
+            "group": "build"
+        },
+        {
+            "label": "Sass Compile & Compress",
+            "type": "shell",
+            "command": "node-sass ./frontend/public/scss/style.scss ./frontend/public/css/style.min.css --output-style compressed",
             "group": "build"
         }
     ]

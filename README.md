@@ -47,11 +47,15 @@ From 10/23/2020 To ~
         * avatars
     * js
     * scss
+        * pages
+        * partials
 * views
     * components
     * layouts
     * pages
         * admin
+        * home
+        * user
 
 + .htaccess
 + index.php

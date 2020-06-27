@@ -1,6 +1,11 @@
-/* import scss */
+/* import main scss */
 @import 'variables';
 @import 'globals';
-@import 'navbar';
-@import 'home';
-@import 'login';
+
+/* import scss of partials */
+@import 'partials/navbar';
+@import 'partials/responsive';
+
+/* import scss of pages */
+@import 'pages/home';
+@import 'pages/login';

@@ -19,6 +19,7 @@ class UserModel extends Model {
         array('name' => 'email', 'type' => 'varchar', 'default' => null),
         array('name' => 'name', 'type' => 'varchar', 'default' => null),
         array('name' => 'password', 'type' => 'text', 'default' => null),
+        array('name' => 'token', 'type' => 'varchar', 'default' => null),
         array('name' => 'created_at', 'type' => 'datetime', 'default' => 'CURRENT_TIMESTAMP'),
     );
 

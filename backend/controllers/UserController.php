@@ -16,11 +16,49 @@ class UserController extends Controller {
 
     /**
      *      middleware to check login
+     *      @return bool
      */
     public function isLogin()
     {
-        Log::addLog("session is " . $this->_getSession()->user);
-        return ($this->_getSession()->user) ? true : false;
+        return ($this->getUserFromSession() ? true : false);
+    }
+
+    /**
+     *      generate API Token from user
+     *      @param  UserModel   $user
+     *      @return bool
+     */
+    public function generateAPITokenFromUser($user)
+    {
+        $api_token = generateJWT(array(
+            'id' => $user->getAttribute('id'),
+            'email' => $user->getAttribute('email'),
+            'token' => $user->getAttribute('token'),
+        ));
+        $this->_getSession()->authorized = $api_token;
+        return $api_token;
+    }
+
+    /**
+     *      get user from session
+     *      @return array
+     */
+    public function getUserFromSession()
+    {
+        $jwt = $this->_getSession()->authorized;
+        if ($jwt) {
+            $user = validateJWT($jwt);
+            if ($user) {
+                if (array_key_exists(array('id', 'email', 'token'), $user)) {
+                    return array(
+                        'id' => $user['id'],
+                        'email' => $user['email'],
+                        'token' => $user['token'],
+                    );
+                }
+            }
+        }
+        return null;
     }
 
     /**
@@ -75,7 +113,7 @@ class UserController extends Controller {
                 }
                 else {
                     // session
-                    $this->_getSession()->user = $user->getAttribute('email');
+                    $api_token = $this->generateAPITokenFromUser($user);
                     // If the password inputs matched the hashed password in the database
                     $this->_getResponse()->redirect('/');
                 }
@@ -105,18 +143,19 @@ class UserController extends Controller {
         else {
             // create new user
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            $token = generateAPIToken();
             $user = UserModel::create(array(
                 'email' => $email,
                 'name' => "",
                 'password' => $hashed_password,
+                'token' => $token,
             ));
             if (!$user->save()) {
                 $this->_getResponse()->redirect('/signup?error=ERR1004');
             }
             else {
                 // session
-                $this->_getSession()->user = $user->getAttribute('email');
-                Log::addLog("session is " . $this->_getSession()->user);
+                $api_token = $this->generateAPITokenFromUser($user);
                 // success register
                 $this->_getResponse()->redirect('/');
             }

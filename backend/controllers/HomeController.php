@@ -28,7 +28,7 @@ class HomeController extends Controller {
             // ->disableTheme()
             ->setData('body_class_name', 'home-body')
             ->setData('flagTopImage', true)
-            ->setData('user', $this->_getSession()->user)
+            ->setData('authorized', $this->_getSession()->authorized)
             ->setPage('home/index');
     }
 
@@ -47,7 +47,6 @@ class HomeController extends Controller {
         $this->_getView()
             ->setData('title', 'Complex Test')
             ->setData('content', $user)
-            ->setData('user', $this->_getSession()->user)
             ->setPage('home/index');
         
         // $this->_setJSON(true);
