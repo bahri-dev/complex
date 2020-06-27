@@ -63,7 +63,7 @@
             </form>
             <ul class="navbar-nav ml-1">
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
+                    <a class="nav-link" href="<?php echo $view->getData('WEB_PATH') ?>notification">
                         <i class="fa fa-bell"></i>
                         <span class="badge">3</span>
                     </a>
@@ -73,10 +73,9 @@
                         <img src="<?php echo $view->getData('WEB_PATH') ?>public/images/avatars/user-avatar-placeholder.png" class="avatar" alt="user avatar">
                     </a>
                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbar-user-dropdown">
-                        <a class="dropdown-item" href="#">My Profile</a>
-                        <a class="dropdown-item" href="#">Email</a>
-                        <a class="dropdown-item" href="#">Chat</a>
-                        <a class="dropdown-item" href="#">Notification</a>
+                        <a class="dropdown-item disabled" href="#"><small>test@email.com</small></a>
+                        <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>profile">My Profile</a>
+                        <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>admin">Admin</a>
                         <div class="dropdown-divider"></div>
                         <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>login">Log In</a>
                         <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>signup">Sign Up</a>

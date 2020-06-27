@@ -31,7 +31,8 @@ class Controller {
                 $view = null,                   // View instance
                 $session = null,                // Session instance
                 $language = null,               // Language instance
-                $flagJSON = false;              // flag JSON or HTML
+                $flagJSON = false,              // flag JSON or HTML
+                $errorCodes = array();          // enabled error codes
 
 
     public function __construct()
@@ -108,8 +109,23 @@ class Controller {
     {
         $errCode = $this->_getRequest()->getParameter('error', 'GET');
         $errMsg = "";
-        if ($errCode) $errMsg = $this->_getLanguage()->getData($errCode);
+        if ($errCode) {
+            if (empty($this->errorCodes) || in_array($errCode, $this->errorCodes)) {
+                $errMsg = $this->_getLanguage()->getData($errCode);
+            }
+        }
         $this->view->setData('error_msg', $errMsg);
+    }
+
+    /**
+     *      set error codes enabled
+     *      @param  mixed   $value
+     *      @return void
+     */
+    protected function _setErrorCodesEnabled($value)
+    {
+        if (is_array($value)) $this->errorCodes = $value;
+        else if (is_string($value)) $this->errorCodes[] = $value;
     }
 
     /**

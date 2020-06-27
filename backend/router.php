@@ -25,7 +25,7 @@ $router->get('/logout', 'User@logout');
 $router->get('/forgot-password', 'User@forgotPassword');
 $router->post('/login', 'User@signin');
 $router->post('/signup', 'User@register');
-// $router->get('/test/{id}/{type}', 'Home@test', 'User@isLogin');
+$router->get('/test/{id}/{type}', 'Home@test', 'User@isLogin');
 $router->rest('post', 'Post', 'User@isLogin');
 
 // TODO

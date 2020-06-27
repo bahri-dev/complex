@@ -40,6 +40,8 @@ function generateJWT($data)
 
     // Create token header as a JSON string
     $header = json_encode(['typ' => 'JWT', 'alg' => 'HS256']);
+    // add expire date
+    $data['exp_date'] = time() + TOKEN_EXP_DATE_LIMIT;
     // Create token payload as a JSON string
     $payload = json_encode($data);
 
@@ -83,7 +85,17 @@ function validateJWT($jwt)
     $base64UrlSignature = base64UrlEncode($signature);
 
     // verify it matches the signature provided in the token
-    if ($base64UrlSignature === $signatureProvided) return $payload;
+    if ($base64UrlSignature === $signatureProvided) {
+        try {
+            $data = json_decode($payload, true);
+            // verify expire date
+            $data['exp_verify'] = ($data['exp_date'] > time()) ? true : false;
+        }
+        catch(Exception $e) {
+            $data = $payload;
+        }
+        return $data;
+    }
     else return null;
 }
 

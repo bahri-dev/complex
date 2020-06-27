@@ -34,6 +34,7 @@ class Request {
             $requestParamters = array(),    // REQUEST parameters array
             $putParamters = null,           // PUT parameters array
             $cookieParamters = array(),     // Cookie parameters array
+            $headerParamters = array(),     // Header parameters array
             $ipAddress,                     // remote ip address
             $flagCLI,                       // cli checking flag
             $argv;                          // argv array
@@ -78,6 +79,7 @@ class Request {
         if (isset($_POST)) $this->postParamters = $_POST;
         if (isset($_REQUEST)) $this->requestParamters = $_REQUEST;
         if (isset($_COOKIE)) $this->cookieParamters = $_COOKIE;
+        if (function_exists('getallheaders')) $this->headerParamters = getallheaders();
         // parse_str(file_get_contents('php://input'), $this->putParamters);
         $this->putParamters = json_decode(file_get_contents('php://input'), true);
     }
@@ -197,6 +199,18 @@ class Request {
     {
         if ($type == 'GET' && isset($this->cookieParamters[$key]))
             return $this->cookieParamters[$key];
+        return null;
+    }
+
+    /**
+     *      get header
+     *      @param  string  $key
+     *      @return mixed
+     */
+    public function getHeader($key)
+    {
+        if (isset($this->headerParamters[$key]))
+            return $this->headerParamters[$key];
         return null;
     }
 

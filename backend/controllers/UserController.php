@@ -20,7 +20,7 @@ class UserController extends Controller {
      */
     public function isLogin()
     {
-        return ($this->getUserFromSession() ? true : false);
+        return ($this->getUserFromSessionOrHeader() ? true : false);
     }
 
     /**
@@ -43,18 +43,37 @@ class UserController extends Controller {
      *      get user from session
      *      @return array
      */
-    public function getUserFromSession()
+    public function getUserFromSessionOrHeader()
     {
-        $jwt = $this->_getSession()->authorized;
+        if ($this->_getSession()->authorized) {
+            // check session
+            $jwt = $this->_getSession()->authorized;
+        }
+        else if ($this->_getRequest()->getHeader('Authorization')) {
+            // check header
+            $jwt = $this->_getRequest()->getHeader('Authorization');
+            // bearer token
+            if (preg_match('/Bearer\s(\S+)/', $jwt, $matches)) {
+                $jwt = $matches[1];
+            }
+        }
+
         if ($jwt) {
-            $user = validateJWT($jwt);
-            if ($user) {
-                if (array_key_exists(array('id', 'email', 'token'), $user)) {
-                    return array(
-                        'id' => $user['id'],
-                        'email' => $user['email'],
-                        'token' => $user['token'],
-                    );
+            $json = validateJWT($jwt);
+            if ($json) {
+                if (array_key_exists('id', $json) 
+                    && array_key_exists('email', $json) 
+                    && array_key_exists('token', $json)
+                    && (array_key_exists('exp_verify', $json) && $json['exp_verify'])) {
+                        $user = UserModel::find($json['id']);
+                        // check user email & token
+                        if ($user->isExist()) {
+                            if ($user->getAttribute('email') == $json['email']
+                                && $user->getAttribute('token') == $json['token']) {
+                                    // success
+                                    return $user;
+                            }
+                        }
                 }
             }
         }
@@ -66,6 +85,9 @@ class UserController extends Controller {
      */
     public function login()
     {
+        $this->_setErrorCodesEnabled(array(
+            'ERR1001', 'ERR1005',  'ERR1006',
+        ));
         $this->_getView()
             ->setData('body_class_name', 'login-body')
             ->setLayout('basic')
@@ -78,6 +100,9 @@ class UserController extends Controller {
      */
     public function signup()
     {
+        $this->_setErrorCodesEnabled(array(
+            'ERR1001', 'ERR1002', 'ERR1003', 'ERR1004'
+        ));
         $this->_getView()
             ->setData('body_class_name', 'login-body')
             ->setLayout('basic')
