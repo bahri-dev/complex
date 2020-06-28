@@ -8,15 +8,21 @@
             "group": "build"
         },
         {
-            "label": "Javascript Compress",
+            "label": "Sass Compile & Compress",
+            "type": "shell",
+            "command": "node-sass ./frontend/public/scss/style.scss ./frontend/public/css/style.min.css --output-style compressed",
+            "group": "build"
+        },
+        {
+            "label": "Javascript Compress (uglifyjs - app.js)",
             "type": "shell",
             "command": "uglifyjs ./frontend/public/js/app.js -o ./frontend/public/js/app.min.js -c -m",
             "group": "build"
         },
         {
-            "label": "Sass Compile & Compress",
+            "label": "Javascript Compress (minify - api-client.js)",
             "type": "shell",
-            "command": "node-sass ./frontend/public/scss/style.scss ./frontend/public/css/style.min.css --output-style compressed",
+            "command": "minify ./frontend/public/js/api-client.js > ./frontend/public/js/api-client.min.js",
             "group": "build"
         }
     ]

@@ -45,7 +45,7 @@ define('CHARSET',           'utf8');                                // database 
 define('TABLE_PREFIX',      'complex_');                            // table prefix
 define('TABLE_SUFFIX',      '_table');                              // table suffix
 
-define('TOKEN_EXP_DATE_LIMIT', 24 * 3600);                          // token expire date time limit (unit is seconds)
+define('TOKEN_EXP_DATE_LIMIT',  24 * 3600);                         // token expire date time limit (unit is seconds)
 
 
 /*
