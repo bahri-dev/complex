@@ -81,8 +81,17 @@ v2.1 From 06/29/2020 To ~
 + Controller & RestController class
 + multiple languages class
 + login & register & middleware
-+ Front-end html templates   === current ===
-+ Front-end css & scss   === current ===
-+ Front-end javascript   === current ===
++ Front-end html templates
++ Front-end css & scss
++ Front-end javascript
 + common help
-+ Command class
++ RestController   === current ===
++ Command class   === current ===
+
+
+
+### TODO
++ RestController class ===>>> json, render, get, etc functions
++ Command class ===>>> cron, dump, restore, backup, create db, test some controller & method
++ sample restful controller (PostController)
++ API route ===>>> api_token, v1
