@@ -10,7 +10,7 @@
  *
  *      This contains all commands.
  *      command type : php index.php {command} [options]
- *      command : makemigrations, migrate, mysqldump, mysqlrestore, install, etc
+ *      command : makemigrations, migrate, mysqldump, mysqlrestore, install, cron, etc
  *      options : -u, -f, etc
  *
 **********************************************************************************************/

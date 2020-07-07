@@ -44,8 +44,12 @@ class RestController extends Controller {
         $str = static::class;
         $this->path = str_ireplace("Controller", "", substr($str, strrpos($str, '\\') + 1));
 
+        // set model
         if (is_null($model)) $model = "Models\\" . $this->path . "Model";
         $this->_setModel($model);
+
+        // set response default type as JSON
+        $this->_setJSON(true);
     }
 
     /**
@@ -69,7 +73,7 @@ class RestController extends Controller {
         if ($error) {
             // not content error
             $this->_getResponse()
-                ->setStatusCode(404);
+                ->setStatusCode(500);
         }
         else {
             if ($this->flagJSON) {
@@ -91,6 +95,8 @@ class RestController extends Controller {
      *      show list
      *      @method GET     /model
      *      @return void
+     *      response JSON {"status":"success", "count": count, "next": next, "previous": next, "result":[results]}
+     *      response HTML show.view.php
      */
     public function index()
     {
@@ -104,6 +110,8 @@ class RestController extends Controller {
      *      show item
      *      @method GET     /model/{id}
      *      @return void
+     *      response JSON {"status":"success", "result":result}
+     *      response HTML show.view.php
      */
     public function show($id)
     {
@@ -117,9 +125,12 @@ class RestController extends Controller {
      *      show new created item
      *      @method GET     /model/new
      *      @return void
+     *      response HTML new.view.php
      */
     public function new()
     {
+        $this->_setJSON(false);
+
         $this->_setResponse(null, "new");
     }
 
@@ -128,9 +139,12 @@ class RestController extends Controller {
      *      show edited item
      *      @method GET     /model/edit/{id}
      *      @return void
+     *      response HTML edit.view.php
      */
     public function edit($id)
     {
+        $this->_setJSON(false);
+
         $data = $this->model::find($id);
 
         $this->_setResponse($data, "edit", !$data->isExist());
@@ -141,6 +155,7 @@ class RestController extends Controller {
      *      add new item
      *      @method POST    /model
      *      @return void
+     *      response JSON {"status":"success", "message":"Success to insert new item."}
      */
     public function insert()
     {
@@ -156,6 +171,7 @@ class RestController extends Controller {
      *      update item     /model/{id}
      *      @method PUT
      *      @return void
+     *      response JSON {"status":"success", "id":id, "message":"Success to update the item."}
      */
     public function update($id)
     {
@@ -180,6 +196,7 @@ class RestController extends Controller {
      *      remove item
      *      @method DELETE  /model/{id}
      *      @return void
+     *      response JSON {"status":"success", "id":id, "message":"Success to remove a item."}
      */
     public function remove($id)
     {

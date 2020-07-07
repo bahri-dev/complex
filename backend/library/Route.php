@@ -106,7 +106,7 @@ class Route {
     }
 
     /**
-     *      Restful
+     *      Restful API
      *      @param  string  $uri
      *      @param  string  $controller
      *      @param  string  $middleware     default : ""
@@ -114,13 +114,13 @@ class Route {
      */
     public function rest($uri, $controller, $middleware="")
     {
-        $this->get($uri,                                            $controller . self::SEPERATOR . "index", $middleware);
-        $this->get($uri . URI_SPLIT . "new",                        $controller . self::SEPERATOR . "new", $middleware);
-        $this->get($uri . URI_SPLIT . "edit" . URI_SPLIT . "{id}",  $controller . self::SEPERATOR . "edit", $middleware);
-        $this->get($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "show", $middleware);
-        $this->post($uri,                                           $controller . self::SEPERATOR . "insert", $middleware);
-        $this->put($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "update", $middleware);
-        $this->delete($uri . URI_SPLIT . "{id}",                    $controller . self::SEPERATOR . "remove", $middleware);
+        $this->get($uri,                                            $controller . self::SEPERATOR . "index",    $middleware);
+        $this->get($uri . URI_SPLIT . "new",                        $controller . self::SEPERATOR . "new",      $middleware);
+        $this->get($uri . URI_SPLIT . "edit" . URI_SPLIT . "{id}",  $controller . self::SEPERATOR . "edit",     $middleware);
+        $this->get($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "show",     $middleware);
+        $this->post($uri,                                           $controller . self::SEPERATOR . "insert",   $middleware);
+        $this->put($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "update",   $middleware);
+        $this->delete($uri . URI_SPLIT . "{id}",                    $controller . self::SEPERATOR . "remove",   $middleware);
     }
 
     /**
