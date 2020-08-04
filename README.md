@@ -96,3 +96,4 @@ v2.1 From 06/29/2020 To ~
 + sample restful controller (PostController)
 + API route ===>>> api_token, v1
 + Response ===>>> CORS
++ Services ===>>> EmailService Class, PWAService Class, etc
