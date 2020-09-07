@@ -97,3 +97,4 @@ v2.1 From 06/29/2020 To ~
 + API route ===>>> api_token, v1
 + Response ===>>> CORS
 + Services ===>>> EmailService Class, PWAService Class, etc
++ npm node modules to use watch pack scss, js minimize, etc
