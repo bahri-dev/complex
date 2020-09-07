@@ -1,0 +1,27 @@
+{
+  "name": "complex",
+  "version": "2.1.0",
+  "description": "node projects for complex framework",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://star123good:git%23333%40hub%2112@github.com/star123good/complex-php-framework.git"
+  },
+  "keywords": [
+    "complex",
+    "php",
+    "framework",
+    "node",
+    "watch",
+    "webpack"
+  ],
+  "author": "STAR",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/star123good/complex-php-framework/issues"
+  },
+  "homepage": "https://github.com/star123good/complex-php-framework#readme"
+}
