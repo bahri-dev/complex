@@ -74,7 +74,7 @@ class Log {
      */
     public static function saveLogFile()
     {
-        //
+        // $GLOBALS['CONFIG']->getConfig('PATH_LOGS') . "log-" . date("y-m-d") . ".txt"
     }
 
 }
