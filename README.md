@@ -105,7 +105,7 @@ v2.1 From 06/29/2020 To ~
 + sample restful controller (PostController)
 + API route ===>>> api_token, v1
 + Response ===>>> CORS
-+ Services ===>>> EmailService Class, PWAService Class, etc
++ Services ===>>> EmailService Class, PWAService Class, CronService Class, etc
 + npm node modules to use watch pack scss, js minimize, etc
 + composer for app
 + Middlewares ===>>> AuthMiddleware Class
