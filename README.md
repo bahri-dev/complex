@@ -15,27 +15,30 @@ v2.1 From 06/29/2020 To ~
 #### backend
 * configures
     + config.json
+    + config.example.json
     + Config.php
 * controllers
     * admin
 * helps
     + common.help.php
-* languages
-    + en.json
 * library
     + Command.php
     + Controller.php
     + Database.php
     + Language.php
     + Log.php
+    + Middleware.php
     + Model.php
     + Request.php
     + Response.php
     + RestController.php
     + Route.php
+    + Service.php
     + Session.php
     + View.php
+* middlewares
 * models
+* services
 + Complex.php
 + router.php
 
@@ -50,6 +53,12 @@ v2.1 From 06/29/2020 To ~
     * scss
         * pages
         * partials
+* resources
+    * js
+    * languages
+        * en.json
+    * logs
+    * scss
 * views
     * components
     * layouts
@@ -98,3 +107,6 @@ v2.1 From 06/29/2020 To ~
 + Response ===>>> CORS
 + Services ===>>> EmailService Class, PWAService Class, etc
 + npm node modules to use watch pack scss, js minimize, etc
++ composer for app
++ Middlewares ===>>> AuthMiddleware Class
++ logs

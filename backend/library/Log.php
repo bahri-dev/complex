@@ -69,4 +69,12 @@ class Log {
         return $result;
     }
 
+    /**
+     *      save logs to file
+     */
+    public static function saveLogFile()
+    {
+        //
+    }
+
 }

@@ -32,11 +32,16 @@ define('PATH_CONTROLLERS',  PATH_BACKEND . 'controllers'. URI_SPLIT);           
 define('PATH_DEVELOPMENT',  PATH_BACKEND . 'development'. URI_SPLIT);           // development path
 define('PATH_HELPS',        PATH_BACKEND . 'helps'. URI_SPLIT);                 // helps path
 define('PATH_LIBRARY',      PATH_BACKEND . 'library'. URI_SPLIT);               // library path
+define('PATH_MIDDLEWARES',  PATH_BACKEND . 'middlewares'. URI_SPLIT);           // middlewares path
 define('PATH_MODELS',       PATH_BACKEND . 'models'. URI_SPLIT);                // models path
-define('PATH_LANGUAGES',    PATH_BACKEND . 'languages'. URI_SPLIT);             // languages path
+define('PATH_SERVICES',     PATH_BACKEND . 'services'. URI_SPLIT);              // services path
+
 define('PATH_FRONTEND',     'frontend'. URI_SPLIT);                             // frontend path
 define('PATH_PUBLIC',       PATH_FRONTEND . 'public'. URI_SPLIT);               // public path
+define('PATH_RESOURCES',    PATH_FRONTEND . 'resources'. URI_SPLIT);            // resources path
 define('PATH_VIEWS',        PATH_FRONTEND . 'views'. URI_SPLIT);                // views path
+define('PATH_LANGUAGES',        PATH_RESOURCES . 'languages'. URI_SPLIT);       // languages path
+define('PATH_LOGS',             PATH_RESOURCES . 'logs'. URI_SPLIT);            // log files path
 define('PATH_VIEW_COMPONENTS',  PATH_VIEWS . 'components'. URI_SPLIT);          // components path
 define('PATH_VIEW_LAYOUTS',     PATH_VIEWS . 'layouts'. URI_SPLIT);             // layouts path
 define('PATH_VIEW_PAGES',       PATH_VIEWS . 'pages'. URI_SPLIT);               // pages path

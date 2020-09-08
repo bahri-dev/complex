@@ -29,7 +29,8 @@ class Language {
 
     public function __construct()
     {
-        $this->setLocal((($GLOBALS['CONFIG']->getConfig('DEFAULT_LANG'))?$GLOBALS['CONFIG']->getConfig('DEFAULT_LANG'):'en'));
+        $this->setLocal((($GLOBALS['CONFIG']->getConfig('DEFAULT_LANG')) ?
+            $GLOBALS['CONFIG']->getConfig('DEFAULT_LANG') : 'en'));
     }
 
     /**
