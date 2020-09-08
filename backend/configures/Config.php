@@ -46,6 +46,8 @@ define('PATH_VIEW_COMPONENTS',  PATH_VIEWS . 'components'. URI_SPLIT);          
 define('PATH_VIEW_LAYOUTS',     PATH_VIEWS . 'layouts'. URI_SPLIT);             // layouts path
 define('PATH_VIEW_PAGES',       PATH_VIEWS . 'pages'. URI_SPLIT);               // pages path
 
+define('PATH_VENDOR',       'vendor'. URI_SPLIT);                               // vendor path
+
 define('CHARSET',           'utf8');                                // database charset
 define('TABLE_PREFIX',      'complex_');                            // table prefix
 define('TABLE_SUFFIX',      '_table');                              // table suffix

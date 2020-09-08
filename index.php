@@ -11,16 +11,15 @@
 
 define('CORRECT_PATH', "COMPLEX_CORRECT_PATH");
 define('CONFIG_FILEPATH', "backend/configures/Config.php");
-define('VENDOR_FILEPATH', "vendor/autoload.php");
 
-
-// requre vendor autoload php
-require_once(VENDOR_FILEPATH);
 
 // require config php
 require_once(CONFIG_FILEPATH);
 // create config object
 $CONFIG = new Config();
+
+// requre vendor autoload php
+require_once(PATH_VENDOR . 'autoload.php');
 
 // require common help php
 require_once(PATH_HELPS . 'common.help.php');
