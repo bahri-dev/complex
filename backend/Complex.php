@@ -223,7 +223,7 @@ class Complex {
 
 		if (!$flagCheckMiddleware) {
 			// middleware checked false
-			$this->middleware->errorHandler();
+			$this->middlewares[count($this->middlewares)-1]->errorHandler();
 		}
 		else if ($flagNotFound) {
 			// not found controller or method
