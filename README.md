@@ -96,6 +96,9 @@ v2.1 From 06/29/2020 To ~
 + common help
 + RestController   === current ===
 + Command class   === current ===
++ npm node modules to use watch pack scss, js minimize, etc
++ composer for app
++ Middlewares Class
 
 
 
@@ -106,7 +109,4 @@ v2.1 From 06/29/2020 To ~
 + API route ===>>> api_token, v1
 + Response ===>>> CORS
 + Services ===>>> EmailService Class, PWAService Class, CronService Class, etc
-+ npm node modules to use watch pack scss, js minimize, etc
-+ composer for app
-+ Middlewares ===>>> AuthMiddleware Class
 + logs

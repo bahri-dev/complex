@@ -4,6 +4,8 @@ namespace Controllers;
 use Library\Controller as Controller;
 use Library\Log as Log;
 use Models\UserModel;
+use Services\JWTService;
+use Services\ValidateService;
 
 
 if ( ! defined('CORRECT_PATH')) exit();
@@ -21,7 +23,7 @@ class UserController extends Controller {
      */
     public function generateAPITokenFromUser($user)
     {
-        $api_token = generateJWT(array(
+        $api_token = JWTService::generateJWT(array(
             'id' => $user->getAttribute('id'),
             'email' => $user->getAttribute('email'),
             'token' => $user->getAttribute('token'),
@@ -71,7 +73,7 @@ class UserController extends Controller {
         Log::addLog("email is " . $email . ", password is " . $password . ", remember is " . $remember);
 
         // validate
-        if(!validateEmail($email)) {
+        if(!ValidateService::validateEmail($email)) {
             $this->_getResponse()->redirect('/login?error=ERR1001');
         }
         else {
@@ -106,19 +108,19 @@ class UserController extends Controller {
         $rePassword = $this->_getRequest()->getParameter('re-password', 'POST');
 
         // validate
-        if (!validateEmail($email)) {
+        if (!ValidateService::validateEmail($email)) {
             $this->_getResponse()->redirect('/signup?error=ERR1001');
         }
         else if ($password != $rePassword) {
             $this->_getResponse()->redirect('/signup?error=ERR1002');
         }
-        else if (!validatePassword($password)) {
+        else if (!ValidateService::validatePassword($password)) {
             $this->_getResponse()->redirect('/signup?error=ERR1003');
         }
         else {
             // create new user
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-            $token = generateAPIToken();
+            $token = JWTService::generateAPIToken();
             $user = UserModel::create(array(
                 'email' => $email,
                 'name' => "",
