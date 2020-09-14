@@ -170,6 +170,17 @@ class Request {
     }
 
     /**
+     *      add parameter to request
+     *      @param  string  $key
+     *      @param  mixed   $value
+     *      @return void
+     */
+    public function addParameter($key, $value)
+    {
+        $this->requestParamters[$key] = $value;
+    }
+
+    /**
      *      get parameters
      *      @param  string  $type       GET | POST | PUT | DELETE | null
      *      @return array

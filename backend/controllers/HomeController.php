@@ -7,7 +7,6 @@ use Library\Log;
 use Models\UserModel;
 use Models\PostModel;
 use Models\PostCategoryModel;
-use Controllers\UserController;
 
 
 if ( ! defined('CORRECT_PATH')) exit();
@@ -41,16 +40,13 @@ class HomeController extends Controller {
         $user = UserModel::find($id);
         // $post->update('user', $user)->save();
 
-        $userController = new UserController();
-
         $this->_getResponse()
             ->setContent(['id' => $id, 'type' => $type]);
             // ->redirect('/post');
 
         $this->_getView()
             ->setData('title', 'Complex Test')
-            ->setData('authorized', $userController->getUserFromSessionOrHeader()->getAttribute('token'))
-            // ->setData('authorized', $user->getAttribute('token'))
+            ->setData('authorized', $this->_getRequest()->getParameter('user')->getAttribute('token'))
             ->setPage('home/index');
         
         // $this->_setJSON(true);

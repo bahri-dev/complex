@@ -20,9 +20,5 @@ use Library\Service as Service;
  *      Cron Service Class
  */
 class CronService extends Service {
-
-    public function __construct()
-    {
-    }
-
+    
 }

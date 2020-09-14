@@ -73,7 +73,8 @@ class RestController extends Controller {
         if ($error) {
             // not content error
             $this->_getResponse()
-                ->setStatusCode(500);
+                ->setStatusCode(500)
+                ->setContent($data);
         }
         else {
             if ($this->flagJSON) {
