@@ -31,7 +31,7 @@ class AuthMiddleware extends Middleware {
      */
     public function handle()
     {
-        return false;
+        return true;
     }
 
     /**

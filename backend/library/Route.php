@@ -29,7 +29,7 @@ class Route {
 
     private $routes = array(),                  // routes array
             $initMiddlewares = array(),         // initialized middlewares
-            $routeIndex = null,                 // current index of routes
+            $routeIndex = array(),              // current index of routes
             $controller = null,                 // controller name
             $method = null,                     // method name
             $parameters = array(),              // parameters array
@@ -70,12 +70,13 @@ class Route {
      *      get method
      *      @param  string  $uri
      *      @param  string  $action
+     *      @param  bool    $isClearIndex
      *      @return Route
      *      @example    $router->get('path_to/active/{params1}/{params2}', 'Controller@methods')
      */
-    public function get($uri, $action)
+    public function get($uri, $action, $isClearIndex=true)
     {
-        $this->addRoute('GET', $uri, $action);
+        $this->addRoute('GET', $uri, $action, $isClearIndex);
         return $this;
     }
 
@@ -83,11 +84,12 @@ class Route {
      *      post method
      *      @param  string  $uri
      *      @param  string  $action
+     *      @param  bool    $isClearIndex
      *      @return Route
      */
-    public function post($uri, $action)
+    public function post($uri, $action, $isClearIndex=true)
     {
-        $this->addRoute('POST', $uri, $action);
+        $this->addRoute('POST', $uri, $action, $isClearIndex);
         return $this;
     }
 
@@ -95,11 +97,12 @@ class Route {
      *      put method
      *      @param  string  $uri
      *      @param  string  $action
+     *      @param  bool    $isClearIndex
      *      @return Route
      */
-    public function put($uri, $action)
+    public function put($uri, $action, $isClearIndex=true)
     {
-        $this->addRoute('PUT', $uri, $action);
+        $this->addRoute('PUT', $uri, $action, $isClearIndex);
         return $this;
     }
 
@@ -107,11 +110,12 @@ class Route {
      *      delete method
      *      @param  string  $uri
      *      @param  string  $action
+     *      @param  bool    $isClearIndex
      *      @return Route
      */
-    public function delete($uri, $action)
+    public function delete($uri, $action, $isClearIndex=true)
     {
-        $this->addRoute('DELETE', $uri, $action);
+        $this->addRoute('DELETE', $uri, $action, $isClearIndex);
         return $this;
     }
 
@@ -123,13 +127,13 @@ class Route {
      */
     public function rest($uri, $controller)
     {
-        $this->get($uri,                                            $controller . self::SEPERATOR . "index");
-        $this->get($uri . URI_SPLIT . "new",                        $controller . self::SEPERATOR . "new");
-        $this->get($uri . URI_SPLIT . "edit" . URI_SPLIT . "{id}",  $controller . self::SEPERATOR . "edit");
-        $this->get($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "show");
-        $this->post($uri,                                           $controller . self::SEPERATOR . "insert");
-        $this->put($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "update");
-        $this->delete($uri . URI_SPLIT . "{id}",                    $controller . self::SEPERATOR . "remove");
+        $this->get($uri,                                            $controller . self::SEPERATOR . "index",    true);
+        $this->get($uri . URI_SPLIT . "new",                        $controller . self::SEPERATOR . "new",      false);
+        $this->get($uri . URI_SPLIT . "edit" . URI_SPLIT . "{id}",  $controller . self::SEPERATOR . "edit",     false);
+        $this->get($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "show",     false);
+        $this->post($uri,                                           $controller . self::SEPERATOR . "insert",   false);
+        $this->put($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "update",   false);
+        $this->delete($uri . URI_SPLIT . "{id}",                    $controller . self::SEPERATOR . "remove",   false);
         return $this;
     }
 
@@ -153,9 +157,10 @@ class Route {
      *      @param  string  $type
      *      @param  string  $uri
      *      @param  string  $action
+     *      @param  bool    $isClearIndex
      *      @return void
      */
-    private function addRoute($type, $uri, $action)
+    private function addRoute($type, $uri, $action, $isClearIndex)
     {
         if (in_array($type, self::METHODS)) {
             // check action has '@'
@@ -177,7 +182,12 @@ class Route {
                 );
 
                 // index of routes
-                $this->routeIndex = count($this->routes) - 1;
+                if ($isClearIndex) {
+                    $this->routeIndex = array(count($this->routes) - 1);
+                }
+                else {
+                    $this->routeIndex[] = count($this->routes) - 1;
+                }
             }
         }
     }
@@ -189,8 +199,10 @@ class Route {
      */
     private function addMiddleware($middleware)
     {
-        if (is_string($middleware) && $this->routeIndex >= 0) {
-            $this->routes[$this->routeIndex]['MIDDLEWARES'][] = $middleware;
+        if (is_string($middleware) && !empty($this->routeIndex)) {
+            foreach($this->routeIndex as $index) {
+                $this->routes[$index]['MIDDLEWARES'][] = $middleware;
+            }
         }
     }
 

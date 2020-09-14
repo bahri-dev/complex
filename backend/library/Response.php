@@ -271,6 +271,7 @@ class Response {
      */
     public function sendContent()
     {
+        if (is_null($this->content)) $this->content = json_encode(null);
         echo $this->content;
         return $this;
     }
