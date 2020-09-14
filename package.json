@@ -5,13 +5,12 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "npm run development",
-    "development": "npx webpack --config webpack.config.js",
-    "watch": "npm run development -- --watch",
-    "watch-poll": "npm run watch -- --watch-poll",
-    "hot": "cross-env NODE_ENV=development node_modules/webpack-dev-server/bin/webpack-dev-server.js --inline --hot --config=node_modules/laravel-mix/setup/webpack.config.js",
-    "prod": "npm run production",
-    "production": "cross-env NODE_ENV=production node_modules/webpack/bin/webpack.js --no-progress --hide-modules --config=node_modules/laravel-mix/setup/webpack.config.js"
+    "dev": "npm run webpack && npm run sass",
+    "prod": "npm run webpack-prod && npm run sass-prod",
+    "webpack": "NODE_ENV=development npx webpack --config webpack.config.js",
+    "webpack-prod": "NODE_ENV=production npx webpack --config webpack.config.js",
+    "sass": "node-sass frontend/resources/scss/style.scss frontend/public/css/style.css",
+    "sass-prod": "node-sass frontend/resources/scss/style.scss frontend/public/css/style.min.css --output-style compressed"
   },
   "repository": {
     "type": "git",
@@ -40,9 +39,13 @@
   },
   "devDependencies": {
     "css-loader": "^4.3.0",
+    "extract-css-chunks-webpack-plugin": "^4.7.5",
+    "extract-text-webpack-plugin": "^3.0.2",
     "gulp": "^4.0.2",
     "gulp-sass": "^4.1.0",
+    "mini-css-extract-plugin": "^0.11.2",
     "node-sass": "^4.14.1",
+    "postcss-loader": "^4.0.1",
     "sass": "^1.26.10",
     "sass-loader": "^10.0.2",
     "style-loader": "^1.2.1",
