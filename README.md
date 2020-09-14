@@ -99,6 +99,7 @@ v2.1 From 06/29/2020 To ~
 + npm node modules to use watch pack scss, js minimize, etc
 + composer for app
 + Middlewares Class
++ Services classes (JWTService Class, ValidateService Class)
 
 
 
@@ -107,6 +108,6 @@ v2.1 From 06/29/2020 To ~
 + Command class ===>>> cron, dump, restore, backup, create db, test some controller & method
 + sample restful controller (PostController)
 + API route ===>>> api_token, v1
-+ Response ===>>> CORS
++ Response ===>>> CORS (using middleware)
 + Services ===>>> EmailService Class, PWAService Class, CronService Class, etc
 + logs

@@ -88,4 +88,13 @@ class Middleware {
         Log::addLog("Middleware " . get_class($this) . " Failed");
     }
 
+    /**
+     *      after handler
+     *      @return void
+     */
+    public function afterHandler()
+    {
+        // nothing
+    }
+
 }

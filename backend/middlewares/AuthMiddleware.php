@@ -15,6 +15,7 @@
 
 use Library\Middleware as Middleware;
 use Services\JWTService;
+use Models\UserModel;
 
 
 /*
@@ -68,7 +69,7 @@ class AuthMiddleware extends Middleware {
             }
         }
 
-        if ($jwt) {
+        if (isset($jwt) && $jwt) {
             $json = JWTService::validateJWT($jwt);
 
             if ($json) {

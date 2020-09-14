@@ -84,13 +84,10 @@ class Config{
         $this->setConfig('IMAGES_PATH',     $this->getConfig('PUBLIC_PATH') . "images" . URI_SPLIT);
         $this->setConfig('JS_PATH',         $this->getConfig('PUBLIC_PATH') . "js" . URI_SPLIT);
 
-        // middlewares & services
-        // enable to add some middlewares and services
+        // middlewares
+        // enable to add some middlewares
         $this->middlewares = array(
-            // 'Auth',
-        );
-        $this->services = array(
-            // 'Email'
+            'CORS',
         );
     }
 
@@ -137,15 +134,6 @@ class Config{
     public function getMiddlewares()
     {
         return $this->middlewares;
-    }
-
-    /**
-     *      get services
-     *      @return array
-     */
-    public function getServices()
-    {
-        return $this->services;
     }
 
 }

@@ -33,9 +33,8 @@ class Complex {
     		$command,                         	// Command Class Instance
     		$request,                         	// Request Class Instance
     		$response,                        	// Response Class Instance
-    		$middleware,                        // Middleware Class Instance
-    		$initMiddlewares,                   // Initialized Middleware Class Name List
-    		$enabledServices;                   // Service Class Name List
+    		$middlewares,                       // Middleware Class Instance List
+    		$initMiddlewares;                   // Initialized Middleware Class Name List
 	
 	private static 	$flagDevelop;				// environment is development
 			
@@ -62,9 +61,7 @@ class Complex {
 		// middlewares from config
 		$this->initMiddlewares = $GLOBALS['CONFIG']->getMiddlewares();
 		$this->router->initMiddlewares($this->initMiddlewares);
-
-		// services from config
-		$this->enabledServices = $GLOBALS['CONFIG']->getServices();
+		$this->middlewares = array();
 		
 		// create new command
 		if ($this->request->isCLI()) {
@@ -198,9 +195,10 @@ class Complex {
 			// middleware
 			if (!empty($middlewareNames)) {
 				foreach($middlewareNames as $middlewareName) {
-					$this->middleware = new $middlewareName;
+					$middleware = new $middlewareName;
+					$this->middlewares[] = $middleware;
 
-					$flagCheckMiddleware = $this->middleware->handle();
+					$flagCheckMiddleware = $middleware->handle();
 					Log::addLog(" middlewares : " . $middlewareName . ", checking result : " . $flagCheckMiddleware);
 
 					if (!$flagCheckMiddleware) break;
@@ -231,6 +229,11 @@ class Complex {
 			// not found controller or method
 			$this->response->setStatusCode(404);
 			Log::addLog("Controller and Method Not Found");
+		}
+
+		// after middleware check
+		foreach($this->middlewares as $middleware) {
+			$middleware->afterHandler();
 		}
 
 		// show logs in the case of development
