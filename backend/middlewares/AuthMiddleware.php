@@ -1,6 +1,6 @@
 <?php
 
-    namespace Services;
+    namespace Middlewares;
 
     if ( ! defined('CORRECT_PATH')) exit();
 
@@ -23,6 +23,24 @@ class AuthMiddleware extends Middleware {
 
     public function __construct()
     {
+    }
+
+    /**
+     *      handler
+     *      @return bool
+     */
+    public function handle()
+    {
+        return false;
+    }
+
+    /**
+     *      error handler
+     *      @return void
+     */
+    public function errorHandler()
+    {
+        $this->_getResponse()->setStatusCode(401);
     }
 
 }

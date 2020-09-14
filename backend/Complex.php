@@ -32,7 +32,10 @@ class Complex {
     		$controller,                      	// Controller Class Instance
     		$command,                         	// Command Class Instance
     		$request,                         	// Request Class Instance
-    		$response;                        	// Response Class Instance
+    		$response,                        	// Response Class Instance
+    		$middleware,                        // Middleware Class Instance
+    		$initMiddlewares,                   // Initialized Middleware Class Name List
+    		$enabledServices;                   // Service Class Name List
 	
 	private static 	$flagDevelop;				// environment is development
 			
@@ -55,6 +58,13 @@ class Complex {
 
 		// get router from global router
 		$this->router = Route::getInstance();
+
+		// middlewares from config
+		$this->initMiddlewares = $GLOBALS['CONFIG']->getMiddlewares();
+		$this->router->initMiddlewares($this->initMiddlewares);
+
+		// services from config
+		$this->enabledServices = $GLOBALS['CONFIG']->getServices();
 		
 		// create new command
 		if ($this->request->isCLI()) {
@@ -180,21 +190,22 @@ class Complex {
 			// get controller & method
 			$controllerName = $this->router->getController();
 			$methodName = $this->router->getMethod();
-			$middlewareControllerName = $this->router->getController(true);
-			$middlewareMethodName = $this->router->getMethod(true);
+			$middlewareNames = $this->router->getMiddlewares();
 
 			$flagNotFound = true;
 			$flagCheckMiddleware = true;
 
 			// middleware
-			if ($middlewareControllerName && class_exists($middlewareControllerName)) {
-				$middlewareController = new $middlewareControllerName;
-				if ($middlewareMethodName && method_exists($middlewareControllerName, $middlewareMethodName)) {
-					$flagCheckMiddleware = $middlewareController->$middlewareMethodName();
+			if (!empty($middlewareNames)) {
+				foreach($middlewareNames as $middlewareName) {
+					$this->middleware = new $middlewareName;
 
-					Log::addLog(" middleware controller : " . $middlewareControllerName 
-						. ", method : " . $middlewareMethodName . ", result is : " . $flagCheckMiddleware);
+					$flagCheckMiddleware = $this->middleware->handle();
+					Log::addLog(" middlewares : " . $middlewareName . ", checking result : " . $flagCheckMiddleware);
+
+					if (!$flagCheckMiddleware) break;
 				}
+				
 			}
 
 			// controller
@@ -214,8 +225,7 @@ class Complex {
 
 		if (!$flagCheckMiddleware) {
 			// middleware checked false
-			$this->response->setStatusCode(500);
-			Log::addLog("Middleware Failed");
+			$this->middleware->errorHandler();
 		}
 		else if ($flagNotFound) {
 			// not found controller or method

@@ -28,17 +28,27 @@ class Route {
             FLAG_TO_LOWER = true;                                                       // if uri is ignored lowercase or uppercase
 
     private $routes = array(),                  // routes array
+            $initMiddlewares = array(),         // initialized middlewares
+            $routeIndex = null,                 // current index of routes
             $controller = null,                 // controller name
             $method = null,                     // method name
-            $middlewareController = null,       // middleware controller name
-            $middlewareMethod = null,           // middleware method name
-            $parameters = array();              // parameters array
+            $parameters = array(),              // parameters array
+            $middlewares = array();             // middleware name list
 
     private static $instance;                   // THE only instance of the class
 
 
     public function __construct()
     {
+    }
+
+    /**
+     *      set initialized middlewares
+     *      @param  array   $initMiddlewares
+     */
+    public function initMiddlewares($initMiddlewares)
+    {
+        $this->initMiddlewares = $initMiddlewares;
     }
 
     /**
@@ -60,67 +70,82 @@ class Route {
      *      get method
      *      @param  string  $uri
      *      @param  string  $action
-     *      @param  string  $middleware     default : ""
-     *      @return void
-     *      @example    $router->get('path_to/active/{params1}/{params2}', 'Controller@methods', 'MiddlewareController@MiddlewareMethod')
+     *      @return Route
+     *      @example    $router->get('path_to/active/{params1}/{params2}', 'Controller@methods')
      */
-    public function get($uri, $action, $middleware="")
+    public function get($uri, $action)
     {
-        $this->addRoute('GET', $uri, $action, $middleware);
+        $this->addRoute('GET', $uri, $action);
+        return $this;
     }
 
     /**
      *      post method
      *      @param  string  $uri
      *      @param  string  $action
-     *      @param  string  $middleware     default : ""
-     *      @return void
+     *      @return Route
      */
-    public function post($uri, $action, $middleware="")
+    public function post($uri, $action)
     {
-        $this->addRoute('POST', $uri, $action, $middleware);
+        $this->addRoute('POST', $uri, $action);
+        return $this;
     }
 
     /**
      *      put method
      *      @param  string  $uri
      *      @param  string  $action
-     *      @param  string  $middleware     default : ""
-     *      @return void
+     *      @return Route
      */
-    public function put($uri, $action, $middleware="")
+    public function put($uri, $action)
     {
-        $this->addRoute('PUT', $uri, $action, $middleware);
+        $this->addRoute('PUT', $uri, $action);
+        return $this;
     }
 
     /**
      *      delete method
      *      @param  string  $uri
      *      @param  string  $action
-     *      @param  string  $middleware     default : ""
-     *      @return void
+     *      @return Route
      */
-    public function delete($uri, $action, $middleware="")
+    public function delete($uri, $action)
     {
-        $this->addRoute('DELETE', $uri, $action, $middleware);
+        $this->addRoute('DELETE', $uri, $action);
+        return $this;
     }
 
     /**
      *      Restful API
      *      @param  string  $uri
      *      @param  string  $controller
-     *      @param  string  $middleware     default : ""
-     *      @return void
+     *      @return Route
      */
-    public function rest($uri, $controller, $middleware="")
+    public function rest($uri, $controller)
     {
-        $this->get($uri,                                            $controller . self::SEPERATOR . "index",    $middleware);
-        $this->get($uri . URI_SPLIT . "new",                        $controller . self::SEPERATOR . "new",      $middleware);
-        $this->get($uri . URI_SPLIT . "edit" . URI_SPLIT . "{id}",  $controller . self::SEPERATOR . "edit",     $middleware);
-        $this->get($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "show",     $middleware);
-        $this->post($uri,                                           $controller . self::SEPERATOR . "insert",   $middleware);
-        $this->put($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "update",   $middleware);
-        $this->delete($uri . URI_SPLIT . "{id}",                    $controller . self::SEPERATOR . "remove",   $middleware);
+        $this->get($uri,                                            $controller . self::SEPERATOR . "index");
+        $this->get($uri . URI_SPLIT . "new",                        $controller . self::SEPERATOR . "new");
+        $this->get($uri . URI_SPLIT . "edit" . URI_SPLIT . "{id}",  $controller . self::SEPERATOR . "edit");
+        $this->get($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "show");
+        $this->post($uri,                                           $controller . self::SEPERATOR . "insert");
+        $this->put($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "update");
+        $this->delete($uri . URI_SPLIT . "{id}",                    $controller . self::SEPERATOR . "remove");
+        return $this;
+    }
+
+    /**
+     *      add middleware
+     *      @param  string|array  $middlewares     default : "" | []
+     *      @example    $router->middleware(['MiddlewareClass1', 'MiddlewareClass2'])
+     *      @return Route
+     */
+    public function middleware($middlewares)
+    {
+        if (is_array($middlewares) && !empty($middlewares)) {
+            foreach($middlewares as $middleware) $this->addMiddleware($middleware);
+        }
+        else $this->addMiddleware($middlewares);
+        return $this;
     }
 
     /**
@@ -128,25 +153,15 @@ class Route {
      *      @param  string  $type
      *      @param  string  $uri
      *      @param  string  $action
-     *      @param  string  $middleware
      *      @return void
      */
-    private function addRoute($type, $uri, $action, $middleware)
+    private function addRoute($type, $uri, $action)
     {
         if (in_array($type, self::METHODS)) {
             // check action has '@'
             if (substr_count($action, self::SEPERATOR) == 1) {
                 // action
                 list($actionController, $actionMethod) = explode(self::SEPERATOR, $action);
-
-                // check middleware
-                if (substr_count($middleware, self::SEPERATOR) == 1) {
-                    list($middlewareController, $middlewareMethod) = explode(self::SEPERATOR, $middleware);
-                }
-                else {
-                    $middlewareController = null;
-                    $middlewareMethod = null;
-                }
 
                 // uri
                 list($uriPattern, $actionParameters) = $this->processURI($uri);
@@ -158,10 +173,24 @@ class Route {
                     'CONTROLLER' => $actionController,
                     'METHOD' => $actionMethod,
                     'PARAMETERS' => $actionParameters,
-                    'MIDDLEWARE_CONTROLLER' => $middlewareController,
-                    'MIDDLEWARE_METHOD' => $middlewareMethod,
+                    'MIDDLEWARES' => array(),
                 );
+
+                // index of routes
+                $this->routeIndex = count($this->routes) - 1;
             }
+        }
+    }
+
+    /**
+     *      add middleware to app
+     *      @param  string  $middleware
+     *      @return void
+     */
+    private function addMiddleware($middleware)
+    {
+        if (is_string($middleware) && $this->routeIndex >= 0) {
+            $this->routes[$this->routeIndex]['MIDDLEWARES'][] = $middleware;
         }
     }
 
@@ -239,8 +268,7 @@ class Route {
                         }
 
                         // middleware
-                        $this->middlewareController = $route['MIDDLEWARE_CONTROLLER'];
-                        $this->middlewareMethod = $route['MIDDLEWARE_METHOD'];
+                        $this->middlewares = array_merge($this->initMiddlewares, $route['MIDDLEWARES']);
                         break;
                     }
                 }
@@ -250,38 +278,20 @@ class Route {
 
     /**
      *      get controller name
-     *      @param  bool    $isMiddleware
      *      @return string
      */
-    public function getController($isMiddleware=false)
+    public function getController()
     {
-        if ($isMiddleware) {
-            // middleware controller
-            if ($this->middlewareController) $this->middlewareController = "Controllers\\" . $this->middlewareController . "Controller";
-            return $this->middlewareController;
-        }
-        else {
-            // controller
-            if ($this->controller) $this->controller = "Controllers\\" . $this->controller . "Controller";
-            return $this->controller;
-        }
+        return "Controllers\\" . $this->controller . "Controller";
     }
 
     /**
      *      get method name
-     *      @param  bool    $isMiddleware
      *      @return string
      */
-    public function getMethod($isMiddleware=false)
+    public function getMethod()
     {
-        if ($isMiddleware) {
-            // middleware method
-            return $this->middlewareMethod;
-        }
-        else {
-            // method
-            return $this->method;
-        }
+        return $this->method;
     }
 
     /**
@@ -291,6 +301,17 @@ class Route {
     public function getParameters()
     {
         return $this->parameters;
+    }
+
+    /**
+     *      get middlewares array
+     *      @return array
+     */
+    public function getMiddlewares()
+    {
+        return array_map(function($middleware) {
+            return "Middlewares\\" . $middleware . "Middleware";
+        }, $this->middlewares);
     }
 
 }

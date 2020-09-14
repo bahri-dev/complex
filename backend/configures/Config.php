@@ -61,7 +61,9 @@ define('TOKEN_EXP_DATE_LIMIT',  24 * 3600);                         // token exp
 class Config{
     
     private $datas,                                     // config Data values
-            $configFilePath;                            // Config json File Path
+            $configFilePath,                            // Config json File Path
+            $middlewares,                               // Middleware Classname List
+            $services;                                  // Service Classname List
 
             
     public function __construct()
@@ -81,6 +83,15 @@ class Config{
         $this->setConfig('FONTS_PATH',      $this->getConfig('PUBLIC_PATH') . "fonts" . URI_SPLIT);
         $this->setConfig('IMAGES_PATH',     $this->getConfig('PUBLIC_PATH') . "images" . URI_SPLIT);
         $this->setConfig('JS_PATH',         $this->getConfig('PUBLIC_PATH') . "js" . URI_SPLIT);
+
+        // middlewares & services
+        // enable to add some middlewares and services
+        $this->middlewares = array(
+            // 'Auth',
+        );
+        $this->services = array(
+            // 'Email'
+        );
     }
 
     /**
@@ -117,6 +128,24 @@ class Config{
             return $this->datas[$parameterKey];
         }
         return null;
+    }
+
+    /**
+     *      get middlewares
+     *      @return array
+     */
+    public function getMiddlewares()
+    {
+        return $this->middlewares;
+    }
+
+    /**
+     *      get services
+     *      @return array
+     */
+    public function getServices()
+    {
+        return $this->services;
     }
 
 }
