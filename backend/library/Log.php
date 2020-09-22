@@ -18,8 +18,9 @@
  */
 class Log {
 
-    public static   $logs = array(),
-                    $flagVisible = false;
+    public static   $logs = array(),                // array of log data
+                    $flagVisible = false,           // response | view visible or not
+                    $flagWritable = false;          // write log file or not
 
     public function __construct()
     {
@@ -52,15 +53,27 @@ class Log {
     }
 
     /**
+     *      set writable to save log file
+     *      @return void
+     */
+    public static function setWritable()
+    {
+        static::$flagWritable = true;
+    }
+
+    /**
      *      get log
+     *      @param  boolean $isVisible
      *      @return string|null
      */
-    public static function getLog()
+    public static function getLog($isVisible=false)
     {
-        if (static::$flagVisible) {
+        $isVisible = $isVisible || static::$flagVisible;
+        $nowTime = date("H:i:s");
+        if ($isVisible) {
             $result = "";
             foreach (static::$logs as $index => $log) {
-                $result .= " | LOG_" . $index . ": " . $log . PHP_EOL;
+                $result .= " | [" . $nowTime . "] | LOG_" . $index . ": " . $log . PHP_EOL;
             }
         }
         else {
@@ -71,10 +84,19 @@ class Log {
 
     /**
      *      save logs to file
+     *      @return void
      */
     public static function saveLogFile()
     {
-        // $GLOBALS['CONFIG']->getConfig('PATH_LOGS') . "log-" . date("y-m-d") . ".txt"
+        if (!static::$flagWritable) return;
+        $nowDate = date("Y-m-d");
+        $logFile = PATH_LOGS . "log-" . $nowDate . ".txt";
+        $logs = static::getLog(true);
+        $logHandler = fopen($logFile, "a+");
+        if ($logHandler && $logs) {
+            fwrite($logHandler, $logs);
+            fclose($logHandler);
+        }
     }
 
 }

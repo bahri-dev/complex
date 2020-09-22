@@ -238,6 +238,9 @@ class Complex {
 
 		// show logs in the case of development
 		if (static::$flagDevelop) Log::setVisible();
+		// save logs in file
+		if (static::$flagDevelop) Log::setWritable();
+		Log::saveLogFile();
 
 		// reponse
 		$this->response->send();
