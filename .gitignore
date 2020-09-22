@@ -1,3 +1,4 @@
 backend/configures/config.json
+frontend/resources/logs/*.txt
 node_modules
 vendor
