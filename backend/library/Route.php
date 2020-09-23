@@ -43,15 +43,6 @@ class Route {
     }
 
     /**
-     *      set initialized middlewares
-     *      @param  array   $initMiddlewares
-     */
-    public function initMiddlewares($initMiddlewares)
-    {
-        $this->initMiddlewares = $initMiddlewares;
-    }
-
-    /**
      *      get instance
      *      @return     Route
      *      @example    Route::getInstance()
@@ -64,6 +55,15 @@ class Route {
         }
        
         return self::$instance;
+    }
+
+    /**
+     *      set initialized middlewares
+     *      @param  array   $initMiddlewares
+     */
+    public function initMiddlewares($initMiddlewares)
+    {
+        $this->initMiddlewares = $initMiddlewares;
     }
 
     /**
