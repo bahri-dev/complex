@@ -57,5 +57,13 @@ module.exports = [
       path: path.resolve(__dirname, 'frontend/public/js'),
     },
     mode: devMode ? 'development' : 'production',
-  }
+  },
+  /* {
+    entry: './frontend/resources/js/service-worker.js',
+    output: {
+      filename: 'service-worker.js',
+      path: path.resolve(__dirname, 'frontend'),
+    },
+    mode: devMode ? 'development' : 'production',
+  }, */
 ];
