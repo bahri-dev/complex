@@ -15,19 +15,16 @@
 use Library\Route as Route;
 
 
-$router = Route::getInstance();
-
-
-$router->get('', 'Home@index');
-$router->get('/login', 'User@login');
-$router->get('/signup', 'User@signup');
-$router->get('/logout', 'User@logout');
-$router->get('/forgot-password', 'User@forgotPassword');
-$router->post('/login', 'User@signin');
-$router->post('/signup', 'User@register');
-$router->get('/test/{id}/{type}', 'Home@test')->middleware('Auth');
-$router->rest('/post', 'Post')->middleware('Auth');
+Route::get('', 'Home@index');
+Route::get('/login', 'User@login');
+Route::get('/signup', 'User@signup');
+Route::get('/logout', 'User@logout');
+Route::get('/forgot-password', 'User@forgotPassword');
+Route::post('/login', 'User@signin');
+Route::post('/signup', 'User@register');
+Route::get('/test/{id}/{type}', 'Home@test')->middleware('Auth');
+Route::rest('/post', 'Post')->middleware('Auth');
 
 // TODO
 // API router
-$router->get('/api/v1/post', 'Post@index')->middleware('Auth');
+Route::get('/api/v1/post', 'Post@index')->middleware('Auth');

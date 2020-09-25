@@ -74,10 +74,11 @@ class Route {
      *      @return Route
      *      @example    $router->get('path_to/active/{params1}/{params2}', 'Controller@methods')
      */
-    public function get($uri, $action, $isClearIndex=true)
+    public static function get($uri, $action, $isClearIndex=true)
     {
-        $this->addRoute('GET', $uri, $action, $isClearIndex);
-        return $this;
+        $router = static::getInstance();
+        $router->addRoute('GET', $uri, $action, $isClearIndex);
+        return $router;
     }
 
     /**
@@ -87,10 +88,11 @@ class Route {
      *      @param  bool    $isClearIndex
      *      @return Route
      */
-    public function post($uri, $action, $isClearIndex=true)
+    public static function post($uri, $action, $isClearIndex=true)
     {
-        $this->addRoute('POST', $uri, $action, $isClearIndex);
-        return $this;
+        $router = static::getInstance();
+        $router->addRoute('POST', $uri, $action, $isClearIndex);
+        return $router;
     }
 
     /**
@@ -100,10 +102,11 @@ class Route {
      *      @param  bool    $isClearIndex
      *      @return Route
      */
-    public function put($uri, $action, $isClearIndex=true)
+    public static function put($uri, $action, $isClearIndex=true)
     {
-        $this->addRoute('PUT', $uri, $action, $isClearIndex);
-        return $this;
+        $router = static::getInstance();
+        $router->addRoute('PUT', $uri, $action, $isClearIndex);
+        return $router;
     }
 
     /**
@@ -113,10 +116,11 @@ class Route {
      *      @param  bool    $isClearIndex
      *      @return Route
      */
-    public function delete($uri, $action, $isClearIndex=true)
+    public static function delete($uri, $action, $isClearIndex=true)
     {
-        $this->addRoute('DELETE', $uri, $action, $isClearIndex);
-        return $this;
+        $router = static::getInstance();
+        $router->addRoute('DELETE', $uri, $action, $isClearIndex);
+        return $router;
     }
 
     /**
@@ -125,16 +129,17 @@ class Route {
      *      @param  string  $controller
      *      @return Route
      */
-    public function rest($uri, $controller)
+    public static function rest($uri, $controller)
     {
-        $this->get($uri,                                            $controller . self::SEPERATOR . "index",    true);
-        $this->get($uri . URI_SPLIT . "new",                        $controller . self::SEPERATOR . "new",      false);
-        $this->get($uri . URI_SPLIT . "edit" . URI_SPLIT . "{id}",  $controller . self::SEPERATOR . "edit",     false);
-        $this->get($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "show",     false);
-        $this->post($uri,                                           $controller . self::SEPERATOR . "insert",   false);
-        $this->put($uri . URI_SPLIT . "{id}",                       $controller . self::SEPERATOR . "update",   false);
-        $this->delete($uri . URI_SPLIT . "{id}",                    $controller . self::SEPERATOR . "remove",   false);
-        return $this;
+        $router = static::getInstance();
+        $router->get($uri,                                              $controller . self::SEPERATOR . "index",    true);
+        $router->get($uri . URI_SPLIT . "new",                          $controller . self::SEPERATOR . "new",      false);
+        $router->get($uri . URI_SPLIT . "edit" . URI_SPLIT . "{id}",    $controller . self::SEPERATOR . "edit",     false);
+        $router->get($uri . URI_SPLIT . "{id}",                         $controller . self::SEPERATOR . "show",     false);
+        $router->post($uri,                                             $controller . self::SEPERATOR . "insert",   false);
+        $router->put($uri . URI_SPLIT . "{id}",                         $controller . self::SEPERATOR . "update",   false);
+        $router->delete($uri . URI_SPLIT . "{id}",                      $controller . self::SEPERATOR . "remove",   false);
+        return $router;
     }
 
     /**

@@ -36,12 +36,28 @@ class Complex {
     		$middlewares,                       // Middleware Class Instance List
     		$initMiddlewares;                   // Initialized Middleware Class Name List
 	
-	private static 	$flagDevelop;				// environment is development
+	private static 	$flagDevelop,				// environment is development
+					$instance;					// THE only instance of the class
 			
 
 	public function __construct()
 	{
 	}
+
+    /**
+     *      get instance
+     *      @return     Route
+     *      @example    Route::getInstance()
+     */
+    public static function getInstance()
+    {
+        if ( !isset(self::$instance))
+        {
+            self::$instance = new self;
+        }
+       
+        return self::$instance;
+    }
 
 	/**
 	 * 		initialize
@@ -132,6 +148,7 @@ class Complex {
 
 	/**
 	 * 		set environment
+	 * 		@return void
 	 */
 	private function setEnv()
 	{
@@ -149,8 +166,9 @@ class Complex {
 	/**
 	 * 		register
 	 * 		calls some of ini_set()
+	 * 		@return void
 	 */
-	public function register()
+	public static function register()
 	{
 		// error report according to environment
 		if (static::$flagDevelop) error_reporting(E_ALL);
@@ -168,26 +186,28 @@ class Complex {
 
 	/**
 	 * 		run
+	 * 		@return void
 	 */
-	public function run()
+	public static function run()
 	{
+		$app = static::getInstance();
 		// init
-		$this->init();
+		$app->init();
 
 		// check from browser or cli
-		if ($this->request->isCLI()) {
+		if ($app->request->isCLI()) {
 			Log::addLog("cli running...");
-			$this->command->run();
+			$app->command->run();
 		}
 		else {
 			Log::addLog("browser running...");
 			// set URI to router from request URI
-			$this->router->setRequest($this->request->getPath(), $this->request->getMethod());
+			$app->router->setRequest($app->request->getPath(), $app->request->getMethod());
 
 			// get controller & method
-			$controllerName = $this->router->getController();
-			$methodName = $this->router->getMethod();
-			$middlewareNames = $this->router->getMiddlewares();
+			$controllerName = $app->router->getController();
+			$methodName = $app->router->getMethod();
+			$middlewareNames = $app->router->getMiddlewares();
 
 			$flagNotFound = true;
 			$flagCheckMiddleware = true;
@@ -196,7 +216,7 @@ class Complex {
 			if (!empty($middlewareNames)) {
 				foreach($middlewareNames as $middlewareName) {
 					$middleware = new $middlewareName;
-					$this->middlewares[] = $middleware;
+					$app->middlewares[] = $middleware;
 
 					$flagCheckMiddleware = $middleware->handle();
 					Log::addLog(" middlewares : " . $middlewareName . ", checking result : " . $flagCheckMiddleware);
@@ -208,11 +228,11 @@ class Complex {
 
 			// controller
 			if ($flagCheckMiddleware && $controllerName && class_exists($controllerName)) {
-				$this->controller = new $controllerName;
+				$app->controller = new $controllerName;
 				// method
 				if ($methodName && method_exists($controllerName, $methodName)) {
 					// call function
-					call_user_func_array(array($this->controller, $methodName), $this->router->getParameters());
+					call_user_func_array(array($app->controller, $methodName), $app->router->getParameters());
 
 					$flagNotFound = false;
 					
@@ -223,16 +243,16 @@ class Complex {
 
 		if (!$flagCheckMiddleware) {
 			// middleware checked false
-			$this->middlewares[count($this->middlewares)-1]->errorHandler();
+			$app->middlewares[count($app->middlewares)-1]->errorHandler();
 		}
 		else if ($flagNotFound) {
 			// not found controller or method
-			$this->response->setStatusCode(404);
+			$app->response->setStatusCode(404);
 			Log::addLog("Controller and Method Not Found");
 		}
 
 		// after middleware check
-		foreach($this->middlewares as $middleware) {
+		foreach($app->middlewares as $middleware) {
 			$middleware->afterHandler();
 		}
 
@@ -243,7 +263,7 @@ class Complex {
 		Log::saveLogFile();
 
 		// reponse
-		$this->response->send();
+		$app->response->send();
 	}
 
 }

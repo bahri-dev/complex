@@ -27,12 +27,11 @@ require_once(PATH_HELPS . 'common.help.php');
 // require autoload php
 require_once(PATH_BACKEND . 'Complex.php');
 // register Complex framework
-$APP = new Complex();
 // register app
-$GLOBALS['APP']->register();
+Complex::register();
 
 // require router php
 require_once(PATH_BACKEND . 'router.php');
 
 // run app
-$GLOBALS['APP']->run();
+Complex::run();

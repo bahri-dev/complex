@@ -111,3 +111,4 @@ v2.1 From 06/29/2020 To ~
 + sample restful controller (PostController)
 + API route ===>>> api_token, v1
 + Services ===>>> EmailService Class, PWAService Class, CronService Class, etc
++ Font ===>>> frontend/public/fonts use custom fonts
