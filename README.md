@@ -102,6 +102,7 @@ v2.1 From 06/29/2020 To ~
 + Services classes (JWTService Class, ValidateService Class)
 + Response (CORS Middleware)
 + logs
++ Complex, Route, Config classes are updated using getInstance()
 
 
 

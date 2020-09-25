@@ -16,6 +16,7 @@
 **********************************************************************************************/
 
 
+use Config;
 use Library\Route as Route;
 use Library\Command as Command;
 use Library\Request as Request;
