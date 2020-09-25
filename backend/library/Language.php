@@ -13,6 +13,7 @@
 **********************************************************************************************/
 
 
+use Config;
 use Library\Log as Log;
 
 
@@ -29,8 +30,7 @@ class Language {
 
     public function __construct()
     {
-        $this->setLocal((($GLOBALS['CONFIG']->getConfig('DEFAULT_LANG')) ?
-            $GLOBALS['CONFIG']->getConfig('DEFAULT_LANG') : 'en'));
+        $this->setLocal((Config::getConfig('DEFAULT_LANG')) ? Config::getConfig('DEFAULT_LANG') : 'en');
     }
 
     /**

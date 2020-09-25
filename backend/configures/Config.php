@@ -58,15 +58,25 @@ define('TOKEN_EXP_DATE_LIMIT',  24 * 3600);                         // token exp
 /*
  *      Config Class
  */
-class Config{
+class Config {
     
     private $datas,                                     // config Data values
             $configFilePath,                            // Config json File Path
             $middlewares,                               // Middleware Classname List
             $services;                                  // Service Classname List
 
+    private static $instance;                           // THE only instance of the class
+
             
     public function __construct()
+    {
+    }
+
+    /**
+     *      initialize configurations
+     *      @return void
+     */
+    private function initConfigurations()
     {
         $this->datas = array();
 
@@ -92,6 +102,21 @@ class Config{
     }
 
     /**
+     *      get instance
+     *      @return     Config
+     */
+    public static function getInstance()
+    {
+        if ( !isset(self::$instance))
+        {
+            self::$instance = new self;
+            self::$instance->initConfigurations();
+        }
+       
+        return self::$instance;
+    }
+
+    /**
      *      read config json file
      *      @return  void
      */
@@ -108,7 +133,7 @@ class Config{
      *      @param  mixed   $parameterValue
      *      @return  void 
      */
-    public function setConfig($parameterKey, $parameterValue)
+    private function setConfig($parameterKey, $parameterValue)
     {
         $this->datas[$parameterKey] = $parameterValue;
     }
@@ -117,12 +142,13 @@ class Config{
      *      get config value 
      *      @param  string  $parameterKey
      *      @return mixed 
-     *      @example    $GLOBALS['CONFIG']->getConfig('KEY_NAME')
+     *      @example    Config::getConfig('KEY_NAME')
      */
-    public function getConfig($parameterKey)
+    public static function getConfig($parameterKey)
     {
-        if (isset($this->datas[$parameterKey])) {
-            return $this->datas[$parameterKey];
+        $config = static::getInstance();
+        if (isset($config->datas[$parameterKey])) {
+            return $config->datas[$parameterKey];
         }
         return null;
     }
@@ -131,9 +157,10 @@ class Config{
      *      get middlewares
      *      @return array
      */
-    public function getMiddlewares()
+    public static function getMiddlewares()
     {
-        return $this->middlewares;
+        $config = static::getInstance();
+        return $config->middlewares;
     }
 
 }

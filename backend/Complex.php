@@ -46,8 +46,7 @@ class Complex {
 
     /**
      *      get instance
-     *      @return     Route
-     *      @example    Route::getInstance()
+     *      @return     Complex
      */
     public static function getInstance()
     {
@@ -75,7 +74,7 @@ class Complex {
 		$this->router = Route::getInstance();
 
 		// middlewares from config
-		$this->initMiddlewares = $GLOBALS['CONFIG']->getMiddlewares();
+		$this->initMiddlewares = Config::getMiddlewares();
 		$this->router->initMiddlewares($this->initMiddlewares);
 		$this->middlewares = array();
 		
@@ -152,7 +151,7 @@ class Complex {
 	 */
 	private function setEnv()
 	{
-		switch ($GLOBALS['CONFIG']->getConfig('ENV')) {
+		switch (Config::getConfig('ENV')) {
 			case "production" :
 				static::$flagDevelop = false;
 				break;

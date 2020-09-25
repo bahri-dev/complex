@@ -15,6 +15,7 @@
 **********************************************************************************************/
 
 
+use Config;
 use Library\Service as Service;
 
 
@@ -46,7 +47,7 @@ class JWTService extends Service {
     public static function generateJWT($data)
     {
         // get the local secret key
-        $secret = ($GLOBALS['CONFIG']->getConfig('SECRET_KEY')) ? $GLOBALS['CONFIG']->getConfig('SECRET_KEY') : "";
+        $secret = (Config::getConfig('SECRET_KEY')) ? Config::getConfig('SECRET_KEY') : "";
 
         // Create token header as a JSON string
         $header = json_encode(['typ' => 'JWT', 'alg' => 'HS256']);
@@ -79,7 +80,7 @@ class JWTService extends Service {
     public static function validateJWT($jwt)
     {
         // get the local secret key
-        $secret = ($GLOBALS['CONFIG']->getConfig('SECRET_KEY')) ? $GLOBALS['CONFIG']->getConfig('SECRET_KEY') : "";
+        $secret = (Config::getConfig('SECRET_KEY')) ? Config::getConfig('SECRET_KEY') : "";
 
         // split the token
         $tokenParts = explode('.', $jwt);

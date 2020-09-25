@@ -14,6 +14,7 @@
 **********************************************************************************************/
 
 
+use Config;
 use Library\Log as Log;
 
 
@@ -114,12 +115,12 @@ class View {
      */
     public function getPath($key=null)
     {
-        if (is_null($key)) $path = $GLOBALS['CONFIG']->getConfig('PUBLIC_PATH');
-        else if ($key == "assets") $path = $GLOBALS['CONFIG']->getConfig('ASSETS_PATH');
-        else if ($key == "css") $path = $GLOBALS['CONFIG']->getConfig('CSS_PATH');
-        else if ($key == "js") $path = $GLOBALS['CONFIG']->getConfig('JS_PATH');
-        else if ($key == "fonts") $path = $GLOBALS['CONFIG']->getConfig('FONTS_PATH');
-        else if ($key == "images") $path = $GLOBALS['CONFIG']->getConfig('IMAGES_PATH');
+        if (is_null($key)) $path = Config::getConfig('PUBLIC_PATH');
+        else if ($key == "assets") $path = Config::getConfig('ASSETS_PATH');
+        else if ($key == "css") $path = Config::getConfig('CSS_PATH');
+        else if ($key == "js") $path = Config::getConfig('JS_PATH');
+        else if ($key == "fonts") $path = Config::getConfig('FONTS_PATH');
+        else if ($key == "images") $path = Config::getConfig('IMAGES_PATH');
         else $path = "";
 
         return $path;
@@ -237,22 +238,22 @@ class View {
      */
     private function setTheme()
     {
-        if ($this->flagTheme && null !== ($GLOBALS['CONFIG']->getConfig('THEME'))) {
-            if (is_array($GLOBALS['CONFIG']->getConfig('THEME')['CSS'])) {
+        if ($this->flagTheme && null !== (Config::getConfig('THEME'))) {
+            if (is_array(Config::getConfig('THEME')['CSS'])) {
                 // default css files
-                foreach ($GLOBALS['CONFIG']->getConfig('THEME')['CSS'] as $css) {
+                foreach (Config::getConfig('THEME')['CSS'] as $css) {
                     $this->addCss($css[0], $css[1]);
                 }
             }
-            if (is_array($GLOBALS['CONFIG']->getConfig('THEME')['JS'])) {
+            if (is_array(Config::getConfig('THEME')['JS'])) {
                 // default js files
-                foreach ($GLOBALS['CONFIG']->getConfig('THEME')['JS'] as $js) {
+                foreach (Config::getConfig('THEME')['JS'] as $js) {
                     $this->addJs($js[0], $js[1]);
                 }
             }
             // set some theme variables
-            $this->setData('WEB_PATH', $GLOBALS['CONFIG']->getConfig('WEB_PATH'));
-            $this->setData('SITE_TITLE', $GLOBALS['CONFIG']->getConfig('SITE_TITLE'));
+            $this->setData('WEB_PATH', Config::getConfig('WEB_PATH'));
+            $this->setData('SITE_TITLE', Config::getConfig('SITE_TITLE'));
         }
         return $this;
     }

@@ -14,6 +14,7 @@
 
 
 use \PDO;
+use Config;
 use Library\Log as Log;
 
 
@@ -71,10 +72,10 @@ class Database {
     private function connect()
     {
         // get parameters from config
-        $this->hostname = $GLOBALS['CONFIG']->getConfig('SQL_HOST');
-        $this->username = $GLOBALS['CONFIG']->getConfig('SQL_USER');
-        $this->password = $GLOBALS['CONFIG']->getConfig('SQL_PASSWORD');
-        $this->database = $GLOBALS['CONFIG']->getConfig('SQL_DB');
+        $this->hostname = Config::getConfig('SQL_HOST');
+        $this->username = Config::getConfig('SQL_USER');
+        $this->password = Config::getConfig('SQL_PASSWORD');
+        $this->database = Config::getConfig('SQL_DB');
 
         // check port
         if(is_null($this->port)) $dsn = "mysql:host=".$this->hostname.";dbname=".$this->database.";charset=".CHARSET;

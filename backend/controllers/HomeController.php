@@ -1,6 +1,8 @@
 <?php
 
 namespace Controllers;
+
+use Config;
 use Library\Controller;
 use Library\RestController;
 use Library\Log;
@@ -23,7 +25,7 @@ class HomeController extends Controller {
     public function index()
     {
         // TODO
-        // Log::addLog("theme css" . $GLOBALS['CONFIG']->getConfig('THEME')['CSS'][0][0]);
+        // Log::addLog("theme css" . Config::getConfig('THEME')['CSS'][0][0]);
         $this->_getView()
             // ->disableTheme()
             ->setData('body_class_name', 'home-body')

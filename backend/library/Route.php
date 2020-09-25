@@ -45,7 +45,6 @@ class Route {
     /**
      *      get instance
      *      @return     Route
-     *      @example    Route::getInstance()
      */
     public static function getInstance()
     {
