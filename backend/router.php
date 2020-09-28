@@ -25,6 +25,12 @@ Route::post('/signup', 'User@register');
 Route::get('/test/{id}/{type}', 'Home@test')->middleware('Auth');
 Route::rest('/post', 'Post')->middleware('Auth');
 
+Route::get('/admin', 'Admin\Dashboard@index');
+
 // TODO
 // API router
 Route::get('/api/v1/post', 'Post@index')->middleware('Auth');
+
+// TODO
+// Web App router
+Route::get('/app', 'PWA@index');
