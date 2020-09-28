@@ -62,6 +62,7 @@ class Complex {
 	/**
 	 * 		initialize
 	 * 		create some instances
+	 * 		@return void
 	 */
 	private function init()
 	{
@@ -111,6 +112,8 @@ class Complex {
 
 	/**
 	 * 		auto load
+	 * 		@param	string	$className
+	 * 		@return void
 	 */
     public static function autoload($className)
 	{
