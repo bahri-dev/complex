@@ -1,10 +1,11 @@
 <?php
 
 namespace Models;
-use Library\Model as Model;
-
 
 if ( ! defined('CORRECT_PATH')) exit();
+
+
+use Library\Model as Model;
 
 
 /**

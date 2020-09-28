@@ -2,6 +2,9 @@
 
 namespace Controllers;
 
+if ( ! defined('CORRECT_PATH')) exit();
+
+
 use \Config;
 use Library\Controller;
 use Library\RestController;
@@ -9,9 +12,6 @@ use Library\Log;
 use Models\UserModel;
 use Models\PostModel;
 use Models\PostCategoryModel;
-
-
-if ( ! defined('CORRECT_PATH')) exit();
 
 
 /**

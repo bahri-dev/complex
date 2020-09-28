@@ -1,14 +1,15 @@
 <?php
 
 namespace Controllers;
+
+if ( ! defined('CORRECT_PATH')) exit();
+
+
 use Library\Controller as Controller;
 use Library\Log as Log;
 use Models\UserModel;
 use Services\JWTService;
 use Services\ValidateService;
-
-
-if ( ! defined('CORRECT_PATH')) exit();
 
 
 /**
