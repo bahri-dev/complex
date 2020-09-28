@@ -73,8 +73,7 @@ class Command {
         $this->cmd = $this->argv[1];
         for($i = 2; $i < count($this->argv); ) {
             // option key - value
-            if (strlen($this->argv[$i]) == 2
-                && substr($this->argv[$i], 0, 1) == "-") {
+            if (strlen($this->argv[$i]) == 2 && preg_match("/\-[a-zA-Z]/i", $this->argv[$i])) {
                 $key = substr($this->argv[$i], 1, 1);
                 $this->options[$key] = $this->argv[$i+1];
                 $i += 2;
