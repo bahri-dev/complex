@@ -24,8 +24,6 @@ define('VERSION',           '2.1');                                 // Complex F
 define('URI_SPLIT',         '/');                                   // Split of URI, Path
 define('HTTP_HTTPS',         'http://');                            // http:// or https://
 
-define("ROOT_PATH",         dirname(__FILE__) . URI_SPLIT);                     // Root path
-
 define('PATH_BACKEND',      'backend'. URI_SPLIT);                              // backend path
 define('PATH_CONFIGURES',   PATH_BACKEND . 'configures'. URI_SPLIT);            // configures path
 define('PATH_CONTROLLERS',  PATH_BACKEND . 'controllers'. URI_SPLIT);           // controllers path

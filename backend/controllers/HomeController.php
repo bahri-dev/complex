@@ -2,7 +2,7 @@
 
 namespace Controllers;
 
-use Config;
+use \Config;
 use Library\Controller;
 use Library\RestController;
 use Library\Log;

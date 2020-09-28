@@ -14,7 +14,7 @@
 
 
 use \PDO;
-use Config;
+use \Config;
 use Library\Log as Log;
 
 

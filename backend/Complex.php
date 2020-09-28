@@ -16,7 +16,7 @@
 **********************************************************************************************/
 
 
-use Config;
+use \Config;
 use Library\Route as Route;
 use Library\Command as Command;
 use Library\Request as Request;
@@ -201,46 +201,46 @@ class Complex {
 		if ($app->request->isCLI()) {
 			Log::addLog("cli running...");
 			$app->command->run();
+			exit();
 		}
-		else {
-			Log::addLog("browser running...");
-			// set URI to router from request URI
-			$app->router->setRequest($app->request->getPath(), $app->request->getMethod());
+		
+		Log::addLog("browser running...");
+		// set URI to router from request URI
+		$app->router->setRequest($app->request->getPath(), $app->request->getMethod());
 
-			// get controller & method
-			$controllerName = $app->router->getController();
-			$methodName = $app->router->getMethod();
-			$middlewareNames = $app->router->getMiddlewares();
+		// get controller & method
+		$controllerName = $app->router->getController();
+		$methodName = $app->router->getMethod();
+		$middlewareNames = $app->router->getMiddlewares();
 
-			$flagNotFound = true;
-			$flagCheckMiddleware = true;
+		$flagNotFound = true;
+		$flagCheckMiddleware = true;
 
-			// middleware
-			if (!empty($middlewareNames)) {
-				foreach($middlewareNames as $middlewareName) {
-					$middleware = new $middlewareName;
-					$app->middlewares[] = $middleware;
+		// middleware
+		if (!empty($middlewareNames)) {
+			foreach($middlewareNames as $middlewareName) {
+				$middleware = new $middlewareName;
+				$app->middlewares[] = $middleware;
 
-					$flagCheckMiddleware = $middleware->handle();
-					Log::addLog(" middlewares : " . $middlewareName . ", checking result : " . $flagCheckMiddleware);
+				$flagCheckMiddleware = $middleware->handle();
+				Log::addLog(" middlewares : " . $middlewareName . ", checking result : " . $flagCheckMiddleware);
 
-					if (!$flagCheckMiddleware) break;
-				}
-				
+				if (!$flagCheckMiddleware) break;
 			}
+			
+		}
 
-			// controller
-			if ($flagCheckMiddleware && $controllerName && class_exists($controllerName)) {
-				$app->controller = new $controllerName;
-				// method
-				if ($methodName && method_exists($controllerName, $methodName)) {
-					// call function
-					call_user_func_array(array($app->controller, $methodName), $app->router->getParameters());
+		// controller
+		if ($flagCheckMiddleware && $controllerName && class_exists($controllerName)) {
+			$app->controller = new $controllerName;
+			// method
+			if ($methodName && method_exists($controllerName, $methodName)) {
+				// call function
+				call_user_func_array(array($app->controller, $methodName), $app->router->getParameters());
 
-					$flagNotFound = false;
-					
-					Log::addLog("controller : " . $controllerName . ", method : " . $methodName);
-				}
+				$flagNotFound = false;
+				
+				Log::addLog("controller : " . $controllerName . ", method : " . $methodName);
 			}
 		}
 
