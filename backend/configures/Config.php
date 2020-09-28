@@ -22,7 +22,7 @@
 define('VERSION',           '2.1');                                 // Complex Framework Version
 
 define('URI_SPLIT',         '/');                                   // Split of URI, Path
-define('HTTP_HTTPS',         'http://');                            // http:// or https://
+define('HTTP_HTTPS',        'http://');                             // http:// or https://
 
 define('PATH_BACKEND',      'backend'. URI_SPLIT);                              // backend path
 define('PATH_CONFIGURES',   PATH_BACKEND . 'configures'. URI_SPLIT);            // configures path

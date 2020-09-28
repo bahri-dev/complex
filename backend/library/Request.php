@@ -82,6 +82,7 @@ class Request {
         if (function_exists('getallheaders')) $this->headerParamters = getallheaders();
         // parse_str(file_get_contents('php://input'), $this->putParamters);
         $this->putParamters = json_decode(file_get_contents('php://input'), true);
+        if (is_null($this->putParamters)) $this->putParamters = array();
     }
 
     /**
@@ -222,6 +223,19 @@ class Request {
     {
         if (isset($this->headerParamters[$key]))
             return $this->headerParamters[$key];
+        return null;
+    }
+
+    /**
+     *      get argv
+     *      @param  string|null  $key
+     *      @return mixed
+     */
+    public function getArgv($key=null)
+    {
+        if (is_null($key)) return $this->argv;
+        if (isset($this->argv[$key]))
+            return $this->argv[$key];
         return null;
     }
 

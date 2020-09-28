@@ -16,7 +16,6 @@
 **********************************************************************************************/
 
 
-use \Config;
 use Library\Route as Route;
 use Library\Command as Command;
 use Library\Request as Request;
@@ -29,7 +28,7 @@ use Library\Log as Log;
  */
 class Complex {
     
-    public 	$router,                      		// Route Class Instance
+    private $router,                      		// Route Class Instance
     		$controller,                      	// Controller Class Instance
     		$command,                         	// Command Class Instance
     		$request,                         	// Request Class Instance
@@ -197,10 +196,14 @@ class Complex {
 		// init
 		$app->init();
 
+		// save logs in file
+		if (static::$flagDevelop) Log::setWritable();
+
 		// check from browser or cli
 		if ($app->request->isCLI()) {
 			Log::addLog("cli running...");
 			$app->command->run();
+			Log::saveLogFile();
 			exit();
 		}
 		
@@ -261,8 +264,6 @@ class Complex {
 
 		// show logs in the case of development
 		if (static::$flagDevelop) Log::setVisible();
-		// save logs in file
-		if (static::$flagDevelop) Log::setWritable();
 		Log::saveLogFile();
 
 		// reponse
