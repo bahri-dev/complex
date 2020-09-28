@@ -202,7 +202,10 @@ class Complex {
 		// check from browser or cli
 		if ($app->request->isCLI()) {
 			Log::addLog("cli running...");
+
+			// run command
 			$app->command->run();
+			
 			Log::saveLogFile();
 			exit();
 		}

@@ -10,7 +10,7 @@
  *
  *      This contains all commands.
  *      command type : php complex {command} [options]
- *      command : makemigrations, migrate, mysqldump, mysqlrestore, install, cron, etc
+ *      command : makemigration, migrate, mysqldump, mysqlrestore, install, cron, etc
  *      options : -u, -f, etc
  *
 **********************************************************************************************/
@@ -26,21 +26,54 @@ use Library\Request as Request;
  */
 class Command {
 
-    protected   $request = null;                // Request instance
+    private $request = null,                // Request instance
+            $cmd = null,                    // command
+            $options = array(),             // options
+            $enabledCommands = array(
+                'makemigration',            // make new migration
+                'migrate',                  // migrate database
+                'mysqldump',                // mysql dump
+                'mysqlrestore',             // mysql restore
+                'install',                  // install app
+                'cron',                     // cron job
+                'email',                    // send email
+            ),                              // enabled commands
+            $status = null;                 // status of result
 
 
     public function __construct()
     {
         $this->request = Request::getInstance();
+        $this->status = false;
+    }
+
+    /**
+     *      check command request is validated
+     *      @return bool
+     */
+    private function isValidate()
+    {
+        return ($this->request->isCLI() 
+            && count($this->request->getArgv()) > 1
+            && $this->request->getArgv()[0] == "complex"
+            && in_array($this->request->getArgv()[1], $this->enabledCommands));
     }
 
     /**
      *      run
-	 * 		@return void
+	 * 		@return bool
      */
     public function run()
     {
-        var_dump($this->request->getArgv());
+        Log::addLog("command is " . implode(" ", $this->request->getArgv()));
+
+        if (!$this->isValidate()) return;
+
+        $this->cmd = $this->request->getArgv()[1];
+
+        echo "run " . $this->cmd . PHP_EOL;
+
+        return $this->status;
     }
 
 }
