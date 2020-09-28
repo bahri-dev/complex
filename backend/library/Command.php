@@ -27,8 +27,9 @@ use Library\Request as Request;
 class Command {
 
     private $request = null,                // Request instance
+            $argv = null,                   // argv array
             $cmd = null,                    // command
-            $options = array(),             // options
+            $options = null,                // options
             $enabledCommands = array(
                 'makemigration',            // make new migration
                 'migrate',                  // migrate database
@@ -44,7 +45,11 @@ class Command {
     public function __construct()
     {
         $this->request = Request::getInstance();
+        $this->argv = $this->request->getArgv();
         $this->status = false;
+        $this->options = array(
+            '-' => "",                      // main option
+        );
     }
 
     /**
@@ -54,9 +59,10 @@ class Command {
     private function isValidate()
     {
         return ($this->request->isCLI() 
-            && count($this->request->getArgv()) > 1
-            && $this->request->getArgv()[0] == "complex"
-            && in_array($this->request->getArgv()[1], $this->enabledCommands));
+                && count($this->argv) > 1
+                && $this->argv[0] == "complex"
+                && in_array($this->argv[1], $this->enabledCommands)
+                && method_exists($this, $this->argv[1]));
     }
 
     /**
@@ -65,15 +71,110 @@ class Command {
      */
     public function run()
     {
-        Log::addLog("command is " . implode(" ", $this->request->getArgv()));
+        Log::addLog("command is " . implode(" ", $this->argv));
 
-        if (!$this->isValidate()) return;
+        // check validate
+        if (!$this->isValidate()) {
+            Log::addLog("command is invalid.");
+            return $this->status;
+        }
 
-        $this->cmd = $this->request->getArgv()[1];
+        // get cmd and options
+        $this->cmd = $this->argv[1];
+        for($i = 2; $i < count($this->argv); ) {
+            // option key - value
+            if (strlen($this->argv[$i]) == 2
+                && substr($this->argv[$i], 0, 1) == "-") {
+                $key = substr($this->argv[$i], 1, 1);
+                $this->options[$key] = $this->argv[$i+1];
+                $i += 2;
+                continue;
+            }
+            // main option
+            if ($this->options['-'] == "") {
+                $this->options['-'] = $this->argv[$i];
+            }
+            $i ++;
+        }
 
-        echo "run " . $this->cmd . PHP_EOL;
+        // call cmd method
+        $this->{$this->cmd}();
 
+        Log::addLog("staus is " . ($this->status ? 'TRUE' : 'FALSE'));
         return $this->status;
+    }
+
+    /**
+     *      [command] make migration
+     *      @return void
+     *      @example
+     */
+    private function makemigration()
+    {
+        // TODO
+        echo "run make migration" . PHP_EOL;
+        var_dump($this->options);
+        $this->status = true;
+    }
+
+    /**
+     *      [command] migrate
+     *      @return void
+     *      @example
+     */
+    private function migrate()
+    {
+        // TODO
+    }
+
+    /**
+     *      [command] mysql dump
+     *      @return void
+     *      @example
+     */
+    private function mysqldump()
+    {
+        // TODO
+    }
+
+    /**
+     *      [command] mysql restore
+     *      @return void
+     *      @example
+     */
+    private function mysqlrestore()
+    {
+        // TODO
+    }
+
+    /**
+     *      [command] install
+     *      @return void
+     *      @example
+     */
+    private function install()
+    {
+        // TODO
+    }
+
+    /**
+     *      [command] cron
+     *      @return void
+     *      @example
+     */
+    private function cron()
+    {
+        // TODO
+    }
+
+    /**
+     *      [command] email
+     *      @return void
+     *      @example
+     */
+    private function email()
+    {
+        // TODO
     }
 
 }
