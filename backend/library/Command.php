@@ -30,15 +30,6 @@ class Command {
             $argv = null,                   // argv array
             $cmd = null,                    // command
             $options = null,                // options
-            $enabledCommands = array(
-                'makemigration',            // make new migration
-                'migrate',                  // migrate database
-                'mysqldump',                // mysql dump
-                'mysqlrestore',             // mysql restore
-                'install',                  // install app
-                'cron',                     // cron job
-                'email',                    // send email
-            ),                              // enabled commands
             $status = null;                 // status of result
 
 
@@ -61,7 +52,6 @@ class Command {
         return ($this->request->isCLI() 
                 && count($this->argv) > 1
                 && $this->argv[0] == "complex"
-                && in_array($this->argv[1], $this->enabledCommands)
                 && method_exists($this, $this->argv[1]));
     }
 
@@ -105,7 +95,7 @@ class Command {
     }
 
     /**
-     *      [command] make migration
+     *      [command] make new migration
      *      @return void
      *      @example
      */
@@ -118,7 +108,7 @@ class Command {
     }
 
     /**
-     *      [command] migrate
+     *      [command] migrate database
      *      @return void
      *      @example
      */
@@ -148,7 +138,7 @@ class Command {
     }
 
     /**
-     *      [command] install
+     *      [command] install app
      *      @return void
      *      @example
      */
@@ -158,7 +148,7 @@ class Command {
     }
 
     /**
-     *      [command] cron
+     *      [command] cron job
      *      @return void
      *      @example
      */
@@ -168,7 +158,7 @@ class Command {
     }
 
     /**
-     *      [command] email
+     *      [command] send email
      *      @return void
      *      @example
      */
