@@ -70,8 +70,9 @@ v2.1 From 06/29/2020 To ~
 * vendor
 + .htaccess
 + complex
++ composer.json
 + index.php
-+ Readme.md
++ README.md
 
 
 ### Model
