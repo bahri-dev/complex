@@ -35,8 +35,10 @@ class Request {
             $putParamters = null,           // PUT parameters array
             $cookieParamters = array(),     // Cookie parameters array
             $headerParamters = array(),     // Header parameters array
-            $ipAddress,                     // remote ip address
-            $flagCLI,                       // cli checking flag
+            $flagCLI;                       // cli checking flag
+
+    public  $ipAddress,                     // remote ip address
+            $userAgent,                     // http user agent
             $argv;                          // argv array
 
     private static $instance;               // THE only instance of the class
@@ -71,18 +73,20 @@ class Request {
 
             $this->query = $_SERVER['QUERY_STRING'];
 
+            // client parameters
             $this->ipAddress = $_SERVER['REMOTE_ADDR'];
+            $this->userAgent = $_SERVER['HTTP_USER_AGENT'];
         }
 
         // parameters
         if (isset($_GET)) $this->getParamters = $_GET;
         if (isset($_POST)) $this->postParamters = $_POST;
         if (isset($_REQUEST)) $this->requestParamters = $_REQUEST;
+        $this->requestParamters = array_merge($this->requestParamters, $this->getParamters, $this->postParamters);
         if (isset($_COOKIE)) $this->cookieParamters = $_COOKIE;
         if (function_exists('getallheaders')) $this->headerParamters = getallheaders();
         // parse_str(file_get_contents('php://input'), $this->putParamters);
         $this->putParamters = json_decode(file_get_contents('php://input'), true);
-        if (is_null($this->putParamters)) $this->putParamters = array();
     }
 
     /**
@@ -197,7 +201,7 @@ class Request {
         else if ($type == 'DELETE')
             return $this->putParamters;
         else if (is_null($type)) {
-            return array_merge($this->requestParamters, $this->getParamters, $this->postParamters, $this->putParamters);
+            return $this->requestParamters;
         }
         return array();
     }
@@ -223,19 +227,6 @@ class Request {
     {
         if (isset($this->headerParamters[$key]))
             return $this->headerParamters[$key];
-        return null;
-    }
-
-    /**
-     *      get argv
-     *      @param  string|null  $key
-     *      @return mixed
-     */
-    public function getArgv($key=null)
-    {
-        if (is_null($key)) return $this->argv;
-        if (isset($this->argv[$key]))
-            return $this->argv[$key];
         return null;
     }
 

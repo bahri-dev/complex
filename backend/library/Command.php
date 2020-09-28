@@ -26,17 +26,17 @@ use Library\Request as Request;
  */
 class Command {
 
-    private $request = null,                // Request instance
-            $argv = null,                   // argv array
-            $cmd = null,                    // command
-            $options = null,                // options
-            $status = null;                 // status of result
+    private $request,                       // Request instance
+            $argv,                          // argv array
+            $cmd,                           // command
+            $options,                       // options
+            $status;                        // status of result
 
 
     public function __construct()
     {
         $this->request = Request::getInstance();
-        $this->argv = $this->request->getArgv();
+        $this->argv = $this->request->argv;
         $this->status = false;
         $this->options = array(
             '-' => "",                      // main option
