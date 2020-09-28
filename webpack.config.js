@@ -58,12 +58,13 @@ module.exports = [
     },
     mode: devMode ? 'development' : 'production',
   },
-  /* {
+  {
     entry: './frontend/resources/js/service-worker.js',
     output: {
-      filename: 'service-worker.js',
-      path: path.resolve(__dirname, 'frontend'),
+      filename: devMode ? 'service-worker.js' : 'service-worker.min.js',
+      path: path.resolve(__dirname, 'frontend/public/js'),
     },
-    mode: devMode ? 'development' : 'production',
-  }, */
+    mode: devMode ? 'development' : 'production', // "production" | "development" | "none"
+    devtool: 'source-map', //  'inline-source-map' | 'source-map'
+  },
 ];

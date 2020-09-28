@@ -85,8 +85,8 @@ class Config {
         $this->readConfigJSON();
 
         // web & public path
-        $this->setConfig('WEB_PATH', HTTP_HTTPS . $this->getConfig('WEB_HOST') . URI_SPLIT);
-        $this->setConfig('PUBLIC_PATH', $this->getConfig('WEB_PATH') . "public" . URI_SPLIT);
+        $this->setConfig('WEB_PATH',        HTTP_HTTPS . $this->getConfig('WEB_HOST') . URI_SPLIT);
+        $this->setConfig('PUBLIC_PATH',     $this->getConfig('WEB_PATH') . "public" . URI_SPLIT);
         $this->setConfig('ASSETS_PATH',     $this->getConfig('PUBLIC_PATH') . "assets" . URI_SPLIT);
         $this->setConfig('CSS_PATH',        $this->getConfig('PUBLIC_PATH') . "css" . URI_SPLIT);
         $this->setConfig('SCSS_PATH',       $this->getConfig('PUBLIC_PATH') . "scss" . URI_SPLIT);
