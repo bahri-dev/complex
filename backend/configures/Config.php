@@ -27,12 +27,15 @@ define('HTTP_HTTPS',        'http://');                             // http:// o
 define('PATH_BACKEND',      'backend'. URI_SPLIT);                              // backend path
 define('PATH_CONFIGURES',   PATH_BACKEND . 'configures'. URI_SPLIT);            // configures path
 define('PATH_CONTROLLERS',  PATH_BACKEND . 'controllers'. URI_SPLIT);           // controllers path
+define('PATH_DATABASE',     PATH_BACKEND . 'database'. URI_SPLIT);              // database path
 define('PATH_DEVELOPMENT',  PATH_BACKEND . 'development'. URI_SPLIT);           // development path
 define('PATH_HELPS',        PATH_BACKEND . 'helps'. URI_SPLIT);                 // helps path
 define('PATH_LIBRARY',      PATH_BACKEND . 'library'. URI_SPLIT);               // library path
 define('PATH_MIDDLEWARES',  PATH_BACKEND . 'middlewares'. URI_SPLIT);           // middlewares path
 define('PATH_MODELS',       PATH_BACKEND . 'models'. URI_SPLIT);                // models path
 define('PATH_SERVICES',     PATH_BACKEND . 'services'. URI_SPLIT);              // services path
+define('PATH_DB_DUMPS',         PATH_DATABASE . 'dumps'. URI_SPLIT);            // dumps path
+define('PATH_DB_MIGRATIONS',    PATH_DATABASE . 'migrations'. URI_SPLIT);       // migrations path
 
 define('PATH_FRONTEND',     'frontend'. URI_SPLIT);                             // frontend path
 define('PATH_PUBLIC',       PATH_FRONTEND . 'public'. URI_SPLIT);               // public path
