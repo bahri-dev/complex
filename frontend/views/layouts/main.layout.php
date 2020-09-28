@@ -31,10 +31,13 @@
         
         <?php 
             include($view->getPage());
-            if ($view->getData('log')) echo $view->getData('log');
         ?>
 
         <?php include(PATH_VIEW_COMPONENTS . "footer.component.php"); ?>
+        
+        <?php 
+            if ($view->getData('log')) echo $view->getData('log');
+        ?>
 
         <!-- Imported Scripts -->
         <?php
