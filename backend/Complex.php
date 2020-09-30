@@ -75,7 +75,7 @@ class Complex {
 		$this->router = Route::getInstance();
 
 		// middlewares from config
-		//  Middleware Classname List
+		// Middleware Classname List
 		$this->initMiddlewares = Config::getConfig('MIDDLEWARES');
 		if (is_null($this->initMiddlewares)) $this->initMiddlewares = array();
 		$this->router->initMiddlewares($this->initMiddlewares);
