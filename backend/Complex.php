@@ -198,6 +198,8 @@ class Complex {
 
 		// save logs in file
 		if (static::$flagDevelop) Log::setWritable();
+		// show logs in the case of development
+		if (static::$flagDevelop) Log::setVisible();
 
 		// check from browser or cli
 		if ($app->request->isCLI()) {
@@ -265,8 +267,7 @@ class Complex {
 			$middleware->afterHandler();
 		}
 
-		// show logs in the case of development
-		if (static::$flagDevelop) Log::setVisible();
+		// save logs
 		Log::saveLogFile();
 
 		// reponse

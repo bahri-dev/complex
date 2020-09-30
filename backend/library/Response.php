@@ -35,7 +35,7 @@ class Response {
                 $content,                               // content body
                 $cookies = array(),                     // cookies
                 $view,                                  // View instance
-                $flagAPI = false;                       // flag check if response is API
+                $contentType;                           // content-type of response
 
     private static $instance;                           // THE only instance of the class
 
@@ -170,8 +170,8 @@ class Response {
      */
     public function setContent($value)
     {
-        // log
-        $log = Log::getLog();
+        // skip log
+        // $log = Log::getLog();
 
         if (is_array($value)) {
             // response as json
@@ -183,7 +183,7 @@ class Response {
             });
 
             // add log
-            if ($log) $value['log'] = $log;
+            // if ($log) $value['log'] = $log;
             
             $this->content = json_encode($value);
         }
@@ -192,7 +192,7 @@ class Response {
             $this->content = (string) $value;
 
             // add log
-            if ($log) $this->content .= $log;
+            // if ($log) $this->content .= $log;
         }
         
         return $this;
@@ -212,25 +212,57 @@ class Response {
     }
 
     /**
+     *      set content-type
+     *      @param  string  $contentType
+     *      @return Response
+     */
+    public function setContentType($contentType)
+    {
+        $contentType = strtolower($contentType);
+
+        if (in_array($contentType, ["text/html", "html"])) { // html
+            $this->contentType = "text/html";
+        }
+        else if (in_array($contentType, ["application/json", "json"])) { // json
+            $this->contentType = "application/json";
+        }
+        else if (in_array($contentType, ["text/css", "css", "style", "stylesheet"])) { // css
+            $this->contentType = "text/css";
+        }
+        else if (in_array($contentType, ["application/javascript", "js", "javascript"])) { // js
+            $this->contentType = "application/javascript";
+        }
+        else {
+            $this->contentType = $contentType;
+        }
+        
+        return $this;
+    }
+
+    /**
      *      set flag API
      *      @param  bool    $value
      *      @return Response
      */
     public function setAPI($value=true)
     {
-        $this->flagAPI = $value;
-        return $this;
+        // flag check if response is API
+        return $this->setContentType($value == true ? "application/json" : "text/html");
     }
 
     /**
      *      prepare before send
      *      @return Response
      */
-    public function prepare()
+    protected function prepare()
     {
         // TODO
         // fix some headers such as Content-Type, Content-Length, etc
         if (is_null($this->statusCode)) $this->setStatusCode(200);
+        if (is_null($this->charset)) $this->setCharset('utf-8');
+        if (is_null($this->contentType)) $this->setContentType('text/html');
+
+        $this->setHeader('Content-Type', $this->contentType . '; charset=' . $this->charset);
 
         return $this;
     }
@@ -239,7 +271,7 @@ class Response {
      *      send headers
      *      @return Response
      */
-    public function sendHeaders()
+    protected function sendHeaders()
     {
         // check if headers already sent
         if (headers_sent()) {
@@ -267,42 +299,20 @@ class Response {
 
     /**
      *      send content
-     *      @return Response
-     */
-    public function sendContent()
-    {
-        if (is_null($this->content)) $this->content = json_encode(null);
-        echo $this->content;
-        return $this;
-    }
-
-    /**
-     *      send response
      *      @return void
      */
-    public function send()
+    protected function sendContent()
     {
-        if ($this->flagAPI) {
-            // json
-            $this->json();
-        }
-        else {
-            // html
-            $this->html();
-        }
+        // if (is_null($this->content)) $this->content = json_encode(null);
+        echo $this->content;
     }
 
     /**
-     *      html response
-     *      @return Response
+     *      send html
+     *      @return void
      */
-    public function html()
+    protected function sendHtml()
     {
-        $this->setCharset('utf-8')
-            ->setHeader('Content-Type', 'text/html; charset=utf-8')
-            ->prepare()
-            ->sendHeaders();
-
         $this->view = View::getInstance();
 
         // check error from status code
@@ -313,23 +323,25 @@ class Response {
         else {
             $this->view->render();
         }
-        
-        return $this;
     }
 
     /**
-     *      json response
-     *      @return Response
+     *      send response
+     *      @return void
      */
-    public function json()
+    public function send()
     {
-        $this->setCharset('utf-8')
-            ->setHeader('Content-Type', 'application/json; charset=utf-8')
-            ->prepare()
-            ->sendHeaders()
-            ->sendContent();
+        $this->prepare()
+            ->sendHeaders();
 
-        return $this;
+        if ($this->contentType == "text/html") {
+            // html
+            $this->sendHtml();
+        }
+        else {
+            // others
+            $this->sendContent();
+        }
     }
 
 }
