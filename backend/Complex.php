@@ -233,7 +233,7 @@ class Complex {
 				$app->middlewares[] = $middleware;
 
 				$flagCheckMiddleware = $middleware->handle();
-				Log::addLog(" middlewares : " . $middlewareName . ", checking result : " . $flagCheckMiddleware);
+				Log::addLog("middlewares : " . $middlewareName . ", checking result : " . $flagCheckMiddleware);
 
 				if (!$flagCheckMiddleware) break;
 			}
