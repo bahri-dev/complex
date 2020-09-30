@@ -247,7 +247,7 @@ class Response {
     public function setAPI($value=true)
     {
         // flag check if response is API
-        return $this->setContentType($value == true ? "application/json" : "text/html");
+        return $this->setContentType($value ? "application/json" : "text/html");
     }
 
     /**
