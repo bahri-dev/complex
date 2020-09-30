@@ -53,15 +53,14 @@ STAR SSS
     * images
         * avatars
     * js
-    * scss
-        * pages
-        * partials
 * resources
     * js
     * languages
         * en.json
     * logs
     * scss
+        * pages
+        * partials
 * views
     * components
     * layouts
