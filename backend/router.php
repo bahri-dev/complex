@@ -34,3 +34,4 @@ Route::get('/api/v1/post', 'Post@index')->middleware('Auth');
 // TODO
 // Web App router
 Route::get('/app', 'PWA@index');
+Route::get('/service-worker.js', 'PWA@serviceWorker');

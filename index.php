@@ -11,7 +11,7 @@
 
 define('CORRECT_PATH', "COMPLEX_CORRECT_PATH");
 define('ROOT_PATH', dirname(__FILE__));
-define('CONFIG_FILEPATH', ROOT_PATH."/backend/configures/Config.php");
+define('CONFIG_FILEPATH', ROOT_PATH . "/backend/configures/Config.php");
 
 
 // require config php

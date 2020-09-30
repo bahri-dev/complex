@@ -41,6 +41,7 @@ define('PATH_FRONTEND',     'frontend'. URI_SPLIT);                             
 define('PATH_PUBLIC',       PATH_FRONTEND . 'public'. URI_SPLIT);               // public path
 define('PATH_RESOURCES',    PATH_FRONTEND . 'resources'. URI_SPLIT);            // resources path
 define('PATH_VIEWS',        PATH_FRONTEND . 'views'. URI_SPLIT);                // views path
+define('PATH_RES_JS',           PATH_RESOURCES . 'js'. URI_SPLIT);              // resource js path
 define('PATH_LANGUAGES',        PATH_RESOURCES . 'languages'. URI_SPLIT);       // languages path
 define('PATH_LOGS',             PATH_RESOURCES . 'logs'. URI_SPLIT);            // log files path
 define('PATH_VIEW_COMPONENTS',  PATH_VIEWS . 'components'. URI_SPLIT);          // components path
