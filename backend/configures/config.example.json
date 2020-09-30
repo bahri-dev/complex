@@ -11,6 +11,7 @@
 	"TIME_ZONE": "",
 	"ADMIN_PATH": "admin",
 	"SAVE_LOG_FILE": true,
+	"MIDDLEWARES": [],
 	"THEME": {
 		"CSS": [
 			["style.min.css", "css"]

@@ -64,7 +64,6 @@ class Config {
     
     private $datas,                                     // config Data values
             $configFilePath,                            // Config json File Path
-            $middlewares,                               // Middleware Classname List
             $services;                                  // Service Classname List
 
     private static $instance;                           // THE only instance of the class
@@ -95,12 +94,6 @@ class Config {
         $this->setConfig('FONTS_PATH',      $this->getConfig('PUBLIC_PATH') . "fonts" . URI_SPLIT);
         $this->setConfig('IMAGES_PATH',     $this->getConfig('PUBLIC_PATH') . "images" . URI_SPLIT);
         $this->setConfig('JS_PATH',         $this->getConfig('PUBLIC_PATH') . "js" . URI_SPLIT);
-
-        // middlewares
-        // enable to add some middlewares
-        $this->middlewares = array(
-            'CORS',
-        );
     }
 
     /**
@@ -153,16 +146,6 @@ class Config {
             return $config->datas[$parameterKey];
         }
         return null;
-    }
-
-    /**
-     *      get middlewares
-     *      @return array
-     */
-    public static function getMiddlewares()
-    {
-        $config = static::getInstance();
-        return $config->middlewares;
     }
 
 }
