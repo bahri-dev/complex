@@ -10,7 +10,8 @@
 	"DEFAULT_PAGENUM": 10,
 	"TIME_ZONE": "",
 	"ADMIN_PATH": "admin",
-	"SAVE_LOG_FILE": true,
+	"SAVE_LOG_FILE": false,
+	"SHOW_LOG_VIEW": false,
 	"MIDDLEWARES": [],
 	"THEME": {
 		"CSS": [

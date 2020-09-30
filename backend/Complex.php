@@ -199,9 +199,9 @@ class Complex {
 		$app->init();
 
 		// save logs in file
-		if (static::$flagDevelop) Log::setWritable();
+		if (Config::getConfig('SAVE_LOG_FILE')) Log::setWritable();
 		// show logs in the case of development
-		if (static::$flagDevelop) Log::setVisible();
+		if (Config::getConfig('SHOW_LOG_VIEW')) Log::setVisible();
 
 		// check from browser or cli
 		if ($app->request->isCLI()) {

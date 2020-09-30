@@ -10,7 +10,7 @@
  *
  *      This contains all commands.
  *      command type : php complex {command} [options]
- *      command : makemigration, migrate, mysqldump, mysqlrestore, install, cron, etc
+ *      command : makemigration, migrate, mysqldump, mysqlrestore, cron, email, etc
  *      options : -u, -f, etc
  *
 **********************************************************************************************/
@@ -19,6 +19,8 @@
 use \Config;
 use Library\Log as Log;
 use Library\Request as Request;
+use Services\CronService;
+use Services\EmailService;
 
 
 /*
@@ -137,16 +139,6 @@ class Command {
     }
 
     /**
-     *      [command] install app
-     *      @return void
-     *      @example
-     */
-    private function install()
-    {
-        // TODO
-    }
-
-    /**
      *      [command] cron job
      *      @return void
      *      @example
@@ -154,6 +146,7 @@ class Command {
     private function cron()
     {
         // TODO
+        $cron = new CronService();
     }
 
     /**
@@ -164,6 +157,7 @@ class Command {
     private function email()
     {
         // TODO
+        $email = new EmailService();
     }
 
 }
