@@ -206,7 +206,7 @@ class Complex {
 
 		// check from browser or cli
 		if ($app->request->isCLI()) {
-			Log::addLog("cli running...");
+			Log::addLog("ClI running...");
 
 			// run command
 			$app->command->run();
@@ -221,13 +221,12 @@ class Complex {
 	}
 
 	/**
-	 * 		run respond
-	 * 		browser
+	 * 		run browser respond
 	 * 		@return void
 	 */
 	private function runRespond()
 	{
-		Log::addLog("browser running...");
+		Log::addLog("BROWSER running...");
 		// set URI to router from request URI
 		$this->router->setRequest($this->request->getPath(), $this->request->getMethod());
 

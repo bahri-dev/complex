@@ -19,6 +19,7 @@
 use \Config;
 use Library\Log as Log;
 use Library\Request as Request;
+use Library\Database as Database;
 use Services\CronService;
 use Services\EmailService;
 use Services\BuildService;
@@ -55,7 +56,19 @@ class Command {
         return ($this->request->isCLI() 
                 && count($this->argv) > 1
                 && $this->argv[0] == "complex"
-                && method_exists($this, $this->argv[1]));
+                && method_exists($this, $this->argv[1])
+                && !in_array($this->argv[1], ["__construct", "isValidate", "run", "showResult"]));
+    }
+
+    /**
+     *      show result in prompt
+     *      @return void
+     */
+    private function showResult()
+    {
+        Log::addLog("staus is " . ($this->status ? 'TRUE' : 'FALSE'));
+        echo "[" . date("Y-m-d H:i:s") . "] " . ($this->status ? 'Success! ' : 'Failed! ') 
+            . $this->cmd . PHP_EOL;
     }
 
     /**
@@ -91,15 +104,65 @@ class Command {
 
         // call cmd method
         $this->{$this->cmd}();
-
-        Log::addLog("staus is " . ($this->status ? 'TRUE' : 'FALSE'));
+        $this->showResult();
+        
         return $this->status;
+    }
+
+    /**
+     *      [command] make new model
+     *      @return void
+     *      @example [-n] <model_name> -t <table_name> -f <fields>
+     */
+    private function makemodel()
+    {
+        // TODO
+        $builder = new BuildService();
+        $this->status = $builder->makeModel();
+    }
+
+    /**
+     *      [command] make new controller
+     *      @return void
+     *      @example [-n] <controller_name> -p <parent_controller>
+     */
+    private function makecontroller()
+    {
+        // TODO
+        $builder = new BuildService();
+        $this->status = $builder->makeMigration();
+    }
+
+    /**
+     *      [command] make new middleware
+     *      @return void
+     *      @example [-n] <middleware_name>
+     */
+    private function makemiddleware()
+    {
+        // TODO
+        $builder = new BuildService();
+        $this->status = $builder->makeMigration();
+        
+    }
+
+    /**
+     *      [command] make new service
+     *      @return void
+     *      @example [-n] <service_name>
+     */
+    private function makeservice()
+    {
+        // TODO
+        $builder = new BuildService();
+        $this->status = $builder->makeMigration();
+        
     }
 
     /**
      *      [command] make new migration
      *      @return void
-     *      @example -n <migration_name> -t <table_name> -c <command_type> -d <data>
+     *      @example [-n] <migration_name> -t <table_name> -c <command_type> -d <data>
      */
     private function makemigration()
     {
@@ -110,19 +173,21 @@ class Command {
         // ALTER TABLE `users` DROP COLUMN `createdate`;
         // ALTER TABLE `users` CHANGE COLUMN `createdate_old` `createdate` VARCHAR(8) NOT NULL ;
         // update users set createdate_old = DATE_FORMAT(createdate,'%Y%m%d');
-        echo "run make migration" . PHP_EOL;
-        var_dump($this->options);
-        $this->status = true;
+        $builder = new BuildService();
+        // var_dump($this->options);
+        $this->status = $builder->makeMigration();
+        
     }
 
     /**
      *      [command] migrate database
      *      @return void
-     *      @example
+     *      @example [-n] <migration_name>
      */
     private function migrate()
     {
         // TODO
+        $db = Database::getInstance();
     }
 
     /**
@@ -133,6 +198,7 @@ class Command {
     private function mysqldump()
     {
         // TODO
+        $db = Database::getInstance();
     }
 
     /**
@@ -143,6 +209,7 @@ class Command {
     private function mysqlrestore()
     {
         // TODO
+        $db = Database::getInstance();
     }
 
     /**
@@ -164,7 +231,7 @@ class Command {
     private function email()
     {
         // TODO
-        $email = new EmailService();
+        $emailer = new EmailService();
     }
 
 }
