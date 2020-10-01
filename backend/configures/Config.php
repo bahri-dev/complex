@@ -44,6 +44,7 @@ define('PATH_VIEWS',        PATH_FRONTEND . 'views'. URI_SPLIT);                
 define('PATH_RES_JS',           PATH_RESOURCES . 'js'. URI_SPLIT);              // resource js path
 define('PATH_LANGUAGES',        PATH_RESOURCES . 'languages'. URI_SPLIT);       // languages path
 define('PATH_LOGS',             PATH_RESOURCES . 'logs'. URI_SPLIT);            // log files path
+define('PATH_RES_SCSS',         PATH_RESOURCES . 'scss'. URI_SPLIT);            // resource scss path
 define('PATH_VIEW_COMPONENTS',  PATH_VIEWS . 'components'. URI_SPLIT);          // components path
 define('PATH_VIEW_LAYOUTS',     PATH_VIEWS . 'layouts'. URI_SPLIT);             // layouts path
 define('PATH_VIEW_PAGES',       PATH_VIEWS . 'pages'. URI_SPLIT);               // pages path
@@ -90,7 +91,6 @@ class Config {
         $this->setConfig('PUBLIC_PATH',     $this->getConfig('WEB_PATH') . "public" . URI_SPLIT);
         $this->setConfig('ASSETS_PATH',     $this->getConfig('PUBLIC_PATH') . "assets" . URI_SPLIT);
         $this->setConfig('CSS_PATH',        $this->getConfig('PUBLIC_PATH') . "css" . URI_SPLIT);
-        $this->setConfig('SCSS_PATH',       $this->getConfig('PUBLIC_PATH') . "scss" . URI_SPLIT);
         $this->setConfig('FONTS_PATH',      $this->getConfig('PUBLIC_PATH') . "fonts" . URI_SPLIT);
         $this->setConfig('IMAGES_PATH',     $this->getConfig('PUBLIC_PATH') . "images" . URI_SPLIT);
         $this->setConfig('JS_PATH',         $this->getConfig('PUBLIC_PATH') . "js" . URI_SPLIT);
