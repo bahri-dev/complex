@@ -34,7 +34,6 @@ class Response {
                 $charset,                               // charset
                 $content,                               // content body
                 $cookies = array(),                     // cookies
-                $view,                                  // View instance
                 $contentType;                           // content-type of response
 
     private static $instance;                           // THE only instance of the class
@@ -313,16 +312,8 @@ class Response {
      */
     protected function sendHtml()
     {
-        $this->view = View::getInstance();
-
-        // check error from status code
-        $flagErrorExist = ($this->statusCode >= 300);
-        if ($flagErrorExist) {
-            $this->view->render(true, $this->statusCode . " " . $this->statusText);
-        }
-        else {
-            $this->view->render();
-        }
+        // View instance
+        View::getInstance()->render($this->statusCode, $this->statusText);
     }
 
     /**

@@ -66,6 +66,7 @@ STAR SSS
     * layouts
     * pages
         * admin
+        * errors
         * home
         * user
 

@@ -104,7 +104,6 @@ class View {
      */
     public function getPage()
     {
-        Log::addLog("page is " . $this->page);
         return PATH_VIEW_PAGES . $this->page . ".view.php";
     }
 
@@ -194,14 +193,18 @@ class View {
 
     /**
      *      render
-     *      @param  bool    $flagErrorExist
-     *      @param  string  $errorContent
+     *      @param  int     $statusCode
+     *      @param  string  $statusText
      *      @return void
      */
-    public function render($flagErrorExist=false, $errorContent=null)
+    public function render($statusCode, $statusText)
     {
         global $view;
         $view = self::$instance;
+
+        // check error from status code
+        $flagErrorExist = ($statusCode >= 300);
+        $errorContent = $statusCode . " " . $statusText;
 
         // check template files exist
         $layout_file = PATH_VIEW_LAYOUTS . $this->layout . ".layout.php";
@@ -212,15 +215,20 @@ class View {
 
         // check error page
         if ($flagErrorExist) {
+            $this->setPage('errors/'.$statusCode);
+            if (!file_exists($this->getPage())) $this->setPage('errors/default');
+
             $this->setData('title', 'Error - Complex')
+                ->setData('body_class_name', 'error-body')
                 ->setData('content', $errorContent)
-                ->setLayout('basic')
-                ->setPage('error');
+                ->setLayout('basic');
             
             $layout_file = PATH_VIEW_LAYOUTS . $this->layout . ".layout.php";
         }
 
         // log
+        Log::addLog("layout is " . $this->layout);
+        Log::addLog("page is " . $this->page);
         $log = Log::getLog();
         if ($log) $this->setData('log', $log);
 

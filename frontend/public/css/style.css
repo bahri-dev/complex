@@ -11662,3 +11662,7 @@ body.home-body {
 /* login page scss */
 body.login-body {
   height: 100%; }
+
+/* error page scss */
+body.error-body {
+  height: 100%; }
