@@ -90,7 +90,7 @@ class Log {
     {
         if (!static::$flagWritable) return;
         $nowDate = date("Y-m-d");
-        $logFile = PATH_LOGS . "log-" . $nowDate . ".txt";
+        $logFile = PATH_LOGS . $nowDate . ".log";
         $logs = static::getLog(true);
         $logHandler = fopen($logFile, "a+");
         if ($logHandler && $logs) {
