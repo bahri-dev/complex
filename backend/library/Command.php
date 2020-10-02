@@ -34,7 +34,8 @@ class Command {
             $argv,                          // argv array
             $cmd,                           // command
             $options,                       // options
-            $status;                        // status of result
+            $status,                        // status of result
+            $message;                       // message of result
 
 
     public function __construct()
@@ -45,6 +46,7 @@ class Command {
         $this->options = array(
             '-' => "",                      // main option
         );
+        $this->message = "";
     }
 
     /**
@@ -57,18 +59,30 @@ class Command {
                 && count($this->argv) > 1
                 && $this->argv[0] == "complex"
                 && method_exists($this, $this->argv[1])
-                && !in_array($this->argv[1], ["__construct", "isValidate", "run", "showResult"]));
+                && !in_array($this->argv[1], ["__construct", "isValidate", "run", "_showMessage", "_getOption"]));
     }
 
     /**
-     *      show result in prompt
+     *      show message in prompt
      *      @return void
      */
-    private function showResult()
+    private function _showMessage()
     {
         Log::addLog("staus is " . ($this->status ? 'TRUE' : 'FALSE'));
         echo "[" . date("Y-m-d H:i:s") . "] " . ($this->status ? 'Success! ' : 'Failed! ') 
-            . $this->cmd . PHP_EOL;
+            . $this->cmd . PHP_EOL . $this->message . PHP_EOL;
+    }
+
+    /**
+     *      get option
+     *      @param  string  $key
+     *      @param  bool    $isMain
+     *      @return string
+     */
+    private function _getOption($key, $isMain=false)
+    {
+        if($isMain && $this->_getOption($key) == "") return $this->_getOption('-');
+        return isset($this->options[$key]) ? $this->options[$key] : "";
     }
 
     /**
@@ -104,7 +118,7 @@ class Command {
 
         // call cmd method
         $this->{$this->cmd}();
-        $this->showResult();
+        $this->_showMessage();
         
         return $this->status;
     }
@@ -112,19 +126,24 @@ class Command {
     /**
      *      [command] make new model
      *      @return void
-     *      @example [-n] <model_name> -t <table_name> -f <fields>
+     *      @example [-m] <model_name> -t <table_name> -f <fields>
+     *      @example makemodel Sample -t sample -f id,title,desc
      */
     private function makemodel()
     {
         // TODO
         $builder = new BuildService();
-        $this->status = $builder->makeModel();
+        $this->status = $builder->makeModel(
+            $this->_getOption('m', true),       // model
+            $this->_getOption('t'),             // table
+            $this->_getOption('f'),             // field
+            $this->message);
     }
 
     /**
      *      [command] make new controller
      *      @return void
-     *      @example [-n] <controller_name> -p <parent_controller>
+     *      @example [-c] <controller_name> -p <parent_controller>
      */
     private function makecontroller()
     {
@@ -136,7 +155,7 @@ class Command {
     /**
      *      [command] make new middleware
      *      @return void
-     *      @example [-n] <middleware_name>
+     *      @example [-m] <middleware_name>
      */
     private function makemiddleware()
     {
@@ -149,7 +168,7 @@ class Command {
     /**
      *      [command] make new service
      *      @return void
-     *      @example [-n] <service_name>
+     *      @example [-s] <service_name>
      */
     private function makeservice()
     {
@@ -162,7 +181,7 @@ class Command {
     /**
      *      [command] make new migration
      *      @return void
-     *      @example [-n] <migration_name> -t <table_name> -c <command_type> -d <data>
+     *      @example [-m] <migration_name> -t <table_name> -c <command_type> -d <data>
      */
     private function makemigration()
     {
@@ -182,7 +201,7 @@ class Command {
     /**
      *      [command] migrate database
      *      @return void
-     *      @example [-n] <migration_name>
+     *      @example [-m] <migration_name> -d <up_down>
      */
     private function migrate()
     {

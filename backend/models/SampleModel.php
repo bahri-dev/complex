@@ -1,0 +1,28 @@
+<?php
+
+namespace Models;
+
+if ( ! defined('CORRECT_PATH')) exit();
+
+
+use Library\Model as Model;
+
+
+/**
+ *      Sample Model Class
+ */
+class SampleModel extends Model {
+
+    protected static $table = "sample_table";
+
+    protected   $schema = array(
+        
+        array('name' => 'id', 'type' => 'int', 'default' => null),
+        array('name' => 'title', 'type' => 'varchar', 'default' => null),
+        array('name' => 'content', 'type' => 'text', 'default' => null),
+        array('name' => 'user_id', 'type' => 'int', 'default' => null, 'model' => 'Models\UserModel', 'foreign' => 'id', 'virtual' => 'user'),
+        array('name' => 'post_category_id', 'type' => 'int', 'default' => null, 'model' => 'Models\PostCategoryModel', 'foreign' => 'id', 'virtual' => 'post_category'),
+        array('name' => 'created_at', 'type' => 'datetime', 'default' => 'CURRENT_TIMESTAMP'),
+    );
+
+}
