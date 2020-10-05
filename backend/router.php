@@ -29,9 +29,9 @@ Route::get('/admin', 'Admin\Dashboard@index');
 
 // TODO
 // API router
-Route::get('/api/v1/post', 'Post@index')->middleware('Auth');
+Route::get('/api/v1/post', 'Post@index')->middleware(['Auth', 'API']);
 
 // TODO
 // Web App router
-Route::get('/app', 'PWA@index');
-Route::get('/service-worker.js', 'PWA@serviceWorker');
+Route::get('/app', 'PWA@index')->middleware('PWA');
+Route::get('/service-worker.js', 'PWA@serviceWorker')->middleware('PWA');

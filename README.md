@@ -117,5 +117,5 @@ STAR SSS
 + Command class ===>>> cron, dump, restore, backup, create db, test some controller & method
 + sample restful controller (PostController)
 + API route ===>>> api_token, v1
-+ Services ===>>> EmailService Class, PWAService Class, CronService Class, etc
++ Services ===>>> EmailService, PWAService, CronService, FileUploadService etc
 + Font ===>>> frontend/public/fonts use custom fonts
