@@ -253,4 +253,15 @@ class Command {
         $emailer = new EmailService();
     }
 
+    /**
+     *      [command] show version
+     *      @return void
+     *      @example
+     */
+    private function version()
+    {
+        // TODO
+        // show version of config
+    }
+
 }
