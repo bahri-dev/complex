@@ -68,9 +68,10 @@ class Command {
      */
     private function _showMessage()
     {
-        Log::addLog("staus is " . ($this->status ? 'TRUE' : 'FALSE'));
-        echo "[" . date("Y-m-d H:i:s") . "] " . ($this->status ? 'Success! ' : 'Failed! ') 
-            . $this->cmd . PHP_EOL . $this->message . PHP_EOL;
+        Log::addLog("staus is " . (is_null($this->status) ? 'NULL' : ($this->status ? 'TRUE' : 'FALSE')));
+        echo (is_null($this->status) ? '' : ("\033[46m[" . date("Y-m-d H:i:s") . "]\033[0m " . 
+            ($this->status ? "\033[32mSuccess!\033[0m " : "\033[31mFailed!\033[0m ") 
+            . $this->cmd . PHP_EOL)) . $this->message . PHP_EOL;
     }
 
     /**
@@ -245,7 +246,7 @@ class Command {
     /**
      *      [command] send email
      *      @return void
-     *      @example
+     *      @example [-t] <to_email_address>
      */
     private function email()
     {
@@ -256,23 +257,42 @@ class Command {
     /**
      *      [command] show version
      *      @return void
-     *      @example
      */
     private function version()
     {
-        // TODO
         // show version of config
+        $this->message = "\033[34mComplex\033[0m v" . VERSION;
+        $this->status = null;
     }
 
     /**
-     *      [command] help
+     *      [command] show help
      *      @return void
-     *      @example
      */
     private function help()
     {
-        // TODO
         // show all commands to help
+        $this->message = "\033[34mList of Complex Commands\033[0m" . PHP_EOL . PHP_EOL;
+        $this->message .= "\t\033[33mcron\033[0m" . PHP_EOL . "\t\tcron job" . PHP_EOL;
+        $this->message .= "\t\033[33mmakecontroller\033[0m" . PHP_EOL . "\t\tmake new controller" . PHP_EOL 
+            . "\t\t\033[36mmakecontroller [-c] <controller_name> -p <parent_controller>\033[0m" . PHP_EOL;
+        $this->message .= "\t\033[33mmakemiddleware\033[0m" . PHP_EOL . "\t\tmake new middleware" . PHP_EOL 
+            . "\t\t\033[36mmakemiddleware [-m] <middleware_name>\033[0m" . PHP_EOL;
+        $this->message .= "\t\033[33mmakemigration\033[0m" . PHP_EOL . "\t\tmake new migration" . PHP_EOL 
+            . "\t\t\033[36mmakemigration [-m] <migration_name> -t <table_name> -c <command_type> -d <data>\033[0m" . PHP_EOL;
+        $this->message .= "\t\033[33mmakemodel\033[0m" . PHP_EOL . "\t\tmake new model" . PHP_EOL 
+            . "\t\t\033[36mmakemodel [-m] <model_name> -t <table_name> -f <fields>\033[0m" . PHP_EOL;
+        $this->message .= "\t\033[33mmakeservice\033[0m" . PHP_EOL . "\t\tmake new service" . PHP_EOL 
+            . "\t\t\033[36mmakeservice [-s] <service_name>\033[0m" . PHP_EOL;
+        $this->message .= "\t\033[33mmigrate\033[0m" . PHP_EOL . "\t\tmigrate database" . PHP_EOL 
+            . "\t\t\033[36mmigrate [-m] <migration_name> -d <up_down>\033[0m" . PHP_EOL;
+        $this->message .= "\t\033[33mmysqldump\033[0m" . PHP_EOL . "\t\tmysql dump" . PHP_EOL;
+        $this->message .= "\t\033[33mmysqlrestore\033[0m" . PHP_EOL . "\t\tmysql restore" . PHP_EOL;
+        $this->message .= "\t\033[33memail\033[0m" . PHP_EOL . "\t\tsend email" . PHP_EOL 
+            . "\t\t\033[36memail [-t] <to_email_address>\033[0m" . PHP_EOL;
+        $this->message .= "\t\033[33mhelp\033[0m" . PHP_EOL . "\t\tshow help" . PHP_EOL;
+        $this->message .= "\t\033[33mversion\033[0m" . PHP_EOL . "\t\tshow version" . PHP_EOL;
+        $this->status = null;
     }
 
 }
