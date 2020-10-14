@@ -264,4 +264,15 @@ class Command {
         // show version of config
     }
 
+    /**
+     *      [command] help
+     *      @return void
+     *      @example
+     */
+    private function help()
+    {
+        // TODO
+        // show all commands to help
+    }
+
 }
