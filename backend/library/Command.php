@@ -128,7 +128,7 @@ class Command {
      *      [command] make new model
      *      @return void
      *      @example [-m] <model_name> -t <table_name> -f <fields>
-     *      @example makemodel Sample -t sample -f id,title,desc
+     *      @example makemodel Sample -t samples -f id,title,desc
      */
     private function makemodel()
     {
