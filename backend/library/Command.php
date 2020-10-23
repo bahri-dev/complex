@@ -150,7 +150,7 @@ class Command {
     {
         // TODO
         $builder = new BuildService();
-        $this->status = $builder->makeMigration();
+        $this->status = $builder->makeController();
     }
 
     /**
@@ -162,7 +162,7 @@ class Command {
     {
         // TODO
         $builder = new BuildService();
-        $this->status = $builder->makeMigration();
+        $this->status = $builder->makeMiddleware();
         
     }
 
@@ -175,7 +175,7 @@ class Command {
     {
         // TODO
         $builder = new BuildService();
-        $this->status = $builder->makeMigration();
+        $this->status = $builder->makeService();
         
     }
 
