@@ -27,7 +27,7 @@ class PWAMiddleware extends Middleware {
      */
     public function handle()
     {
-        return false;
+        return true;
     }
 
 }
