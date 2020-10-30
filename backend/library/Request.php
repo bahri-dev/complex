@@ -226,8 +226,17 @@ class Request {
     public function getHeader($key)
     {
         if (isset($this->headerParamters[$key]))
-            return $this->headerParamters[$key];
+            return strtolower($this->headerParamters[$key]);
         return null;
+    }
+
+    /**
+     *      check if request wants json
+     *      @return bool
+     */
+    public function isWantsJson()
+    {
+        return ($this->getHeader('Accept') == "application/json");
     }
 
 }
