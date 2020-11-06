@@ -171,7 +171,7 @@ class Database {
      *      @param  array   $join
      *      @param  array   $keys
      *      @return array
-     *      @example selectArray("table", "`field1` > ? OR `field2` <= ?", [$value1, $value2])
+     *      @example selectArray("table", "`field1` > ? OR `field2` <= ?", [$value1, $value2], )
      */
     public function selectArray($table, $where=null, $whereArray=[], $join=null, $keys=null)
     {
@@ -271,13 +271,16 @@ class Database {
      *      @param  string  $table
      *      @param  array  $whereArray
      *      @return int
+     *      @example deleteArray("table", "`field1` != ? AND `field2` = ?", [$value1, $value2])
      */
-    public function deleteArray($table, $whereArray=null)
+    public function deleteArray($table, $where=null, $whereArray=null)
     {
         $qry = "DELETE FROM `" . $table . "` ";
         if (!is_null($where)) $qry .= " WHERE " . $where;
+        $stmt = $this->pdo->prepare($qry);
         Log::addLog($qry);
-        return $this->pdo->exec($qry);
+        Log::addLog($whereArray);
+        return $stmt->execute($whereArray);
     }
 
     /**

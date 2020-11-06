@@ -40,6 +40,7 @@ class HomeController extends Controller {
             //     'email' => 'updated_test@email.com',
             //     'password' => '$2y$10$bePwg4/F6h1rrjPE.5n6SehYuIFG2C7eNV/LsCij2bgscVfDd8FtW',
             // ], "`id` = ?", [9]))
+            // ->setData('db', \Library\Database::getInstance()->deleteArray("complex_users_table", "`id` IN (?, ?)", [9, 10]))
             ->setPage('home/index');
     }
 
