@@ -120,3 +120,4 @@ STAR SSS
 + API route ===>>> api_token, v1
 + Services ===>>> EmailService, PWAService, CronService, FileUploadService etc
 + Font ===>>> frontend/public/fonts use custom fonts
++ SQL-Injection attacks ===>>> Database.php
