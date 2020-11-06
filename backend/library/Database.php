@@ -109,6 +109,18 @@ class Database {
     }
 
     /**
+     *      query using array params
+     *      @param  array  $qryArray
+     *      @return bool
+     */
+    public function queryArray($qryArray)
+    {
+        $stmt = $this->pdo->prepare($qry);
+        Log::addLog($qry);
+        return $stmt->execute();
+    }
+
+    /**
      *      select rows
      *      @param  string  $table
      *      @param  string  $where
@@ -133,12 +145,48 @@ class Database {
     }
 
     /**
+     *      select rows using array params
+     *      @param  string  $table
+     *      @param  array   $whereArray
+     *      @param  array   $join
+     *      @param  array   $keys
+     *      @return array
+     */
+    public function selectArray($table, $whereArray=null, $join=null, $keys=null)
+    {
+        if (is_null($keys)) $keys = "*";
+        $qry = "SELECT " . $keys . " FROM `" . $table . "` ";
+        
+        if (!is_null($join) && !empty($join)) {
+            $qry = "SELECT " . $keys . " FROM `" . $table . "` AS t LEFT JOIN " . implode(" LEFT JOIN ", $join);
+        }
+
+        if (!is_null($whereArray)) {
+            $qry .= " WHERE ";
+        }
+    }
+
+    /**
      *      insert a row
      *      @param  string  $table
      *      @param  string  $set
      *      @return int
      */
     public function insert($table, $set)
+    {
+        $qry = "INSERT INTO `" . $table . "` SET " . $set;
+        $this->pdo->exec($qry);
+        Log::addLog($qry);
+        return $this->pdo->lastInsertId();
+    }
+
+    /**
+     *      insert a row using array params
+     *      @param  string  $table
+     *      @param  array  $setArray
+     *      @return int
+     */
+    public function insertArray($table, $setArray)
     {
         $qry = "INSERT INTO `" . $table . "` SET " . $set;
         $this->pdo->exec($qry);
@@ -162,12 +210,41 @@ class Database {
     }
 
     /**
+     *      update rows using array params
+     *      @param  string  $table
+     *      @param  array  $setArray
+     *      @param  array  $whereArray
+     *      @return int
+     */
+    public function updateArray($table, $setArray, $whereArray=null)
+    {
+        $qry = "UPDATE `" . $table . "` SET " . $set . " ";
+        if (!is_null($where)) $qry .= " WHERE " . $where;
+        Log::addLog($qry);
+        return $this->pdo->exec($qry);
+    }
+
+    /**
      *      delete rows
      *      @param  string  $table
      *      @param  string  $where
      *      @return int
      */
     public function delete($table, $where=null)
+    {
+        $qry = "DELETE FROM `" . $table . "` ";
+        if (!is_null($where)) $qry .= " WHERE " . $where;
+        Log::addLog($qry);
+        return $this->pdo->exec($qry);
+    }
+
+    /**
+     *      delete rows using array params
+     *      @param  string  $table
+     *      @param  array  $whereArray
+     *      @return int
+     */
+    public function deleteArray($table, $whereArray=null)
     {
         $qry = "DELETE FROM `" . $table . "` ";
         if (!is_null($where)) $qry .= " WHERE " . $where;

@@ -22,7 +22,6 @@
 define('VERSION',           '2.2');                                 // Complex Framework Version
 
 define('URI_SPLIT',         '/');                                   // Split of URI, Path
-define('HTTP_HTTPS',        'https://');                            // http:// or https://
 
 define('PATH_BACKEND',      'backend'. URI_SPLIT);                              // backend path
 define('PATH_CONFIGURES',   PATH_BACKEND . 'configures'. URI_SPLIT);            // configures path
@@ -86,8 +85,10 @@ class Config {
         $this->configFilePath = PATH_CONFIGURES . "config.json";
         $this->readConfigJSON();
 
+        // http:// or https://
+        $this->setConfig('HTTP_HTTPS',      (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') ? 'https://' : 'http://');
         // web & public path
-        $this->setConfig('WEB_PATH',        HTTP_HTTPS . $this->getConfig('WEB_HOST') . URI_SPLIT);
+        $this->setConfig('WEB_PATH',        $this->getConfig('HTTP_HTTPS') . $this->getConfig('WEB_HOST') . URI_SPLIT);
         $this->setConfig('PUBLIC_PATH',     $this->getConfig('WEB_PATH') . "public" . URI_SPLIT);
         $this->setConfig('ASSETS_PATH',     $this->getConfig('PUBLIC_PATH') . "assets" . URI_SPLIT);
         $this->setConfig('CSS_PATH',        $this->getConfig('PUBLIC_PATH') . "css" . URI_SPLIT);
