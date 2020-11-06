@@ -119,8 +119,31 @@ class Database {
     {
         $stmt = $this->pdo->prepare($qry);
         $result = $stmt->execute($qryArray);
-        Log::addLog($qry . implode(", ", $qryArray));
+        Log::addLog($qry);
+        Log::addLog($qryArray);
         return $result;
+    }
+
+    /**
+     *      get where query
+     *      @param  string  $table
+     *      @param  string  $where
+     *      @param  array   $join
+     *      @param  array   $keys
+     *      @return string
+     */
+    private function getWhereQuery($table, $where=null, $join=null, $keys=null)
+    {
+        if (is_null($keys)) $keys = "*";
+        $qry = "SELECT " . $keys . " FROM `" . $table . "` ";
+        
+        if (!is_null($join) && !empty($join)) {
+            $qry = "SELECT " . $keys . " FROM `" . $table . "` AS t LEFT JOIN " . implode(" LEFT JOIN ", $join);
+        }
+
+        if (!is_null($where)) $qry .= " WHERE " . $where;
+        
+        return $qry;
     }
 
     /**
@@ -133,14 +156,7 @@ class Database {
      */
     public function select($table, $where=null, $join=null, $keys=null)
     {
-        if (is_null($keys)) $keys = "*";
-        $qry = "SELECT " . $keys . " FROM `" . $table . "` ";
-        
-        if (!is_null($join) && !empty($join)) {
-            $qry = "SELECT " . $keys . " FROM `" . $table . "` AS t LEFT JOIN " . implode(" LEFT JOIN ", $join);
-        }
-
-        if (!is_null($where)) $qry .= " WHERE " . $where;
+        $qry = $this->getWhereQuery($table, $where, $join, $keys);
 
         $stmt = $this->pdo->query($qry);
         Log::addLog($qry);
@@ -150,23 +166,21 @@ class Database {
     /**
      *      select rows using array params
      *      @param  string  $table
+     *      @param  string  $where
      *      @param  array   $whereArray
      *      @param  array   $join
      *      @param  array   $keys
      *      @return array
      */
-    public function selectArray($table, $whereArray=null, $join=null, $keys=null)
+    public function selectArray($table, $where=null, $whereArray=[], $join=null, $keys=null)
     {
-        if (is_null($keys)) $keys = "*";
-        $qry = "SELECT " . $keys . " FROM `" . $table . "` ";
-        
-        if (!is_null($join) && !empty($join)) {
-            $qry = "SELECT " . $keys . " FROM `" . $table . "` AS t LEFT JOIN " . implode(" LEFT JOIN ", $join);
-        }
+        $qry = $this->getWhereQuery($table, $where, $join, $keys);
 
-        if (!is_null($whereArray)) {
-            $qry .= " WHERE ";
-        }
+        $stmt = $this->pdo->prepare($qry);
+        $stmt->execute($whereArray);
+        Log::addLog($qry);
+        Log::addLog($whereArray);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**

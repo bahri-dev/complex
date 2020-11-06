@@ -13,7 +13,7 @@ use Library\Model as Model;
  */
 class UserModel extends Model {
 
-    protected static $table = "user";
+    protected static $table = "users";
 
     protected   $schema = array(
         array('name' => 'id', 'type' => 'int', 'default' => null),

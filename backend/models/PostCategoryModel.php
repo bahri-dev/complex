@@ -13,7 +13,7 @@ use Library\Model as Model;
  */
 class PostCategoryModel extends Model {
 
-    protected static $table = "post_category";
+    protected static $table = "post_categories";
 
     protected   $schema = array(
         array('name' => 'id', 'type' => 'int', 'default' => null),

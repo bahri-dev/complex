@@ -31,6 +31,7 @@ class HomeController extends Controller {
             ->setData('body_class_name', 'home-body')
             ->setData('flagTopImage', true)
             ->setData('authorized', $this->_getSession()->authorized)
+            ->setData('db', \Library\Database::getInstance()->selectArray("complex_users_table", "`id` > ?", [0]))
             ->setPage('home/index');
     }
 

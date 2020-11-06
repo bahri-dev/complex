@@ -13,7 +13,7 @@ use Library\Model as Model;
  */
 class PostModel extends Model {
 
-    protected static $table = "post";
+    protected static $table = "posts";
 
     protected   $schema = array(
         array('name' => 'id', 'type' => 'int', 'default' => null),
