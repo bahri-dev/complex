@@ -34,6 +34,7 @@ class Model {
                 $foreignData = array(),                 // foreign data array
                 $virtualTables = array(),               // virtual table hash array according to foreign
                 $query = null,                          // static query
+                $flagDBBind = true,                     // boolean value if use database bind(array methods)
                 $flagExist = null,                      // boolean value if exist in db
                 $primaryKey = 'id';                     // primary key in table
 
@@ -209,7 +210,19 @@ class Model {
             // select
             $this->addJoinQuery();
 
-            $result = $this->db->select($this->tableName, $this->getWhereQuery(true), $this->query['join'], $this->query['keys']);
+            if ($this->flagDBBind) {
+                $result = $this->db->selectArray($this->tableName, 
+                    $this->getWhereQuery(true), 
+                    [],
+                    $this->query['join'], 
+                    $this->query['keys']);
+            }
+            else {
+                $result = $this->db->select($this->tableName, 
+                    $this->getWhereQuery(true), 
+                    $this->query['join'], 
+                    $this->query['keys']);
+            }
 
             if ($result && is_array($result) && !empty($result)) {
                 if ($callFromMethod == "find" || $callFromMethod == "get") {
@@ -226,7 +239,12 @@ class Model {
         }
         else if ($this->query['method'] == "insert" && $this->query['set'] != "") {
             // insert
-            $result = $this->db->insert($this->tableName, $this->query['set']);
+            if ($this->flagDBBind) {
+                $result = $this->db->insertArray($this->tableName, $this->query['set']);
+            }
+            else {
+                $result = $this->db->insert($this->tableName, $this->query['set']);
+            }
 
             if ($result > 0) {
                 $this->data[$this->primaryKey] = $result;
@@ -237,7 +255,12 @@ class Model {
         }
         else if ($this->query['method'] == "update" && $this->query['set'] != "") {
             // update
-            $result = $this->db->update($this->tableName, $this->query['set'], $this->getWhereQuery());
+            if ($this->flagDBBind) {
+                $result = $this->db->updateArray($this->tableName, $this->query['set'], $this->getWhereQuery(), []);
+            }
+            else {
+                $result = $this->db->update($this->tableName, $this->query['set'], $this->getWhereQuery());
+            }
 
             if ($result > 0) {
                 $return = true;
@@ -245,7 +268,12 @@ class Model {
         }
         else if ($this->query['method'] == "delete") {
             // delete
-            $result = $this->db->delete($this->tableName, $this->getWhereQuery());
+            if ($this->flagDBBind) {
+                $result = $this->db->deleteArray($this->tableName, $this->getWhereQuery(), []);
+            }
+            else {
+                $result = $this->db->delete($this->tableName, $this->getWhereQuery());
+            }
 
             if ($result > 0) {
                 $this->flagExist = false;

@@ -60,6 +60,7 @@ class Log {
     public static function setVisible()
     {
         static::$flagVisible = true;
+        static::setEnable();
     }
 
     /**
@@ -69,6 +70,7 @@ class Log {
     public static function setWritable()
     {
         static::$flagWritable = true;
+        static::setEnable();
     }
 
     /**
