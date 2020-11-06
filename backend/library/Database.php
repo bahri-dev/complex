@@ -110,14 +110,17 @@ class Database {
 
     /**
      *      query using array params
+     *      @param  string  $qry
      *      @param  array  $qryArray
      *      @return bool
+     *      @example queryArray("SELECT * FROM `table` WHERE `field1` LIKE ? AND `field2` > ?", [$a, $b])
      */
-    public function queryArray($qryArray)
+    public function queryArray($qry, $qryArray)
     {
         $stmt = $this->pdo->prepare($qry);
-        Log::addLog($qry);
-        return $stmt->execute();
+        $result = $stmt->execute($qryArray);
+        Log::addLog($qry . implode(", ", $qryArray));
+        return $result;
     }
 
     /**

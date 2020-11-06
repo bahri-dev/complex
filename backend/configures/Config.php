@@ -86,7 +86,7 @@ class Config {
         $this->readConfigJSON();
 
         // http:// or https://
-        $this->setConfig('HTTP_HTTPS',      (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') ? 'https://' : 'http://');
+        $this->setConfig('HTTP_HTTPS',      (Library\Request::getInstance()->isHttps()) ? 'https://' : 'http://');
         // web & public path
         $this->setConfig('WEB_PATH',        $this->getConfig('HTTP_HTTPS') . $this->getConfig('WEB_HOST') . URI_SPLIT);
         $this->setConfig('PUBLIC_PATH',     $this->getConfig('WEB_PATH') . "public" . URI_SPLIT);

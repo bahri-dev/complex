@@ -239,4 +239,39 @@ class Request {
         return ($this->getHeader('Accept') == "application/json");
     }
 
+    /**
+     *      check if request https or http
+     *      @return bool
+     */
+    public function isHttps()
+    {
+        if ( !empty( $_SERVER[ 'HTTPS' ] ) && $_SERVER[ 'HTTPS' ] !== 'off' ) {
+            // good in IIS and Apache
+            if ( 'on' == strtolower( $_SERVER[ 'HTTPS' ] ) ) return true;
+            if ( '1' == $_SERVER[ 'HTTPS' ] ) return true;
+        } 
+        else if ( !empty( $_SERVER[ 'HTTP_FORWARDED' ] ) && false !== strpos( strtolower( $_SERVER[ 'HTTP_FORWARDED' ] ), 'https' ) ) {
+            // new standard RFC 7239 - reverse-proxies and load balancers.
+            // not widely implimented yet
+            return true;
+        } 
+        else if ( !empty( $_SERVER[ 'SERVER_PORT' ] ) && ( '443' == $_SERVER[ 'SERVER_PORT' ] ) ) {
+            // Is it port 443? Default Port for HTTPS
+            return true;
+        } 
+        else if ( !empty( $_SERVER[ 'HTTP_X_FORWARDED_SSL' ] ) && ( 'on' == strtolower( $_SERVER[ 'HTTP_X_FORWARDED_SSL' ] ) ) ) {
+            // reverse-proxies and load balancers - nginx.
+            return true;
+        } 
+        else if ( !empty( $_SERVER[ 'HTTP_X_FORWARDED_PROTO' ] ) && ( 'https' == strtolower( $_SERVER[ 'HTTP_X_FORWARDED_PROTO' ] ) ) ) {
+            // reverse-proxies and some load balancers.
+            return true;
+        } 
+        else if ( !empty( $_SERVER[ 'X_FORWARDED_PROTO' ] ) && ( 'https' == strtolower( $_SERVER[ 'X_FORWARDED_PROTO' ] ) ) ) {
+            // reverse-proxies and some load balancers.
+            return true;
+        }
+        return false;
+    }
+
 }
