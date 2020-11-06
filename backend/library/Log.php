@@ -19,6 +19,7 @@
 class Log {
 
     public static   $logs = array(),                // array of log data
+                    $flagEnable = false,            // enable to add log or not
                     $flagVisible = false,           // response | view visible or not
                     $flagWritable = false;          // write log file or not
 
@@ -33,7 +34,7 @@ class Log {
      */
     public static function addLog($log)
     {
-        if (!is_null($log)) {
+        if (static::$flagEnable && !is_null($log)) {
             if (is_array($log) && !empty($log)){
                 static::$logs[] = json_encode($log);
             }
@@ -41,6 +42,15 @@ class Log {
                 static::$logs[] = $log;
             }
         }
+    }
+
+    /**
+     *      set enable to add log
+     *      @return void
+     */
+    public static function setEnable()
+    {
+        static::$flagEnable = true;
     }
 
     /**

@@ -32,6 +32,14 @@ class HomeController extends Controller {
             ->setData('flagTopImage', true)
             ->setData('authorized', $this->_getSession()->authorized)
             ->setData('db', \Library\Database::getInstance()->selectArray("complex_users_table", "`id` > ?", [0]))
+            // ->setData('db', \Library\Database::getInstance()->insertArray("complex_users_table", [
+            //     'email' => 'testtest@email.com',
+            //     'name' => 'testtesttest',
+            // ]))
+            // ->setData('db', \Library\Database::getInstance()->updateArray("complex_users_table", [
+            //     'email' => 'updated_test@email.com',
+            //     'password' => '$2y$10$bePwg4/F6h1rrjPE.5n6SehYuIFG2C7eNV/LsCij2bgscVfDd8FtW',
+            // ], "`id` = ?", [9]))
             ->setPage('home/index');
     }
 

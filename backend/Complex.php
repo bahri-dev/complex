@@ -199,6 +199,8 @@ class Complex {
 		// init
 		$app->init();
 
+		// add logs
+		if (Config::getConfig('SAVE_LOG_FILE') || Config::getConfig('SHOW_LOG_VIEW')) Log::setEnable();
 		// save logs in file
 		if (Config::getConfig('SAVE_LOG_FILE')) Log::setWritable();
 		// show logs in the case of development

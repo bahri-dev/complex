@@ -111,9 +111,9 @@ class Database {
     /**
      *      query using array params
      *      @param  string  $qry
-     *      @param  array  $qryArray
+     *      @param  array   $qryArray
      *      @return bool
-     *      @example queryArray("SELECT * FROM `table` WHERE `field1` LIKE ? AND `field2` > ?", [$a, $b])
+     *      @example queryArray("SELECT * FROM `table` WHERE `field1` LIKE ? AND `field2` > ?", [$value1, $value2])
      */
     public function queryArray($qry, $qryArray)
     {
@@ -171,6 +171,7 @@ class Database {
      *      @param  array   $join
      *      @param  array   $keys
      *      @return array
+     *      @example selectArray("table", "`field1` > ? OR `field2` <= ?", [$value1, $value2])
      */
     public function selectArray($table, $where=null, $whereArray=[], $join=null, $keys=null)
     {
@@ -200,14 +201,18 @@ class Database {
     /**
      *      insert a row using array params
      *      @param  string  $table
-     *      @param  array  $setArray
+     *      @param  array   $setArray
      *      @return int
+     *      @example insertArray("table", [$field1 => $value2, $field2 => $value2])
      */
     public function insertArray($table, $setArray)
     {
-        $qry = "INSERT INTO `" . $table . "` SET " . $set;
-        $this->pdo->exec($qry);
+        $qry = "INSERT INTO `" . $table . "` (" . implode(", ", array_keys($setArray)) 
+            . ") VALUES (" . implode(", ", array_fill(0, count($setArray), "?")) . ")";
+        $stmt = $this->pdo->prepare($qry);
+        $stmt->execute(array_values($setArray));
         Log::addLog($qry);
+        Log::addLog($setArray);
         return $this->pdo->lastInsertId();
     }
 
@@ -229,16 +234,22 @@ class Database {
     /**
      *      update rows using array params
      *      @param  string  $table
-     *      @param  array  $setArray
-     *      @param  array  $whereArray
+     *      @param  array   $setArray
+     *      @param  string  $where
+     *      @param  array   $whereArray
      *      @return int
+     *      @example updateArray("table", [$field1 => $value2, $field2 => $value2], "`field3` > ?", [$value3])
      */
-    public function updateArray($table, $setArray, $whereArray=null)
+    public function updateArray($table, $setArray, $where=null, $whereArray=[])
     {
-        $qry = "UPDATE `" . $table . "` SET " . $set . " ";
+        $qry = "UPDATE `" . $table . "` SET " 
+            . implode(", ", array_map(function($s){ return $s . " = ?"; }, array_keys($setArray))) . " ";
         if (!is_null($where)) $qry .= " WHERE " . $where;
+        $params = array_merge(array_values($setArray), array_values($whereArray));
+        $stmt = $this->pdo->prepare($qry);
         Log::addLog($qry);
-        return $this->pdo->exec($qry);
+        Log::addLog($params);
+        return $stmt->execute($params);
     }
 
     /**
