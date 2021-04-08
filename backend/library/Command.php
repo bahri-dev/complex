@@ -187,12 +187,21 @@ class Command {
     private function makemigration()
     {
         // TODO
-        // make *.sql files in resource/database/migrations
-        // it depends on up | down
-        // ALTER TABLE `users` ADD COLUMN `createdate_old` VARCHAR(8) NULL AFTER `createdate`;
-        // ALTER TABLE `users` DROP COLUMN `createdate`;
-        // ALTER TABLE `users` CHANGE COLUMN `createdate_old` `createdate` VARCHAR(8) NOT NULL ;
-        // update users set createdate_old = DATE_FORMAT(createdate,'%Y%m%d');
+        /**
+         * make *.sql files in resource/database/migrations
+         * it depends on up | down
+         * @example
+         * CREATE TABLE `orders` (
+         *      order_id INT AUTO_INCREMENT PRIMARY KEY,
+         *      customer_id INT,
+         *      amount DOUBLE,
+         *      FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+         * );
+         * ALTER TABLE `users` ADD COLUMN `createdate_old` VARCHAR(8) NULL AFTER `createdate`;
+         * ALTER TABLE `users` DROP COLUMN `createdate`;
+         * ALTER TABLE `users` CHANGE COLUMN `createdate_old` `createdate` VARCHAR(8) NOT NULL ;
+         * update users set createdate_old = DATE_FORMAT(createdate,'%Y%m%d');
+         */
         $builder = new BuildService();
         // var_dump($this->options);
         $this->status = $builder->makeMigration();
