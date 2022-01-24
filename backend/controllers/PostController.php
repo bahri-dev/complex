@@ -20,6 +20,7 @@ class PostController extends RestController {
     public function audio()
     {
         $posts = PostModel::where('1')->getAll();
+        $this->_setJSON(false);
         $this->_getView()
             ->setData('posts', $posts)
             ->setLayout('basic')
