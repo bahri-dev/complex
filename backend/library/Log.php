@@ -85,7 +85,7 @@ class Log {
         if ($isVisible) {
             $result = "";
             foreach (static::$logs as $index => $log) {
-                $result .= " | [" . $nowTime . "] | LOG_" . $index . ": " . $log . PHP_EOL;
+                if (is_string($log)) $result .= " | [" . $nowTime . "] | LOG_" . $index . ": " . $log . PHP_EOL;
             }
         }
         else {

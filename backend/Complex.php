@@ -146,7 +146,7 @@ class Complex {
 	 * 		@param	array	$errorContext
 	 * 		@return void
 	 */
-    public static function errorHandler($errorLevel, $errorMessage, $errorFile, $errorLine, $errorContext)
+    public static function errorHandler($errorLevel, $errorMessage, $errorFile, $errorLine, $errorContext=[])
 	{
 		if (static::$flagDevelop) echo " | Error: [$errorLevel] $errorMessage - $errorFile:$errorLine " . PHP_EOL;
 	}
