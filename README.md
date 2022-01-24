@@ -121,3 +121,4 @@ STAR SSS
 + Services ===>>> EmailService, PWAService, CronService, FileUploadService etc
 + Font ===>>> frontend/public/fonts use custom fonts
 + SQL-Injection attacks ===>>> Database.php
++ Route ===>>> build route function to use in views & controllers
