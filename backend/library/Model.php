@@ -633,15 +633,18 @@ class Model {
         }
 
         $temp = array();
+        $tmp = array();
         foreach ($this->data as $key => $val) {
             if ($this->flagChangeData[$key] 
                 && (is_null($this->foreignData[$key]) 
                     || (is_array($this->foreignData[$key]) 
                         && !isset($this->foreignData[$key]['table'])))) {
                             $temp[] = "`" . $key . "` = '" . $val . "'";
+                            $tmp[$key] = $val;
                         }
         }
-        $this->query['set'] = implode(", ", $temp);
+        if ($this->flagDBBind) $this->query['set'] = $tmp;
+        else $this->query['set'] = implode(", ", $temp);
 
         return $this->processQuery();
 	}
