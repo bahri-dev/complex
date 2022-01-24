@@ -27,6 +27,8 @@ Route::rest('/post', 'Post')->middleware('Auth');
 
 Route::get('/admin', 'Admin\Dashboard@index');
 
+Route::get('/media/audio', 'Post@audio');
+
 // TODO
 // API router
 Route::get('/api/v1/post', 'Post@index')->middleware(['Auth', 'API']);

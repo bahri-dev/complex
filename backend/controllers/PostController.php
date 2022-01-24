@@ -13,4 +13,15 @@ use Library\RestController;
  */
 class PostController extends RestController {
 
+    /**
+     *      GET /media/audio
+     */
+    public function audio()
+    {
+        $this->_getView()
+            ->setLayout('basic')
+            ->setData('title', 'Audio')
+            ->setPage('post/audio');
+    }
+
 }
