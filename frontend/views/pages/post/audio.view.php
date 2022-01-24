@@ -1,13 +1,13 @@
 <?php
 
-    if ( ! defined('CORRECT_PATH')) exit();
+    if ( ! defined('CORRECT_PATH')) exit();var_dump($view->getData('posts'));exit;
 
 ?>
 <div class="container">
     <h1>Post List Page</h1>
 
     <div class="row">
-        <?php foreach($view->getData('data') as $data) { ?>
+        <?php foreach($view->getData('posts') as $data) { ?>
 
             <div class="col-3">
                 <div class="card">

@@ -6,6 +6,7 @@ if ( ! defined('CORRECT_PATH')) exit();
 
 
 use Library\RestController;
+use Models\PostModel;
 
 
 /**
@@ -14,11 +15,13 @@ use Library\RestController;
 class PostController extends RestController {
 
     /**
-     *      GET /media/audio
+     *      GET /post/audio
      */
     public function audio()
     {
+        $posts = PostModel::where('1')->getAll();
         $this->_getView()
+            ->setData('posts', $posts)
             ->setLayout('basic')
             ->setData('title', 'Audio')
             ->setPage('post/audio');
