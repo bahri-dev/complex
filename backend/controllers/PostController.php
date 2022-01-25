@@ -15,16 +15,30 @@ use Models\PostModel;
 class PostController extends RestController {
 
     /**
-     *      GET /post/audio
+     * GET /post/audios
      */
-    public function audio()
+    public function audios()
     {
-        $posts = PostModel::where('1')->getAll();
+        $posts = PostModel::where("`post_category_id` = 1")->getAll();
         $this->_setJSON(false);
         $this->_getView()
             ->setData('posts', $posts)
             ->setLayout('basic')
             ->setData('title', 'Audio')
+            ->setPage('post/audios');
+    }
+    
+    /**
+     * GET /post/audio/{slug}
+     * @param String $slug
+     */
+    public function audio($slug)
+    {
+        $post = PostModel::where("`slug` like '".$slug."'")->get();
+        $this->_setJSON(false);
+        $this->_getView()
+            ->setData('post', $post)
+            ->setLayout('basic')
             ->setPage('post/audio');
     }
 
