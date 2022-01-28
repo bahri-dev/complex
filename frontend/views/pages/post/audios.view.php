@@ -10,7 +10,7 @@
         <?php foreach($view->getData('posts') as $data) { ?>
 
             <div class="col-6">
-                <div class="card">
+                <div class="card m-2">
                     <div class="card-body">
                         <h5 class="card-title"><?php echo $data->getAttribute('title'); ?></h5>
                         <a href="<?php echo $view->getData('WEB_PATH') . 'post/audio/' . $data->getAttribute('slug') ?>" class="card-link">
