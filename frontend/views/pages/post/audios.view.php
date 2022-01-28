@@ -12,8 +12,9 @@
             <div class="col-6">
                 <div class="card">
                     <div class="card-body">
-                        <a href="<?php echo $view->getData('WEB_PATH') . 'post/audio/' . $data->getAttribute('slug') ?>">
-                            <h5 class="card-title"><?php echo $data->getAttribute('title'); ?></h5>
+                        <h5 class="card-title"><?php echo $data->getAttribute('title'); ?></h5>
+                        <a href="<?php echo $view->getData('WEB_PATH') . 'post/audio/' . $data->getAttribute('slug') ?>" class="card-link">
+                            <i class="fa fa-play"></i>
                         </a>
                     </div>
                 </div>
