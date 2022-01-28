@@ -8,7 +8,7 @@
     <h1><?php echo $post->getAttribute('title'); ?></h1>
 
     <div class="row mt-3">
-        <audio src = "<?php echo $post->getAttribute('file_path'); ?>" class="w-100" controls autoplay repeat>
+        <audio src = "<?php echo $post->getAttribute('file_path'); ?>" class="w-100" controls autoplay loop>
             Your browser does not support the <audio> element.   
         </audio>
     </div>
