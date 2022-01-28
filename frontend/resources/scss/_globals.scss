@@ -14,6 +14,10 @@ html {
     transform: translate(-50%, -50%);
 }
 
+.body-page-wrapper {
+    min-height: calc(100vh - 250px);
+}
+
 /* Colors of text */
 [color="black"] {
     color: $black-color;

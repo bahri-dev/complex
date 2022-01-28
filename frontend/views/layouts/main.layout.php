@@ -29,9 +29,11 @@
 
         <?php include(PATH_VIEW_COMPONENTS . "header.component.php"); ?>
         
+        <div class="body-page-wrapper">
         <?php 
             include($view->getPage());
         ?>
+        </div>
 
         <?php include(PATH_VIEW_COMPONENTS . "footer.component.php"); ?>
         
