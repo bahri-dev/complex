@@ -3,7 +3,7 @@
     if ( ! defined('CORRECT_PATH')) exit();
 
 ?>
-<div class="container">
+<div class="container mt-5 mb-5">
     <h1><?php echo $view->getData('title'); ?></h1>
 
     <div class="row">

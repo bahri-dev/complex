@@ -4,7 +4,7 @@
     $post = $view->getData('post');
 
 ?>
-<div class="container">
+<div class="container mt-5 mb-5">
     <h1><?php echo $post->getAttribute('title'); ?></h1>
 
     <div class="row">

@@ -23,7 +23,6 @@ class PostController extends RestController {
         $this->_setJSON(false);
         $this->_getView()
             ->setData('posts', $posts)
-            ->setLayout('basic')
             ->setData('title', 'Audio')
             ->setPage('post/audios');
     }
@@ -38,7 +37,6 @@ class PostController extends RestController {
         $this->_setJSON(false);
         $this->_getView()
             ->setData('post', $post)
-            ->setLayout('basic')
             ->setPage('post/audio');
     }
 
