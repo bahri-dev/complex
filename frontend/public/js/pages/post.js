@@ -29,4 +29,4 @@ function playAudioRandom (audios) {
 }
 $(document).ready(function(){
     playAudioRandom(audioPaths);
- });
+});
