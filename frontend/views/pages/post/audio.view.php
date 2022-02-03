@@ -20,7 +20,8 @@
     </div>
 
     <div class="d-flex flex-row-reverse mt-3">
-        <a href="<?php echo $view->getData('WEB_PATH') ?>post/audios" 
+        <a 
+            href="<?php echo $view->getData('WEB_PATH') ?>post/audios" 
             class="text-dark" title="Go to list"
             data-toggle="tooltip" data-placement="bottom"
         >
@@ -29,8 +30,8 @@
     </div>
 </div>
 
-<script>
-    $(function () {
-        console.log("asdf");
-    });
-</script>
+<?php if ($posts) { ?>
+    <script>
+        var audioPaths = <?php echo $posts; ?>;;
+    </script>
+<?php } ?>

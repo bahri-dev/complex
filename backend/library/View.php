@@ -129,11 +129,14 @@ class View {
      *      add css
      *      @param  string  $value
      *      @param  string  $key
+     *      @param  bool    $flagFirst
      *      @return View
      */
-    public function addCss($value, $key=null)
+    public function addCss($value, $key=null, $flagFirst=false)
     {
-        $this->css[] = $this->getPath($key) . $value;
+        $path = $this->getPath($key) . $value;
+        if ($flagFirst) array_unshift($this->css, $path);
+        else $this->css[] = $path;
 
         return $this;
     }
@@ -151,11 +154,14 @@ class View {
      *      add js
      *      @param  string  $value
      *      @param  string  $key
+     *      @param  bool    $flagFirst
      *      @return View
      */
-    public function addJs($value, $key=null)
+    public function addJs($value, $key=null, $flagFirst=false)
     {
-        $this->js[] = $this->getPath($key) . $value;
+        $path = $this->getPath($key) . $value;
+        if ($flagFirst) array_unshift($this->js, $path);
+        else $this->js[] = $path;
         
         return $this;
     }
@@ -249,14 +255,14 @@ class View {
         if ($this->flagTheme && null !== (Config::getConfig('THEME'))) {
             if (is_array(Config::getConfig('THEME')['CSS'])) {
                 // default css files
-                foreach (Config::getConfig('THEME')['CSS'] as $css) {
-                    $this->addCss($css[0], $css[1]);
+                foreach (array_reverse(Config::getConfig('THEME')['CSS']) as $css) {
+                    $this->addCss($css[0], $css[1], true);
                 }
             }
             if (is_array(Config::getConfig('THEME')['JS'])) {
                 // default js files
-                foreach (Config::getConfig('THEME')['JS'] as $js) {
-                    $this->addJs($js[0], $js[1]);
+                foreach (array_reverse(Config::getConfig('THEME')['JS']) as $js) {
+                    $this->addJs($js[0], $js[1], true);
                 }
             }
             // set some theme variables

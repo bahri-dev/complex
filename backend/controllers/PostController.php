@@ -35,6 +35,12 @@ class PostController extends RestController {
     {
         if ($slug == "play-all") {
             $posts = PostModel::where("`post_category_id` = 1")->getAll();
+            $posts = json_encode(array_map(function($post) {
+                return [
+                    'title' => $post->getAttribute('title'),
+                    'file_path' => $post->getAttribute('file_path'),
+                ];
+            }, $posts));
             $post = NULL;
         }
         else {
@@ -45,6 +51,7 @@ class PostController extends RestController {
         $this->_getView()
             ->setData('post', $post)
             ->setData('posts', $posts)
+            ->addJs('pages/post.js', 'js')
             ->setPage('post/audio');
     }
 
