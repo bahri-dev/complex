@@ -22,4 +22,19 @@
 
         <?php } ?>
     </div>
+
+    <div class="row">
+        <?php if (count($view->getData('posts')) > 0) { ?>
+            <div class="col-6">
+                <div class="card m-2">
+                    <div class="card-body">
+                        <h5 class="card-title">Play all audios</h5>
+                        <a href="<?php echo $view->getData('WEB_PATH') . 'post/audio/play-all' ?>" class="card-link">
+                            <i class="fa fa-play"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
+    </div>
 </div>

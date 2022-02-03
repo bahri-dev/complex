@@ -93,7 +93,18 @@
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-eval("/**\n *      Main App Javascript\n */\n\n\nvar $ = __webpack_require__(/*! jquery */ \"./node_modules/jquery/dist/jquery.js\");\nwindow.$ = $;\n__webpack_require__(/*! bootstrap */ \"./node_modules/bootstrap/dist/js/bootstrap.js\");\n__webpack_require__(/*! ./util-client */ \"./frontend/resources/js/util-client.js\");\n\n//# sourceURL=webpack:///./frontend/resources/js/app.js?");
+eval("/**\n *      Main App Javascript\n */\n\n\nvar $ = __webpack_require__(/*! jquery */ \"./node_modules/jquery/dist/jquery.js\");\nwindow.$ = $;\n__webpack_require__(/*! bootstrap */ \"./node_modules/bootstrap/dist/js/bootstrap.js\");\n__webpack_require__(/*! ./util-client */ \"./frontend/resources/js/util-client.js\");\n__webpack_require__(/*! ./bootstrap-client */ \"./frontend/resources/js/bootstrap-client.js\");\n\n//# sourceURL=webpack:///./frontend/resources/js/app.js?");
+
+/***/ }),
+
+/***/ "./frontend/resources/js/bootstrap-client.js":
+/*!***************************************************!*\
+  !*** ./frontend/resources/js/bootstrap-client.js ***!
+  \***************************************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+eval("/**\n * Enable tooltip\n */\n$(function () {\n    $('[data-toggle=\"tooltip\"]').tooltip()\n});\n\n//# sourceURL=webpack:///./frontend/resources/js/bootstrap-client.js?");
 
 /***/ }),
 

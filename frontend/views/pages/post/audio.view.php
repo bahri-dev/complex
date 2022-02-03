@@ -2,14 +2,35 @@
 
     if ( ! defined('CORRECT_PATH')) exit();
     $post = $view->getData('post');
+    $posts = $view->getData('posts');
 
 ?>
 <div class="container mt-5 mb-5">
-    <h1><?php echo $post->getAttribute('title'); ?></h1>
+    <h1 class="audio-title">
+        <?php echo ($post ? $post->getAttribute('title') : ""); ?>
+    </h1>
 
     <div class="row mt-3">
-        <audio src = "<?php echo $post->getAttribute('file_path'); ?>" class="w-100" controls autoplay loop>
+        <audio 
+            src="<?php echo ($post ? $post->getAttribute('file_path') : ""); ?>" 
+            class="w-100 audio-source" controls autoplay loop
+        >
             Your browser does not support the <audio> element.   
         </audio>
     </div>
+
+    <div class="d-flex flex-row-reverse mt-3">
+        <a href="<?php echo $view->getData('WEB_PATH') ?>post/audios" 
+            class="text-dark" title="Go to list"
+            data-toggle="tooltip" data-placement="bottom"
+        >
+            <i class="fa fa-list"></i>
+        </a>
+    </div>
 </div>
+
+<script>
+    $(function () {
+        console.log("asdf");
+    });
+</script>

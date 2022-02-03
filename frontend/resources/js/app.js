@@ -7,3 +7,4 @@ var $ = require('jquery');
 window.$ = $;
 require('bootstrap');
 require('./util-client');
+require('./bootstrap-client');

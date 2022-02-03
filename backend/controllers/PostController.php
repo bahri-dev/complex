@@ -33,10 +33,18 @@ class PostController extends RestController {
      */
     public function audio($slug)
     {
-        $post = PostModel::where("`slug` like '".$slug."'")->get();
+        if ($slug == "play-all") {
+            $posts = PostModel::where("`post_category_id` = 1")->getAll();
+            $post = NULL;
+        }
+        else {
+            $posts = NULL;
+            $post = PostModel::where("`slug` like '".$slug."'")->get();
+        }
         $this->_setJSON(false);
         $this->_getView()
             ->setData('post', $post)
+            ->setData('posts', $posts)
             ->setPage('post/audio');
     }
 
