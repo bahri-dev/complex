@@ -13,7 +13,7 @@
     <div class="row mt-3">
         <audio 
             src="<?php echo ($post ? $post->getAttribute('file_path') : ""); ?>" 
-            class="w-100" id="audio-player" controls autoplay loop
+            class="w-100" id="audio-player" controls autoplay
         >
             Your browser does not support the <audio> element.   
         </audio>
@@ -26,6 +26,20 @@
             data-toggle="tooltip" data-placement="bottom"
         >
             <i class="fa fa-list"></i>
+        </a>
+        <a 
+            href="#" id="btn-play-next"
+            class="text-dark mr-3" title="Play Next"
+            data-toggle="tooltip" data-placement="bottom"
+        >
+            <i class="fa fa-step-forward"></i>
+        </a>
+        <a 
+            href="#" id="btn-play-preview"
+            class="text-dark mr-3" title="Play Preview"
+            data-toggle="tooltip" data-placement="bottom"
+        >
+            <i class="fa fa-step-backward"></i>
         </a>
     </div>
 </div>
