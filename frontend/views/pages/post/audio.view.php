@@ -13,7 +13,7 @@
     <div class="row mt-3">
         <audio 
             src="<?php echo ($post ? $post->getAttribute('file_path') : ""); ?>" 
-            class="w-100 audio-source" controls autoplay loop
+            class="w-100" id="audio-player" controls autoplay loop
         >
             Your browser does not support the <audio> element.   
         </audio>
