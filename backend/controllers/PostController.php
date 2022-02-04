@@ -33,6 +33,7 @@ class PostController extends RestController {
      */
     public function audio($slug)
     {
+        $title = "Complex - Audio";
         if ($slug == "play-all") {
             $posts = PostModel::where("`post_category_id` = 1")->getAll();
             $posts = json_encode(array_map(function($post) {
@@ -42,15 +43,18 @@ class PostController extends RestController {
                 ];
             }, $posts));
             $post = NULL;
+            $title = "Play All Audio";
         }
         else {
             $posts = NULL;
             $post = PostModel::where("`slug` like '".$slug."'")->get();
         }
+        if ($post && $post->getAttribute('title')) $title = $post->getAttribute('title');
         $this->_setJSON(false);
         $this->_getView()
             ->setData('post', $post)
             ->setData('posts', $posts)
+            ->setData('title', $title)
             ->addJs('pages/post.js', 'js')
             ->setPage('post/audio');
     }
