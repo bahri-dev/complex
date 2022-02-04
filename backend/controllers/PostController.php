@@ -34,6 +34,8 @@ class PostController extends RestController {
     public function audio($slug)
     {
         $title = "Complex - Audio";
+        $prev_post = NULL;
+        $next_post = NULL;
         if ($slug == "play-all") {
             $posts = PostModel::where("`post_category_id` = 1")->getAll();
             $posts = json_encode(array_map(function($post) {
@@ -48,6 +50,10 @@ class PostController extends RestController {
         else {
             $posts = NULL;
             $post = PostModel::where("`slug` like '".$slug."'")->get();
+            if ($post && $post->getAttribute('id')) {
+                $prev_post = PostModel::where("`id` < '".$post->getAttribute('id')."'")->orderBy("id", false)->limit(1)->get();
+                $next_post = PostModel::where("`id` > '".$post->getAttribute('id')."'")->orderBy("id")->limit(1)->get();
+            }
         }
         if ($post && $post->getAttribute('title')) $title = $post->getAttribute('title');
         $this->_setJSON(false);
@@ -55,6 +61,8 @@ class PostController extends RestController {
             ->setData('post', $post)
             ->setData('posts', $posts)
             ->setData('title', $title)
+            ->setData('prev_post', $prev_post)
+            ->setData('next_post', $next_post)
             ->addJs('pages/post.js', 'js')
             ->setPage('post/audio');
     }

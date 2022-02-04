@@ -28,15 +28,19 @@
             <i class="fa fa-list"></i>
         </a>
         <a 
-            href="#" id="btn-play-next"
-            class="text-dark mr-3" title="Play Next"
+            href="<?php echo ($view->getData('next_post') ? ($view->getData('WEB_PATH') . 'post/audio/' . $view->getData('next_post')->getAttribute('slug')) : "#") ?>" 
+            id="btn-play-next"
+            class="text-dark mr-3" 
+            title="<?php echo ($view->getData('next_post') ? $view->getData('next_post')->getAttribute('title') : "Play Next") ?>"
             data-toggle="tooltip" data-placement="bottom"
         >
             <i class="fa fa-step-forward"></i>
         </a>
         <a 
-            href="#" id="btn-play-preview"
-            class="text-dark mr-3" title="Play Preview"
+            href="<?php echo ($view->getData('prev_post') ? ($view->getData('WEB_PATH') . 'post/audio/' . $view->getData('prev_post')->getAttribute('slug')) : "#") ?>" 
+            id="btn-play-preview"
+            class="text-dark mr-3" 
+            title="<?php echo ($view->getData('prev_post') ? $view->getData('prev_post')->getAttribute('title') : "Play Preview") ?>"
             data-toggle="tooltip" data-placement="bottom"
         >
             <i class="fa fa-step-backward"></i>
