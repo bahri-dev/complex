@@ -14,7 +14,7 @@
 
 
 use Library\Middleware as Middleware;
-use Services\JWTService;
+use Services\AuthService;
 use Models\UserModel;
 
 
@@ -22,6 +22,8 @@ use Models\UserModel;
  *      Auth Middleware Class
  */
 class AuthMiddleware extends Middleware {
+
+    use AuthService;
 
     /**
      *      handler
@@ -52,7 +54,7 @@ class AuthMiddleware extends Middleware {
 
     /**
      *      get user from session
-     *      @return array
+     *      @return array|null
      */
     public function getUserFromSessionOrHeader()
     {
@@ -69,32 +71,7 @@ class AuthMiddleware extends Middleware {
             }
         }
 
-        if (isset($jwt) && $jwt) {
-            $json = JWTService::validateJWT($jwt);
-
-            if ($json) {
-
-                if (array_key_exists('id', $json) 
-                    && array_key_exists('email', $json) 
-                    && array_key_exists('token', $json)
-                    && (array_key_exists('exp_verify', $json) && $json['exp_verify'])) {
-                        $user = UserModel::find($json['id']);
-                        
-                        // check user email & token
-                        if ($user->isExist()) {
-                            if ($user->getAttribute('email') == $json['email']
-                                && $user->getAttribute('token') == $json['token']) {
-                                    // success
-                                    $this->_getRequest()->addParameter('user', $user);
-
-                                    return $user;
-                            }
-                        }
-                }
-            }
-        }
-
-        return null;
+        return $this->getUserFromJwt($jwt);
     }
 
 }

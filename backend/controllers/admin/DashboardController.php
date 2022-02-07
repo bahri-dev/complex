@@ -6,7 +6,7 @@ if ( ! defined('CORRECT_PATH')) exit();
 
 
 use \Config;
-use Library\Controller;
+use Controllers\BaseController as Controller;
 use Library\Log;
 
 

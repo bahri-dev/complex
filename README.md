@@ -110,6 +110,7 @@ STAR SSS
 + Response (CORS Middleware)
 + logs
 + Complex, Route, Config classes are updated using getInstance()
++ Make AuthService as trait for UserController, AuthMiddleware
 
 
 

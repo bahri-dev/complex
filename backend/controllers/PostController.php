@@ -7,12 +7,15 @@ if ( ! defined('CORRECT_PATH')) exit();
 
 use Library\RestController;
 use Models\PostModel;
+use Services\AuthService;
 
 
 /**
  *      Post Controller Class
  */
 class PostController extends RestController {
+    
+    use AuthService;
 
     /**
      * GET /post/audios

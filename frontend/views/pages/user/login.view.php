@@ -14,10 +14,10 @@
                 <div class="card-body">
 
                     <?php 
-                        if ($view->getData('error_msg') != "") { 
+                        if ($view->getData('_error_msg') != "") { 
                             echo '<div class="alert alert-danger alert-dismissible fade show error-msg">
                                 <button type="button" class="close" data-dismiss="alert">&times;</button>'
-                                . $view->getData('error_msg') . '</div>';
+                                . $view->getData('_error_msg') . '</div>';
                         }
                     ?>
 

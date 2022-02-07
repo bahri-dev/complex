@@ -114,7 +114,7 @@ class Controller {
                 $errMsg = $this->_getLanguage()->getData($errCode);
             }
         }
-        $this->view->setData('error_msg', $errMsg);
+        $this->view->setData('_error_msg', $errMsg);
     }
 
     /**

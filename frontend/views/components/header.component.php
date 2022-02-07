@@ -24,7 +24,7 @@
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbar-post-dropdown">
                         <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>post">List</a>
-                        <a class="dropdown-item" href="#">New Post</a>
+                        <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>post/new">New Post</a>
                     </div>
                 </li>
                 <li class="nav-item">
@@ -73,14 +73,16 @@
                         <img src="<?php echo $view->getData('WEB_PATH') ?>public/images/avatars/user-avatar-placeholder.png" class="avatar" alt="user avatar">
                     </a>
                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbar-user-dropdown">
-                        <a class="dropdown-item disabled" href="#"><small>test@email.com</small></a>
-                        <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>profile">My Profile</a>
-                        <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>admin">Admin</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>login">Log In</a>
-                        <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>signup">Sign Up</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>logout">Log out</a>
+                        <?php if ($view->getData('_user')) { ?>
+                            <a class="dropdown-item disabled" href="#"><small><?php echo $view->getData('_user')->getAttribute('email') ?></small></a>
+                            <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>profile">My Profile</a>
+                            <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>admin">Admin</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>logout">Log out</a>
+                        <?php } else { ?>
+                            <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>login">Log In</a>
+                            <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>signup">Sign Up</a>
+                        <?php } ?>
                     </div>
                 </li>
             </ul>

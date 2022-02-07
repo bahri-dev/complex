@@ -6,8 +6,7 @@ if ( ! defined('CORRECT_PATH')) exit();
 
 
 use \Config;
-use Library\Controller;
-use Library\RestController;
+use Controllers\BaseController as Controller;
 use Library\Log;
 use Models\UserModel;
 use Models\PostModel;
@@ -25,13 +24,14 @@ class HomeController extends Controller {
     public function index()
     {
         // TODO
+        $this->getUserFromJwt($this->_getSession()->authorized);
         // Log::addLog("theme css" . Config::getConfig('THEME')['CSS'][0][0]);
         $this->_getView()
             // ->disableTheme()
             ->setData('body_class_name', 'home-body')
             ->setData('flagTopImage', true)
             ->setData('authorized', $this->_getSession()->authorized)
-            ->setData('db', \Library\Database::getInstance()->selectArray("complex_users_table", "`id` > ?", [0]))
+            // ->setData('db', \Library\Database::getInstance()->selectArray("complex_users_table", "`id` > ?", [0]))
             // ->setData('db', \Library\Database::getInstance()->insertArray("complex_users_table", [
             //     'email' => 'testtest@email.com',
             //     'name' => 'testtesttest',
@@ -58,7 +58,7 @@ class HomeController extends Controller {
 
         $this->_getView()
             ->setData('title', 'Complex Test')
-            ->setData('authorized', $this->_getRequest()->getParameter('user')->getAttribute('token'))
+            ->setData('authorized', $this->_getRequest()->getParameter('_user')->getAttribute('token'))
             ->setPage('home/index');
         
         // $this->_setJSON(true);

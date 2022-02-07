@@ -5,33 +5,18 @@ namespace Controllers;
 if ( ! defined('CORRECT_PATH')) exit();
 
 
-use Library\Controller as Controller;
+use Controllers\BaseController as Controller;
 use Library\Log as Log;
 use Models\UserModel;
 use Services\JWTService;
 use Services\ValidateService;
+use Services\AuthService;
 
 
 /**
  *      User Controller Class
  */
 class UserController extends Controller {
-
-    /**
-     *      generate API Token from user
-     *      @param  UserModel   $user
-     *      @return bool
-     */
-    public function generateAPITokenFromUser($user)
-    {
-        $api_token = JWTService::generateJWT(array(
-            'id' => $user->getAttribute('id'),
-            'email' => $user->getAttribute('email'),
-            'token' => $user->getAttribute('token'),
-        ));
-        $this->_getSession()->authorized = $api_token;
-        return $api_token;
-    }
 
     /**
      *      GET /login
