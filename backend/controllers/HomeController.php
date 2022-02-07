@@ -24,13 +24,12 @@ class HomeController extends Controller {
     public function index()
     {
         // TODO
-        $this->getUserFromJwt($this->_getSession()->authorized);
         // Log::addLog("theme css" . Config::getConfig('THEME')['CSS'][0][0]);
         $this->_getView()
             // ->disableTheme()
             ->setData('body_class_name', 'home-body')
             ->setData('flagTopImage', true)
-            ->setData('authorized', $this->_getSession()->authorized)
+            // ->setData('authorized', $this->_getSession()->authorized)
             // ->setData('db', \Library\Database::getInstance()->selectArray("complex_users_table", "`id` > ?", [0]))
             // ->setData('db', \Library\Database::getInstance()->insertArray("complex_users_table", [
             //     'email' => 'testtest@email.com',

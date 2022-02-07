@@ -52,26 +52,4 @@ class AuthMiddleware extends Middleware {
         return ($this->getUserFromSessionOrHeader() ? true : false);
     }
 
-    /**
-     *      get user from session
-     *      @return array|null
-     */
-    public function getUserFromSessionOrHeader()
-    {
-        if ($this->_getSession()->authorized) {
-            // check session
-            $jwt = $this->_getSession()->authorized;
-        }
-        else if ($this->_getRequest()->getHeader('Authorization')) {
-            // check header
-            $jwt = $this->_getRequest()->getHeader('Authorization');
-            // bearer token
-            if (preg_match('/Bearer\s(\S+)/', $jwt, $matches)) {
-                $jwt = $matches[1];
-            }
-        }
-
-        return $this->getUserFromJwt($jwt);
-    }
-
 }

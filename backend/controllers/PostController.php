@@ -14,7 +14,7 @@ use Services\AuthService;
  *      Post Controller Class
  */
 class PostController extends RestController {
-    
+
     use AuthService;
 
     /**
@@ -68,6 +68,15 @@ class PostController extends RestController {
             ->setData('next_post', $next_post)
             ->addJs('pages/post.js', 'js')
             ->setPage('post/audio');
+    }
+
+    /**
+     * GET /post
+     */
+    public function index()
+    {
+        $this->_setJSON(false);
+        parent::index();
     }
 
 }

@@ -78,4 +78,26 @@ trait AuthService {
         return NULL;
     }
 
+    /**
+     *      get user from session or header
+     *      @return array|null
+     */
+    public function getUserFromSessionOrHeader()
+    {
+        if (method_exists($this, '_getSession') && $this->_getSession()->authorized) {
+            // check session
+            $jwt = $this->_getSession()->authorized;
+        }
+        else if (method_exists($this, '_getRequest') && $this->_getRequest()->getHeader('Authorization')) {
+            // check header
+            $jwt = $this->_getRequest()->getHeader('Authorization');
+            // bearer token
+            if (preg_match('/Bearer\s(\S+)/', $jwt, $matches)) {
+                $jwt = $matches[1];
+            }
+        }
+
+        return $this->getUserFromJwt($jwt);
+    }
+
 }

@@ -16,4 +16,10 @@ class BaseController extends Controller {
 
     use AuthService;
 
+    public function __construct()
+    {
+        parent::__construct();
+        $this->getUserFromSessionOrHeader();
+    }
+
 }
