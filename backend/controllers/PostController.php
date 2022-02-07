@@ -17,6 +17,12 @@ class PostController extends RestController {
 
     use AuthService;
 
+    public function __construct()
+    {
+        parent::__construct();
+        $this->getUserFromSessionOrHeader();
+    }
+
     /**
      * GET /post/audios
      */
@@ -77,6 +83,20 @@ class PostController extends RestController {
     {
         $this->_setJSON(false);
         parent::index();
+        $this->_getView()->setPage('post/index');
+    }
+
+    /**
+     * GET /post/new
+     */
+    public function new()
+    {
+        $this->_setJSON(false);
+        parent::index();
+        $this->_getView()
+            ->addJs('ckeditor5-build-classic/ckeditor.js', 'assets')
+            ->addJs('pages/post.js', 'js')
+            ->setPage('post/new');
     }
 
 }

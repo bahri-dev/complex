@@ -6,7 +6,6 @@
 <div class="container">
     <h1>Post New Page</h1>
     <div class="row">
-        <form action="" class="form">
-        </form>
+        <div id="ck-editor"></div>
     </div>
 </div>

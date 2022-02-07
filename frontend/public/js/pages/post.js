@@ -44,6 +44,7 @@ function checkRandom() {
     else $elmOrder.addClass("disabled");
 }
 $(function() {
+    // audio
     if (typeof audioPaths !== "undefined") {
         playAudioRandom(audioPaths);
         $('#btn-play-preview, #btn-play-next').on("click", function (e) {
@@ -55,5 +56,13 @@ $(function() {
             isRandom = !isRandom;
             checkRandom();
         });
+    }
+    // ckeditor
+    if (typeof ClassicEditor !== "undefined") {
+        ClassicEditor
+            .create(document.querySelector('#ck-editor'))
+            .catch(error => {
+                console.error( error );
+            });
     }
 });
