@@ -101,7 +101,7 @@ class RestController extends Controller {
      */
     public function index()
     {
-        $data = $this->model::where('1')->getAll();
+        $data = $this->model::all();
 
         $this->_setResponse($data, "index", empty($data));
     }

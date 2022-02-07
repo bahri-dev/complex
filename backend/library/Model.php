@@ -618,6 +618,15 @@ class Model {
 
         return $list;
     }
+
+    /**
+     *      get all
+     *      @return array<Model>
+     */
+    public static function all()
+	{
+        return static::where("1")->getAll();
+    }
     
     /**
      *      save to db

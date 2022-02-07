@@ -7,6 +7,7 @@ if ( ! defined('CORRECT_PATH')) exit();
 
 use Library\RestController;
 use Models\PostModel;
+use Models\PostCategoryModel;
 use Services\AuthService;
 
 
@@ -93,10 +94,23 @@ class PostController extends RestController {
     {
         $this->_setJSON(false);
         parent::index();
+        $categories = PostCategoryModel::all();
         $this->_getView()
             ->addJs('ckeditor5-build-classic/ckeditor.js', 'assets')
             ->addJs('pages/post.js', 'js')
+            ->setData('categories', $categories)
             ->setPage('post/new');
+    }
+
+    /**
+     * POST /post
+     */
+    public function insert()
+    {
+        $this->_getRequest()->addParameter('slug', substr(md5(time()), 0, 10));
+        $this->_getRequest()->addParameter('user_id', $this->_getRequest()->getParameter('_user')->getAttribute('id'));
+        parent::insert();
+        $this->_getResponse()->redirect('/post');
     }
 
 }

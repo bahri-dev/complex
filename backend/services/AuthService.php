@@ -84,6 +84,8 @@ trait AuthService {
      */
     public function getUserFromSessionOrHeader()
     {
+        $jwt = NULL;
+        
         if (method_exists($this, '_getSession') && $this->_getSession()->authorized) {
             // check session
             $jwt = $this->_getSession()->authorized;
