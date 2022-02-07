@@ -23,8 +23,8 @@ Route::get('/forgot-password', 'User@forgotPassword');
 Route::post('/login', 'User@signin');
 Route::post('/signup', 'User@register');
 Route::get('/test/{id}/{type}', 'Home@test')->middleware('Auth');
-Route::get('/post/audios', 'Post@audios');
-Route::get('/post/audio/{slug}', 'Post@audio');
+Route::get('/post/audios', 'Post@audios')->middleware('Auth');
+Route::get('/post/audio/{slug}', 'Post@audio')->middleware('Auth');
 Route::rest('/post', 'Post')->middleware('Auth');
 
 Route::get('/admin', 'Admin\Dashboard@index');
