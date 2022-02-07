@@ -61,8 +61,12 @@ class PostController extends RestController {
             $posts = NULL;
             $post = PostModel::where("`slug` like '".$slug."'")->get();
             if ($post && $post->getAttribute('id')) {
-                $prev_post = PostModel::where("`id` < '".$post->getAttribute('id')."'")->orderBy("id", false)->limit(1)->get();
-                $next_post = PostModel::where("`id` > '".$post->getAttribute('id')."'")->orderBy("id")->limit(1)->get();
+                $prev_post = PostModel::where("`post_category_id` = 1")
+                    ->andWhere("`id` < '".$post->getAttribute('id')."'")
+                    ->orderBy("id", false)->limit(1)->get();
+                $next_post = PostModel::where("`post_category_id` = 1")
+                    ->andWhere("`id` > '".$post->getAttribute('id')."'")
+                    ->orderBy("id")->limit(1)->get();
             }
         }
         if ($post && $post->getAttribute('title')) $title = $post->getAttribute('title');

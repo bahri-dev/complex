@@ -6,7 +6,7 @@
 <div class="container">
     <h1>Post New Page</h1>
     <div class="row">
-        <form action="<?php echo $view->getData('WEB_PATH') ?>post" class="form w-100" method="post">
+        <form action="<?php echo $view->getData('WEB_PATH') ?>post" class="form w-100 my-3" method="post">
             <div class="form-row">
                 <div class="col-md-6 my-1">
                     <label class="sr-only" for="input-title">Title</label>

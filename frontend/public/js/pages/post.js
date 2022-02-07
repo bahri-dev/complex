@@ -61,6 +61,11 @@ $(function() {
     if (typeof ClassicEditor !== "undefined") {
         ClassicEditor
             .create(document.querySelector('#ck-editor'))
+            .then(editor => {
+                editor.editing.view.change(writer => {
+                    writer.setStyle('min-height', '300px', editor.editing.view.document.getRoot());
+                });
+            })
             .catch(error => {
                 console.error( error );
             });
