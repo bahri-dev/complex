@@ -88,6 +88,19 @@ class PostController extends RestController {
     }
 
     /**
+     * GET /post/{id}
+     */
+    public function show($id)
+    {
+        $slug = $id;
+        $post = PostModel::where("`slug` like '".$slug."'")->get();
+        $this->_setJSON(false);
+        $this->_getView()
+            ->setData('data', $post)
+            ->setPage('post/show');
+    }
+
+    /**
      * GET /post/new
      */
     public function new()

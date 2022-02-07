@@ -11,4 +11,14 @@
  *
 **********************************************************************************************/
 
-
+/**
+ * date difference now
+ * @param string $date
+ * @return string
+ */
+function dateBeforeNow($date) {
+    $now = time();
+    $your_date = strtotime($date);
+    $datediff = ceil(($now - $your_date)/86400);
+    return ($datediff > 0 ? $datediff . " days ago" : "today");
+}

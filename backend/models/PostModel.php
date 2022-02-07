@@ -26,4 +26,24 @@ class PostModel extends Model {
         array('name' => 'created_at', 'type' => 'datetime', 'default' => 'CURRENT_TIMESTAMP'),
     );
 
+    /**
+     * before Now date
+     * @return string
+     */
+    public function getBeforeDate()
+    {
+        return dateBeforeNow($this->getAttribute('created_at'));
+    }
+
+    /**
+     * short content text
+     * @return string
+     */
+    public function getShortContent()
+    {
+        $str = strip_tags($this->getAttribute('content'));
+        if (strlen($str) > 100) return substr($str, 0, 100) . "...";
+        else return $str;
+    }
+
 }
