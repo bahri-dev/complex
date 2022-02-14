@@ -18,7 +18,7 @@
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto">
-                <li class="nav-item dropdown active">
+                <li class="nav-item dropdown <?php echo ((strpos($view->getPage(), "/pages/post") >= 0 && strpos($view->getPage(), "/pages/post/audios") == -1) ? "active" : ""); ?>">
                     <a class="nav-link dropdown-toggle" href="#" id="navbar-post-dropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         Post
                     </a>
@@ -41,7 +41,7 @@
                         <a class="dropdown-item" href="#">Something else here</a>
                     </div>
                 </li>
-                <li class="nav-item dropdown">
+                <li class="nav-item dropdown <?php echo ((strpos($view->getPage(), "/pages/post/audios") > 0) ? "active" : ""); ?>">
                     <a class="nav-link dropdown-toggle" href="#" id="navbar-media-dropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         Media
                     </a>

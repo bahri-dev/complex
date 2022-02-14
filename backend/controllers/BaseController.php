@@ -19,7 +19,10 @@ class BaseController extends Controller {
     public function __construct()
     {
         parent::__construct();
+        // get user info
         $this->getUserFromSessionOrHeader();
+        // get URI
+        // $this->_getView()->setData('_uri', $this->_getRequest()->getURI());
     }
 
 }
