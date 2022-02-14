@@ -8,15 +8,15 @@
 <nav aria-label="Page navigation">
     <ul class="pagination justify-content-center">
         <li class="page-item <?php echo ($view->getData('pagination')['current'] <= $view->getData('pagination')['start'] ? "disabled" : ""); ?>">
-            <a class="page-link" href="#">Previous</a>
+            <a class="page-link" href="<?php echo $view->getData('pagination')['base_url'] . ($view->getData('pagination')['current'] - 1); ?>">Previous</a>
         </li>
         <?php for ($p = $view->getData('pagination')['start']; $p <= $view->getData('pagination')['end']; $p++) { ?>
         <li class="page-item <?php echo ($p == $view->getData('pagination')['current'] ? "active" : ""); ?>">
-            <a class="page-link" href="#"><?php echo $p; ?></a>
+            <a class="page-link" href="<?php echo $view->getData('pagination')['base_url'] . $p; ?>"><?php echo $p; ?></a>
         </li>
         <?php } ?>
         <li class="page-item <?php echo ($view->getData('pagination')['current'] >= $view->getData('pagination')['end'] ? "disabled" : ""); ?>">
-            <a class="page-link" href="#">Next</a>
+            <a class="page-link" href="<?php echo $view->getData('pagination')['base_url'] . ($view->getData('pagination')['current'] + 1); ?>">Next</a>
         </li>
     </ul>
 </nav>

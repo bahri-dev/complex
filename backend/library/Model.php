@@ -210,18 +210,21 @@ class Model {
             // select
             $this->addJoinQuery();
 
+            $keys = $this->query['keys'];
+            if($callFromMethod == "count") $keys = " COUNT(*) ";
+
             if ($this->flagDBBind) {
                 $result = $this->db->selectArray($this->tableName, 
                     $this->getWhereQuery(true), 
                     [],
                     $this->query['join'], 
-                    $this->query['keys']);
+                    $keys);
             }
             else {
                 $result = $this->db->select($this->tableName, 
                     $this->getWhereQuery(true), 
                     $this->query['join'], 
-                    $this->query['keys']);
+                    $keys);
             }
 
             if ($result && is_array($result) && !empty($result)) {
@@ -231,7 +234,7 @@ class Model {
                     
                     $return = true;
                 }
-                else if($callFromMethod == "getAll") {
+                else if($callFromMethod == "getAll" || $callFromMethod == "count") {
                     // getAll
                     $return = $result;
                 }
@@ -626,6 +629,22 @@ class Model {
     public static function all()
 	{
         return static::where("1")->getAll();
+    }
+
+    /**
+     *      get all
+     *      @return int
+     */
+    public function count()
+	{
+        $result = 0;
+
+        if ($this->query['method'] == "select") {
+            $result = $this->processQuery("count");
+            if (is_array($result) && is_array($result[0])) $result = array_values($result[0])[0];
+        };
+
+        return $result;
     }
     
     /**

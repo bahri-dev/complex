@@ -87,12 +87,25 @@ class PostController extends RestController {
     public function index()
     {
         $this->_setJSON(false);
-        parent::index();
+
+        $per_page = 10;
+        $current_page = $this->_getRequest()->getParameter('page');
+        if ($current_page > 0) $offset = ($current_page - 1) * $per_page;
+        else {
+            $offset = 0;
+            $current_page = 1;
+        }
+
+        $data = PostModel::where("1")->orderBy("id")->limit($offset, $per_page)->getAll();
+        $total_page = floor((PostModel::where("1")->count() - 1) / $per_page) + 1;
+        
         $this->_getView()
+            ->setData('data', $data)
             ->setData('pagination', [
                 'start' => 1,
-                'end' => 5,
-                'current' => 1,
+                'end' => $total_page,
+                'current' => $current_page,
+                'base_url' => $this->_getView()->getData('WEB_PATH') . "post?page=",
             ])
             ->setPage('post/index');
     }
