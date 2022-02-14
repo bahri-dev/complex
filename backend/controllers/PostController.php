@@ -88,7 +88,13 @@ class PostController extends RestController {
     {
         $this->_setJSON(false);
         parent::index();
-        $this->_getView()->setPage('post/index');
+        $this->_getView()
+            ->setData('pagination', [
+                'start' => 1,
+                'end' => 5,
+                'current' => 1,
+            ])
+            ->setPage('post/index');
     }
 
     /**

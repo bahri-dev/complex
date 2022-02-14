@@ -32,6 +32,7 @@
         <div class="body-page-wrapper">
         <?php 
             include($view->getPage());
+            if ($view->getData('pagination')) include(PATH_VIEW_COMPONENTS . "pagination.component.php");
         ?>
         </div>
 
