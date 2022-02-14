@@ -5,7 +5,7 @@
 ?>
 <div class="container">
     <div class="row">
-        <div class="card my-3">
+        <div class="card my-3 w-100">
             <?php if ($view->getData('data')->getAttribute('file_path') != "") { ?>
                 <div class="card-header">
                     <audio 

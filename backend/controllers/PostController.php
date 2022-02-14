@@ -126,6 +126,7 @@ class PostController extends RestController {
     {
         $this->_getRequest()->addParameter('slug', substr(md5(time()), 0, 10));
         $this->_getRequest()->addParameter('user_id', $this->_getRequest()->getParameter('_user')->getAttribute('id'));
+        if ($this->_getRequest()->getParameter('filename')) $this->_getRequest()->addParameter('file_path', "/public/contents/" . $this->_getRequest()->getParameter('filename'));
         parent::insert();
         $this->_getResponse()->redirect('/post');
     }

@@ -29,6 +29,12 @@
             <div class="form-group">
                 <textarea name="content" id="ck-editor"></textarea>
             </div>
+            <div class="form-row mb-4">
+                <div class="col-md-6 my-1">
+                    <label class="sr-only" for="input-filename">File Name</label>
+                    <input type="text" class="form-control" id="input-filename" name="filename" placeholder="File Name">
+                </div>
+            </div>
             <button type="submit" class="btn btn-primary">Submit</button>
         </form>
     </div>
