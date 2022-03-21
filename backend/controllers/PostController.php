@@ -98,13 +98,26 @@ class PostController extends RestController {
 
         $data = PostModel::where("1")->orderBy("id", false)->limit($offset, $per_page)->getAll();
         $total_page = floor((PostModel::where("1")->count() - 1) / $per_page) + 1;
+
+        $half_pages = 2;
+        $start_page = $current_page - $half_pages;
+        $end_page = $current_page + $half_pages;
+        if ($start_page < 1) {
+            $start_page = 1;
+            $end_page = min($total_page, $start_page + 2 * $half_pages);
+        }
+        if ($end_page > $total_page) {
+            $end_page = $total_page;
+            $start_page = max(1, $end_page - 2 * $half_pages);
+        }
         
         $this->_getView()
             ->setData('data', $data)
             ->setData('pagination', [
-                'start' => 1,
-                'end' => $total_page,
+                'start' => $start_page,
+                'end' => $end_page,
                 'current' => $current_page,
+                'total' => $total_page,
                 'base_url' => $this->_getView()->getData('WEB_PATH') . "post?page=",
             ])
             ->setPage('post/index');
