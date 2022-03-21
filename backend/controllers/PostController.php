@@ -96,7 +96,7 @@ class PostController extends RestController {
             $current_page = 1;
         }
 
-        $data = PostModel::where("1")->orderBy("id")->limit($offset, $per_page)->getAll();
+        $data = PostModel::where("1")->orderBy("id", false)->limit($offset, $per_page)->getAll();
         $total_page = floor((PostModel::where("1")->count() - 1) / $per_page) + 1;
         
         $this->_getView()
