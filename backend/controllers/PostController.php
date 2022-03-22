@@ -6,6 +6,7 @@ if ( ! defined('CORRECT_PATH')) exit();
 
 
 use Library\RestController;
+use Controllers\BaseController;
 use Models\PostModel;
 use Models\PostCategoryModel;
 use Services\AuthService;
@@ -82,44 +83,51 @@ class PostController extends RestController {
     }
 
     /**
+     * GET /post/english
+     */
+    public function english()
+    {
+        $this->_setJSON(false);
+
+        $current_page = $this->_getRequest()->getParameter('page');
+
+        $page = BaseController::getPagination(
+            PostModel::where("`post_category_id` = 3"), 
+            PostModel::where("`post_category_id` = 3")->count(),
+            $current_page
+        );
+        $data = $page['data'];
+        $pagination = $page['pagination'];
+        $pagination['base_url'] = $this->_getView()->getData('WEB_PATH') . "english?page=";
+        
+        $this->_getView()
+            ->setData('data', $data)
+            ->setData('title', 'English')
+            ->setData('pagination', $pagination)
+            ->setPage('post/index');
+    }
+
+    /**
      * GET /post
      */
     public function index()
     {
         $this->_setJSON(false);
 
-        $per_page = 10;
         $current_page = $this->_getRequest()->getParameter('page');
-        if ($current_page > 0) $offset = ($current_page - 1) * $per_page;
-        else {
-            $offset = 0;
-            $current_page = 1;
-        }
 
-        $data = PostModel::where("1")->orderBy("id", false)->limit($offset, $per_page)->getAll();
-        $total_page = floor((PostModel::where("1")->count() - 1) / $per_page) + 1;
-
-        $half_pages = 2;
-        $start_page = $current_page - $half_pages;
-        $end_page = $current_page + $half_pages;
-        if ($start_page < 1) {
-            $start_page = 1;
-            $end_page = min($total_page, $start_page + 2 * $half_pages);
-        }
-        if ($end_page > $total_page) {
-            $end_page = $total_page;
-            $start_page = max(1, $end_page - 2 * $half_pages);
-        }
+        $page = BaseController::getPagination(
+            PostModel::where("1")->orderBy("id", false), 
+            PostModel::where("1")->count(),
+            $current_page
+        );
+        $data = $page['data'];
+        $pagination = $page['pagination'];
+        $pagination['base_url'] = $this->_getView()->getData('WEB_PATH') . "post?page=";
         
         $this->_getView()
             ->setData('data', $data)
-            ->setData('pagination', [
-                'start' => $start_page,
-                'end' => $end_page,
-                'current' => $current_page,
-                'total' => $total_page,
-                'base_url' => $this->_getView()->getData('WEB_PATH') . "post?page=",
-            ])
+            ->setData('pagination', $pagination)
             ->setPage('post/index');
     }
 

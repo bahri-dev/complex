@@ -28,7 +28,7 @@
                     </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Link</a>
+                    <a class="nav-link" href="<?php echo $view->getData('WEB_PATH') ?>post/english">English</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbar-blog-dropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
