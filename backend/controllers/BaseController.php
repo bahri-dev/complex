@@ -27,6 +27,9 @@ class BaseController extends Controller {
 
     /**
      * get pagination
+     * @param   Model   $modelWithQuery
+     * @param   int     $totalCount
+     * @param   int     $current_page
      */
     public static function getPagination($modelWithQuery, $totalCount, $current_page)
     {
