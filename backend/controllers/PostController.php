@@ -108,6 +108,21 @@ class PostController extends RestController {
     }
 
     /**
+     * GET /post/blogs
+     */
+    public function blogs()
+    {
+        $this->_setJSON(false);
+
+        $blogs = PostModel::where("`post_category_id` = 4")->getAll();
+        
+        $this->_getView()
+            ->setData('blogs', $blogs)
+            ->setData('title', 'Blogs')
+            ->setPage('post/blogs');
+    }
+
+    /**
      * GET /post
      */
     public function index()
