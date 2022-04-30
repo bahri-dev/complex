@@ -165,7 +165,6 @@ class PostController extends RestController {
     public function new()
     {
         $this->_setJSON(false);
-        parent::index();
         $categories = PostCategoryModel::all();
         $this->_getView()
             ->addJs('ckeditor5-build-classic/ckeditor.js', 'assets')
@@ -181,7 +180,13 @@ class PostController extends RestController {
     {
         $this->_getRequest()->addParameter('slug', substr(md5(time()), 0, 10));
         $this->_getRequest()->addParameter('user_id', $this->_getRequest()->getParameter('_user')->getAttribute('id'));
-        if ($this->_getRequest()->getParameter('filename')) $this->_getRequest()->addParameter('file_path', "/public/contents/" . $this->_getRequest()->getParameter('filename'));
+        // file upload
+        $file_path = "/public/contents/" . $this->_getRequest()->getParameter('filename');
+        $dist_path = PATH_PUBLIC . "/contents/" . $this->_getRequest()->getParameter('filename');
+        if (isset($_FILES['input-file']) && $_FILES['input-file']['error'] === UPLOAD_ERR_OK) {
+            $upload_success = move_uploaded_file($_FILES["input-file"]["tmp_name"], $dist_path);
+        }
+        if ($this->_getRequest()->getParameter('filename')) $this->_getRequest()->addParameter('file_path', $file_path);
         parent::insert();
         $this->_getResponse()->redirect('/post');
     }

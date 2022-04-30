@@ -6,7 +6,7 @@
 <div class="container">
     <h1>Post New Page</h1>
     <div class="row">
-        <form action="<?php echo $view->getData('WEB_PATH') ?>post" class="form w-100 my-3" method="post">
+        <form action="<?php echo $view->getData('WEB_PATH') ?>post" class="form w-100 my-3" method="post" enctype="multipart/form-data">
             <div class="form-row">
                 <div class="col-md-6 my-1">
                     <label class="sr-only" for="input-title">Title</label>
@@ -33,6 +33,9 @@
                 <div class="col-md-6 my-1">
                     <label class="sr-only" for="input-filename">File Name</label>
                     <input type="text" class="form-control" id="input-filename" name="filename" placeholder="File Name">
+                </div>
+                <div class="col-md-6 my-1">
+                    <input type="file" name="input-file" id="input-file">
                 </div>
             </div>
             <button type="submit" class="btn btn-primary">Submit</button>
