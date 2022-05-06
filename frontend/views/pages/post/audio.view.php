@@ -67,7 +67,7 @@
 
     <div class="row mt-3">
         <div class="col-12">
-            <?php echo $post->getAttribute('content'); ?>
+            <?php echo ($post ? $post->getAttribute('content') : ""); ?>
         </div>
     </div>
 </div>
