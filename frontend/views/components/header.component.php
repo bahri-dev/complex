@@ -48,6 +48,7 @@
                     <div class="dropdown-menu" aria-labelledby="navbar-media-dropdown">
                         <a class="dropdown-item" href="#">Video</a>
                         <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>post/audios">Audio</a>
+                        <a class="dropdown-item" href="<?php echo $view->getData('WEB_PATH') ?>post/audio/play-all">Play Audio All</a>
                     </div>
                 </li>
             </ul>
