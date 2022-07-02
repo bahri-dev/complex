@@ -182,13 +182,28 @@ class PostController extends RestController {
         $this->_getRequest()->addParameter('user_id', $this->_getRequest()->getParameter('_user')->getAttribute('id'));
         // file upload
         $file_path = "/public/contents/" . $this->_getRequest()->getParameter('filename');
-        $dist_path = PATH_PUBLIC . "/contents/" . $this->_getRequest()->getParameter('filename');
+        $dist_path = PATH_PUBLIC . "contents/" . $this->_getRequest()->getParameter('filename');
         if (isset($_FILES['input-file']) && $_FILES['input-file']['error'] === UPLOAD_ERR_OK) {
             $upload_success = move_uploaded_file($_FILES["input-file"]["tmp_name"], $dist_path);
         }
         if ($this->_getRequest()->getParameter('filename')) $this->_getRequest()->addParameter('file_path', $file_path);
         parent::insert();
         $this->_getResponse()->redirect('/post');
+    }
+
+    /**
+     * POST /api/v1/post/upload
+     * @param   File   input-file
+     */
+    public function upload()
+    {
+        // file upload
+        $dist_path = PATH_PUBLIC . "contents/" . $_FILES["input-file"]["name"];
+        if (isset($_FILES['input-file']) && $_FILES['input-file']['error'] === UPLOAD_ERR_OK) {
+            $upload_success = move_uploaded_file($_FILES["input-file"]["tmp_name"], $dist_path);
+        }
+        $this->_getResponse()
+            ->setContent(['file-path' => $dist_path, 'success' => $upload_success]);
     }
 
 }

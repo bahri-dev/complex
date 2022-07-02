@@ -34,6 +34,7 @@ Route::get('/admin', 'Admin\Dashboard@index');
 // TODO
 // API router
 Route::get('/api/v1/post', 'Post@index')->middleware(['Auth', 'API']);
+Route::post('/api/v1/post/upload', 'Post@upload');
 
 // TODO
 // Web App router
