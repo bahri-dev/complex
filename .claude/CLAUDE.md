@@ -6,7 +6,7 @@ Complex is a lightweight PHP MVC framework (v2.2.0) for building web application
 
 **Technology Stack:**
 - Backend: PHP with custom MVC architecture
-- Frontend: Bootstrap 4.5.2, jQuery 3.5.1, Webpack, SCSS
+- Frontend: Bootstrap 4.6.2, jQuery 3.8, Webpack 5, Dart Sass (Node.js 22+)
 - Database: MySQL with Model-based ORM
 
 ## Directory Structure
@@ -209,12 +209,12 @@ $this->_getView()
 ### CSS/SCSS
 - Source files in `frontend/resources/scss/`
 - Compiled to `frontend/public/css/`
-- Use SCSS with Bootstrap 4.5.2 conventions
+- Use SCSS with Bootstrap 4.6 conventions
 
 ### JavaScript
 - Source files in `frontend/resources/js/`
 - Compiled with Webpack to `frontend/public/js/`
-- jQuery 3.5.1 for DOM manipulation
+- jQuery 3.8 for DOM manipulation
 
 ## Configuration
 

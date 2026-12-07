@@ -7,10 +7,10 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "npm run webpack && npm run sass",
     "prod": "npm run webpack-prod && npm run sass-prod",
-    "webpack": "NODE_ENV=development npx webpack --config webpack.config.js",
-    "webpack-prod": "NODE_ENV=production npx webpack --config webpack.config.js",
-    "sass": "node-sass frontend/resources/scss/style.scss frontend/public/css/style.css",
-    "sass-prod": "node-sass frontend/resources/scss/style.scss frontend/public/css/style.min.css --output-style compressed"
+    "webpack": "webpack --config webpack.config.js --mode development",
+    "webpack-prod": "webpack --config webpack.config.js --mode production",
+    "sass": "sass frontend/resources/scss/style.scss frontend/public/css/style.css",
+    "sass-prod": "sass frontend/resources/scss/style.scss frontend/public/css/style.min.css --style=compressed --no-source-map"
   },
   "repository": {
     "type": "git",
@@ -31,26 +31,16 @@
   },
   "homepage": "https://github.com/star123good/complex-php-framework#readme",
   "dependencies": {
-    "bootstrap": "^4.5.2",
-    "jquery": "^3.5.1",
-    "lodash": "^4.17.20",
+    "bootstrap": "^4.6.2",
+    "jquery": "^3.8.0",
     "popper.js": "^1.16.1"
   },
   "devDependencies": {
-    "babel-loader": "^8.1.0",
-    "css-loader": "^4.3.0",
-    "extract-css-chunks-webpack-plugin": "^4.7.5",
-    "extract-text-webpack-plugin": "^3.0.2",
-    "gulp": "^4.0.2",
-    "gulp-sass": "^4.1.0",
-    "mini-css-extract-plugin": "^0.11.2",
-    "node-sass": "^4.14.1",
-    "postcss-loader": "^4.0.1",
-    "sass": "^1.26.10",
-    "sass-loader": "^10.0.2",
-    "style-loader": "^1.2.1",
-    "url-loader": "^4.1.0",
-    "webpack": "^4.44.1",
-    "webpack-cli": "^3.3.12"
+    "sass": "^1.108.2",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
