@@ -3,3 +3,4 @@ frontend/resources/logs/*.log
 node_modules
 vendor
 frontend/public/contents
+.claude/settings.local.json

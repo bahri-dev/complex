@@ -2,10 +2,10 @@
 @import 'variables';
 
 @import '../../../node_modules/bootstrap/scss/bootstrap.scss';
-@import '../../public/fonts/fontawesome-free-5.12.0/scss/fontawesome.scss';
-@import '../../public/fonts/fontawesome-free-5.12.0/scss/brands.scss';
-@import '../../public/fonts/fontawesome-free-5.12.0/scss/solid.scss';
-@import '../../public/fonts/fontawesome-free-5.12.0/scss/regular.scss';
+@import 'fontawesome/fontawesome.scss';
+@import 'fontawesome/brands.scss';
+@import 'fontawesome/solid.scss';
+@import 'fontawesome/regular.scss';
 
 /**
  *  Custom Styles
